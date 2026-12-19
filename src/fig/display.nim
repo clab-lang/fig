@@ -29,7 +29,7 @@ proc close*(t: Texture) =
 
 proc setMode*(w,h: int, title: string, resizable = true, hidden = false,
               fullscreen = false): Window =
-  requireInit()
+  requireVideo()
   if w <= 0 or h <= 0: raise newException(FigError, "Window dimensions must be positive")
   let flags = (if resizable: 1 else: 0) or (if hidden: 2 else: 0) or (if fullscreen: 4 else: 0)
   new(result)

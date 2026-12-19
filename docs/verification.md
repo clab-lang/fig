@@ -21,3 +21,7 @@ Eleven cumulative tests passed. The drawing example ran for three dummy-driver f
 ## Phase 4
 
 Fourteen cumulative tests passed, including PNG, JPEG and BMP round trips, pixel access and transformations. The transformations example ran for three dummy-driver frames.
+
+## Phase 5
+
+Eighteen cumulative tests passed. Fixed timestep, timer scheduling, frame limiting and headless mode were exercised. The headless timing example ran successfully. The limiter test measured a minimum elapsed time of 8 ms for a 10 ms target.

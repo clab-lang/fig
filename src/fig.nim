@@ -8,3 +8,5 @@ import fig/[geometry, draw]
 export geometry, draw
 import fig/images
 export images
+import fig/timing
+export timing

@@ -3,6 +3,7 @@ import ./native
 type FigError* = object of CatchableError
 
 var active = false
+var headlessMode = false
 var resources = 0
 
 proc fail*(operation: string) {.noreturn.} =
@@ -12,15 +13,22 @@ proc requireInit*() =
   if not active:
     raise newException(FigError, "Fig is not initialized; call initialize() first")
 
+proc requireVideo*() =
+  requireInit()
+  if headlessMode: raise newException(FigError, "Windows are unavailable in headless mode")
+
 proc retain*() = inc resources
 proc release*() = dec resources
 
-proc initialize*() =
+proc initialize*(headless = false) =
   ## Initialize video, events and gamepad support. Call on the main thread.
-  if active: return
+  if active:
+    if headless != headlessMode: raise newException(FigError, "Fig already initialized in a different mode")
+    return
   setMainReady()
-  if not initSDL(initVideo or initEvents or initGamepad): fail("SDL initialization")
+  if not initSDL((if headless: 0'u32 else: initVideo) or initEvents or initGamepad): fail("SDL initialization")
   active = true
+  headlessMode = headless
 
 proc shutdown*() =
   ## Release Fig resources before shutting down SDL.
