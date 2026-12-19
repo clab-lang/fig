@@ -13,3 +13,7 @@ Five total tests passed, including surface clipping, blitting, pixel reads and w
 ## Phase 2
 
 Eight cumulative tests passed, including synthetic key transitions, custom events and gamepad discovery. Hello and input examples compiled and ran for three frames with the dummy driver. Physical keyboard, mouse, IME and controller input remain unverified.
+
+## Phase 3
+
+Eleven cumulative tests passed. The drawing example ran for three dummy-driver frames. A test rendered 1,000 circles. Visual inspection on a physical display remains outstanding.

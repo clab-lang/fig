@@ -23,7 +23,7 @@ suite "display":
     let t = w.newTexture(s)
     expect FigError: w.close()
     w.fill(Black)
-    t.draw(0,0,4,4)
+    t.blit(0,0,4,4)
     w.flip()
     t.close()
     s.close()
@@ -34,6 +34,6 @@ suite "display":
       let s = newSurface(2,2)
       block:
         let t = w.newTexture(s)
-        t.draw(0,0,2,2)
+        t.blit(0,0,2,2)
       w.close()
 shutdown()

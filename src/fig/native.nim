@@ -53,3 +53,6 @@ proc windowSize*(w: pointer,x,y: ptr cint): bool {.importc: "SDL_GetWindowSize",
 proc pixelSize*(w: pointer,x,y: ptr cint): bool {.importc: "SDL_GetWindowSizeInPixels", header: sdl.}
 proc textureAlpha*(t: pointer,a: uint8): bool {.importc: "SDL_SetTextureAlphaMod", header: sdl.}
 proc textureColor*(t: pointer,r,g,b: uint8): bool {.importc: "SDL_SetTextureColorMod", header: sdl.}
+proc renderRect*(r: pointer,a: Rect): bool {.importc: "fig_render_rect", header: bridge.}
+proc renderLine*(r: pointer,a,b: Point): bool {.importc: "fig_line", header: bridge.}
+proc renderRects*(r: pointer,a: ptr Rect,n: cint): bool {.importc: "fig_rects", header: bridge.}

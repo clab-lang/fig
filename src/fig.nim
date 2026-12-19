@@ -4,3 +4,5 @@ export colors
 export display except rendererPtr, windowPtr, surfacePtr, adoptSurface
 import fig/events
 export events
+import fig/[geometry, draw]
+export geometry, draw

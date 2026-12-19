@@ -116,5 +116,5 @@ proc newTexture*(w: Window,s: Surface): Texture =
   inc w.textures
 proc setAlpha*(t: Texture,a: uint8) = check(native.textureAlpha(t.h.checked(),a),"Set texture alpha")
 proc setColor*(t: Texture,c: Color) = check(native.textureColor(t.h.checked(),c.r,c.g,c.b),"Set texture color")
-proc draw*(t: Texture,x,y,w,h: SomeNumber,angle = 0.0,flip = 0) =
+proc blit*(t: Texture,x,y,w,h: SomeNumber,angle = 0.0,flip = 0) =
   check(native.textureDraw(t.owner.rendererPtr(),t.h.checked(),nil,x.cfloat,y.cfloat,w.cfloat,h.cfloat,angle,flip.cint),"Draw texture")

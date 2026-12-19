@@ -24,7 +24,7 @@ static inline void fig_destroy(int kind,void *p) {
     case 4: SDL_DestroyTexture(p); break;
   }
 }
-static inline bool fig_draw_color(void *r,FigColor c) { return SDL_SetRenderDrawColor(r,c.r,c.g,c.b,c.a); }
+static inline bool fig_draw_color(void *r,FigColor c) { return SDL_SetRenderDrawBlendMode(r,SDL_BLENDMODE_BLEND) && SDL_SetRenderDrawColor(r,c.r,c.g,c.b,c.a); }
 static inline bool fig_surface_fill(void *s,FigColor c,const FigRect *rect) {
   SDL_Rect r; if(rect) r=fig_rect(*rect);
   return SDL_FillSurfaceRect(s,rect?&r:NULL,SDL_MapSurfaceRGBA(s,c.r,c.g,c.b,c.a));
@@ -119,4 +119,21 @@ static inline uint32_t *fig_gamepads(int *n) { return SDL_GetGamepads(n); }
 static inline void fig_free(void *p) { SDL_free(p); }
 static inline void *fig_pad(uint32_t id) { return SDL_OpenGamepad(id); }
 static inline void fig_pad_close(void *p) { SDL_CloseGamepad(p); }
+
+static inline bool fig_render_rect(void *r,FigRect a) {
+ SDL_FRect b={a.x,a.y,a.w,a.h}; return SDL_RenderFillRect(r,&b);
+}
+static inline bool fig_line(void *r,FigPoint a,FigPoint b) {
+ return SDL_RenderLine(r,a.x,a.y,b.x,b.y);
+}
+static inline bool fig_rects(void *r,const FigRect *a,int n) {
+ /* Convert in bounded batches without allocating per rectangle. */
+ SDL_FRect b[256];
+ for(int i=0;i<n;) {
+   int k=n-i<256?n-i:256;
+   for(int j=0;j<k;j++) { b[j].x=a[i+j].x; b[j].y=a[i+j].y; b[j].w=a[i+j].w; b[j].h=a[i+j].h; }
+   if(!SDL_RenderFillRects(r,b,k)) return false; i+=k;
+ }
+ return true;
+}
 #endif
