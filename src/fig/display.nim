@@ -94,7 +94,7 @@ proc fill*(s: Surface,c: Color,r: Rect) =
   check(native.surfaceFill(s.surfacePtr(),c,addr a),"Fill surface")
 proc pixel*(s: Surface,x,y: int): Color =
   check(native.readPixel(s.surfacePtr(),x.cint,y.cint,addr result),"Read pixel")
-proc `pixel=`*(s: Surface,x,y: int,c: Color) =
+proc setPixel*(s: Surface,x,y: int,c: Color) =
   check(native.writePixel(s.surfacePtr(),x.cint,y.cint,c),"Write pixel")
 proc setClip*(s: Surface,r: Rect) =
   var a = r
