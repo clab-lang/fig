@@ -2,9 +2,9 @@
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_NO_HDR
 #define STBI_NO_LINEAR
-#include "../../vendor/stb_image.h"
+#include "vendor/stb_image.h"
 #define STB_IMAGE_WRITE_IMPLEMENTATION
-#include "../../vendor/stb_image_write.h"
+#include "vendor/stb_image_write.h"
 
 void *fig_load_image(const char *path) {
  int w,h,n;

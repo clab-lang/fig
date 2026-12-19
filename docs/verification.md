@@ -39,3 +39,7 @@ Twenty-three cumulative tests passed, including Unicode font rendering and audio
 Twenty-five cumulative tests passed, including 100 window lifecycles and 1,000 texture lifecycles. The stress test passed under AddressSanitizer with leak detection enabled. Valgrind could not start because the system dynamic loader lacks the required debug symbols. No system packages were installed.
 
 The release benchmark suite ran through 100,000 objects. Measurements and methodology are in docs/performance.md and benchmarks/*.csv. A CPU-only Pygame comparison was run using an isolated environment.
+
+## Phase 9
+
+All 12 application examples compiled and ran with dummy drivers or headless timing. Interactive examples ran for three frames. A local Nimble install into an isolated directory succeeded, and a separate application compiled against the installed package and verified a headless surface. The first installation initialized Nimble's package registry.
