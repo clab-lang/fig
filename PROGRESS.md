@@ -17,3 +17,6 @@ Run the deferred hardware checks on suitable systems before public release. Revi
 
 ## Live follow-up
 A Wayland/OpenGL live probe passed pixel readback, resizing, fullscreen, VSync, UTF-8 rendering and PulseAudio playback. The interactive run received keyboard and text events. Mouse, scrolling, physical visual/audio quality and controller input remain unconfirmed. See docs/live-verification.md.
+
+## Input follow-up
+Added a focused live input diagnostic and SDL event-path regression tests. The first live run timed out without input cycles. A second diagnostic is available for physical verification. Automated tests cover 100 keyboard and 100 mouse cycles.

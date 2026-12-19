@@ -18,3 +18,11 @@ nim c -d:release --path:src -r tools/live_probe.nim
 The interactive check closes after three minutes or on Escape. Press C to confirm visual quality, V for VSync, F11 for fullscreen, Space for a tone, and type to test text input. Move, click, scroll and resize to exercise the remaining prompts.
 
 The automated live probe briefly enters fullscreen and plays a short tone. It restores the window afterward. Run it when that behavior is appropriate for the desktop session.
+
+## Focused input check
+
+Run `nim c -d:release --path:src -r tools/input_check.nim` on the desktop. Press and release A, S, D and Space three times each. Click left, middle and right three times each. Hold A and D together, then scroll. Finish with F10 or Escape.
+
+The window displays held state and completed physical press/release cycles. It checks Fig's pressed, held and released states against each received event. The final console summary reports completion, repeats, focus losses and state mismatches. The diagnostic stays open for up to 15 minutes.
+
+The first interactive attempt received no test cycles before timeout. Separately, the automated SDL event-path tests passed 100 keyboard cycles and 100 three-button mouse cycles, including repeat, chord and focus-loss behavior. Those tests use injected events and cannot verify physical devices.
