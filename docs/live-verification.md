@@ -26,3 +26,19 @@ Run `nim c -d:release --path:src -r tools/input_check.nim` on the desktop. Press
 The window displays held state and completed physical press/release cycles. It checks Fig's pressed, held and released states against each received event. The final console summary reports completion, repeats, focus losses and state mismatches. The diagnostic stays open for up to 15 minutes.
 
 The first interactive attempt received no test cycles before timeout. Separately, the automated SDL event-path tests passed 100 keyboard cycles and 100 three-button mouse cycles, including repeat, chord and focus-loss behavior. Those tests use injected events and cannot verify physical devices.
+
+## Completed physical input run
+
+The user completed the second Wayland input diagnostic and confirmed it worked well. The recorded run passed with zero state mismatches and zero focus losses.
+
+| Control | Completed cycles |
+|---|---:|
+| A | 17 |
+| S | 12 |
+| D | 17 |
+| Space | 3 |
+| Left mouse | 10 |
+| Middle mouse | 3 |
+| Right mouse | 7 |
+
+The A+D chord and wheel were detected. The run also observed 62 key repeats, excluded from cycle counts. Visual quality and audible playback were confirmed by the user in the earlier live run.

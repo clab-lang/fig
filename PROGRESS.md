@@ -20,3 +20,5 @@ A Wayland/OpenGL live probe passed pixel readback, resizing, fullscreen, VSync, 
 
 ## Input follow-up
 Added a focused live input diagnostic and SDL event-path regression tests. The first live run timed out without input cycles. A second diagnostic is available for physical verification. Automated tests cover 100 keyboard and 100 mouse cycles.
+
+The second physical input run passed. The user confirmed all controls worked. The log recorded complete cycles for all seven controls, a chord and wheel input, and zero state mismatches. See docs/live-verification.md.
