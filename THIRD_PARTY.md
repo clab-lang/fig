@@ -4,3 +4,5 @@ SDL 3 is distributed under the zlib license. See https://github.com/libsdl-org/S
 SDL3_ttf is distributed under the zlib license and uses FreeType and other dependencies with their own licenses. See https://github.com/libsdl-org/SDL_ttf/blob/main/LICENSE.txt and the licenses distributed with your build.
 
 The vendored stb_image and stb_image_write headers are dual-licensed public domain / MIT. Their full license text is included in each header. Source https://github.com/nothings/stb.
+
+The example Noto Sans font is distributed under Apache License 2.0. See examples/assets/Noto-LICENSE.txt and https://github.com/notofonts/noto-fonts.

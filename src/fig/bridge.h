@@ -16,12 +16,14 @@ static inline void *fig_window(int w,int h,const char *title,int flags) {
   return SDL_CreateWindow(title,w,h,f);
 }
 static inline void *fig_renderer(void *w) { return SDL_CreateRenderer(w,NULL); }
+void fig_media_destroy(int kind,void *p);
 static inline void fig_destroy(int kind,void *p) {
   switch(kind) {
     case 1: SDL_DestroyWindow(p); break;
     case 2: SDL_DestroyRenderer(p); break;
     case 3: SDL_DestroySurface(p); break;
     case 4: SDL_DestroyTexture(p); break;
+    case 5: case 6: case 7: fig_media_destroy(kind,p); break;
   }
 }
 static inline bool fig_draw_color(void *r,FigColor c) { return SDL_SetRenderDrawBlendMode(r,SDL_BLENDMODE_BLEND) && SDL_SetRenderDrawColor(r,c.r,c.g,c.b,c.a); }

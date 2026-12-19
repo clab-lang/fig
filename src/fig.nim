@@ -12,3 +12,5 @@ import fig/timing
 export timing
 import fig/sprites
 export sprites
+import fig/media
+export media
