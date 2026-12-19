@@ -5,3 +5,7 @@ Linux x86_64, CachyOS. Nim 2.4.2, Nimble 0.26.2, SDL 3.4.22. No graphical sessio
 ## Phase 0
 
 Foundation tests passed (2 tests). The example initialized SDL and shut down successfully with SDL_VIDEODRIVER=dummy. An initial run without the dummy driver failed with “No available video device”. The official Nim package registry was checked on 2026-12-19 and contained no exact case-insensitive fig entry. Availability can change.
+
+## Phase 1
+
+Five total tests passed, including surface clipping, blitting, pixel reads and writes, texture ownership and automatic cleanup. The hidden-window hello example rendered and presented using the dummy driver. Physical display, high-DPI, fullscreen and GPU behavior remain unverified.

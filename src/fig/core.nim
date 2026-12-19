@@ -33,3 +33,32 @@ proc shutdown*() =
 proc backendVersion*(): tuple[major, minor, patch: int] =
   let v = sdlVersion().int
   (v div 1_000_000, (v div 1000) mod 1000, v mod 1000)
+
+type Handle* = object
+  p*: pointer
+  kind*: cint
+
+proc close*(h: var Handle) =
+  if h.p != nil:
+    destroy(h.kind, h.p)
+    h.p = nil
+    release()
+
+proc `=destroy`*(h: Handle) =
+  if h.p != nil:
+    destroy(h.kind, h.p)
+    release()
+
+proc `=copy`*(dest: var Handle, src: Handle) {.error: "Native handles cannot be copied".}
+
+proc own*(p: pointer, kind: cint, operation: string): Handle =
+  if p == nil: fail(operation)
+  retain()
+  result = Handle(p: p, kind: kind)
+
+proc check*(ok: bool, operation: string) =
+  if not ok: fail(operation)
+
+proc checked*(h: Handle): pointer =
+  if h.p == nil: raise newException(FigError, "Resource is closed")
+  h.p
