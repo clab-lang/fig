@@ -33,16 +33,20 @@ proc `[]=`*(v: var PixelView,x,y: int,c: Color) =
 template withPixels*(s: Surface,view: untyped,body: untyped) =
   ## The view is valid only inside this block. Do not retain or copy it.
   block:
-    let surfaceHandle = s.surfacePtr()
+    let lockedSurface = s
+    let dimensions = lockedSurface.size()
+    let surfaceHandle = lockedSurface.beginAccess()
     var pitch: cint
     let data = lockRaw(surfaceHandle,addr pitch)
-    if data == nil: fail("Lock surface")
+    if data == nil:
+      lockedSurface.endAccess()
+      fail("Lock surface")
     try:
-      let dimensions = s.size()
       var view {.inject.} = PixelView(data:data,stride:pitch.int,w:dimensions.w,h:dimensions.h)
       body
     finally:
       unlockRaw(surfaceHandle)
+      lockedSurface.endAccess()
 
 proc crop*(s: Surface,area: Rect): Surface =
   let sz = s.size()

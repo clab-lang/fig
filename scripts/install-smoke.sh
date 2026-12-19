@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p .build
-clean="$(mktemp -d "$(pwd)/.build/install-XXXXXX")"
+clean="$(mktemp -d "${TMPDIR:-/tmp}/fig-install-XXXXXX")"
 trap 'rm -rf "$clean"' EXIT
 nimble --nimbleDir:"$clean/nimble" --offline install -y
 pkg="$(find "$clean/nimble/pkgs2" -maxdepth 1 -type d -name 'fig-*' | head -1)"
@@ -17,4 +17,4 @@ s.close()
 shutdown()
 echo "Installed Fig smoke passed"
 NIM
-(cd "$clean" && nim c -d:release --nimblePath:"$pkg" -r smoke.nim)
+(cd "$clean" && nim c -d:release --noNimblePath --path:"$pkg" -r smoke.nim)

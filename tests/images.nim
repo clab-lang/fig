@@ -35,6 +35,14 @@ suite "images":
     c.close()
     f.close()
     s.close()
+  test "locked surfaces reject unsafe operations":
+    let s = newSurface(2,2)
+    withPixels(s,p):
+      p[0,0] = Red
+      expect FigError: s.close()
+      expect FigError: s.fill(Black)
+    check s.pixel(0,0) == Red
+    s.close()
   test "missing image":
     expect FigError: discard loadImage("no-such-image.png")
 shutdown()

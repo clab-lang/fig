@@ -16,6 +16,27 @@ suite "display":
     check b.pixel(2,2) == Red
     a.close()
     b.close()
+  test "surface alpha blending":
+    let src = newSurface(2,2)
+    let dst = newSurface(2,2)
+    src.fill(Red)
+    dst.fill(Black)
+    src.setAlpha(128)
+    src.blit(dst,0,0)
+    let c = dst.pixel(0,0)
+    check c.r in 120'u8..135'u8
+    check c.g == 0
+    src.close()
+    dst.close()
+  test "renderer readback":
+    let w = setMode(32,32,"readback",hidden=true)
+    w.fill(Black)
+    draw.rectangle(w,Green,rect(4,4,8,8),true)
+    let s = w.capture()
+    check s.pixel(6,6) == Green
+    check s.pixel(0,0) == Black
+    s.close()
+    w.close()
   test "window texture ownership":
     let w = setMode(64,64,"test",hidden=true)
     let s = newSurface(4,4)

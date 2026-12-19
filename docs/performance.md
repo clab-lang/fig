@@ -6,12 +6,12 @@ Recorded results are in benchmarks/linux-dummy.csv and benchmarks/linux-memory.c
 
 Memory measurements use separate headless processes and Linux VmRSS before and after creating a sprite group. RSS includes allocator and process overhead, and varies with the OS.
 
-On the tested Ryzen 7 8700F, 100,000 objects took about 10.76 ms for individual rectangles and 5.04 ms for batched rectangles. Sprite rendering took 12.27 ms and texture blits 8.29 ms. Event round trips took 97.25 ms versus 5.24 ms for batched posting and polling. This measurement suggests avoiding repeated empty-queue polls when processing large synthetic event batches. Ordinary input volumes are much smaller.
+On the tested Ryzen 7 8700F, 100,000 objects took about 10.77 ms for individual rectangles and 5.06 ms for batched rectangles. Sprite rendering took 12.18 ms and texture blits 7.84 ms. Event round trips took 97.82 ms versus 5.38 ms for batched posting and polling. This measurement suggests avoiding repeated empty-queue polls when processing large synthetic event batches. Ordinary input volumes are much smaller.
 
 ## Pygame comparison
 
 benchmarks/cpu_rects.nim and benchmarks/pygame_rects.py compare CPU-only filled rectangles on 640×480 32-bit surfaces. Both clear the surface and draw the same precomputed rectangles. Neither presents a window. Results use one warmup and the median of five runs. Pygame 2.6.1 was installed in an isolated environment for this comparison only.
 
-At 100,000 rectangles, Fig measured 2.623 ms and Pygame 31.187 ms. These results apply only to this workload, build and machine. Different SDL versions and pixel layouts may affect results. Run the Python script with an environment containing pygame to reproduce it.
+At 100,000 rectangles, Fig measured 2.659 ms and Pygame 31.162 ms. These results apply only to this workload, build and machine. Different SDL versions and pixel layouts may affect results. Run the Python script with an environment containing pygame to reproduce it.
 
 Prefer batched rectangles for large uniform workloads, cached textures for repeated images, and a spatial index when collision candidates would otherwise grow quadratically.

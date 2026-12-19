@@ -79,6 +79,7 @@ proc render*(g: Group,w: Window) =
   for s in ordered:
     if not s.alive: continue
     if s.texture != nil:
+      if not s.texture.belongsTo(w): raise newException(FigError,"Sprite texture belongs to another window or is closed")
       s.texture.blit(s.position.x,s.position.y,s.size.x,s.size.y)
     else:
       rectangle(w,s.color,s.bounds(),true)

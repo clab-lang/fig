@@ -13,7 +13,7 @@ let initGamepad* {.importc: "SDL_INIT_GAMEPAD", header: sdl.}: uint32
 
 import std/os
 const bridgeDir = currentSourcePath().parentDir
-{.passC: "-I" & bridgeDir.}
+{.passC: "-I\"" & bridgeDir & "\"".}
 const bridge* = "bridge.h"
 type
   Color* {.importc: "FigColor", header: bridge, bycopy.} = object

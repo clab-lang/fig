@@ -4,6 +4,16 @@ type
     unknown, quit, windowClose, windowResize, focusGained, focusLost,
     keyDown, keyUp, mouseMove, mouseDown, mouseUp, mouseWheel, textInput,
     gamepadAdded, gamepadRemoved, gamepadAxis, gamepadDown, gamepadUp, custom
+  GamepadAxis* = enum
+    leftX, leftY, rightX, rightY, leftTrigger, rightTrigger
+  GamepadButton* = enum
+    padSouth, padEast, padWest, padNorth, padBack, padGuide, padStart,
+    padLeftStick, padRightStick, padLeftShoulder, padRightShoulder,
+    padDpadUp, padDpadDown, padDpadLeft, padDpadRight, padMisc1,
+    padRightPaddle1, padLeftPaddle1, padRightPaddle2, padLeftPaddle2,
+    padTouchpad, padMisc2, padMisc3, padMisc4, padMisc5, padMisc6
+  MouseButton* = enum
+    mouseLeft = 1, mouseMiddle, mouseRight, mouseX1, mouseX2
   Key* = distinct cint
   Event* = object
     kind*: EventKind
@@ -35,11 +45,68 @@ const
   keyW* = Key(26)
   keyEnter* = Key(40)
   keyEscape* = Key(41)
+  keyBackspace* = Key(42)
+  keyTab* = Key(43)
   keySpace* = Key(44)
   keyRight* = Key(79)
   keyLeft* = Key(80)
   keyDownArrow* = Key(81)
   keyUpArrow* = Key(82)
+  keyLeftControl* = Key(224)
+  keyLeftShift* = Key(225)
+  keyLeftAlt* = Key(226)
+  keyRightControl* = Key(228)
+  keyRightShift* = Key(229)
+  keyRightAlt* = Key(230)
+  keyHome* = Key(74)
+  keyDelete* = Key(76)
+  keyEnd* = Key(77)
+
+const
+  keyB* = Key(5)
+  keyC* = Key(6)
+  keyE* = Key(8)
+  keyF* = Key(9)
+  keyG* = Key(10)
+  keyH* = Key(11)
+  keyI* = Key(12)
+  keyJ* = Key(13)
+  keyK* = Key(14)
+  keyL* = Key(15)
+  keyM* = Key(16)
+  keyN* = Key(17)
+  keyO* = Key(18)
+  keyP* = Key(19)
+  keyQ* = Key(20)
+  keyR* = Key(21)
+  keyT* = Key(23)
+  keyU* = Key(24)
+  keyV* = Key(25)
+  keyX* = Key(27)
+  keyY* = Key(28)
+  keyZ* = Key(29)
+  keyDigit0* = Key(39)
+  keyDigit1* = Key(30)
+  keyDigit2* = Key(31)
+  keyDigit3* = Key(32)
+  keyDigit4* = Key(33)
+  keyDigit5* = Key(34)
+  keyDigit6* = Key(35)
+  keyDigit7* = Key(36)
+  keyDigit8* = Key(37)
+  keyDigit9* = Key(38)
+  keyF1* = Key(58)
+  keyF2* = Key(59)
+  keyF3* = Key(60)
+  keyF4* = Key(61)
+  keyF5* = Key(62)
+  keyF6* = Key(63)
+  keyF7* = Key(64)
+  keyF8* = Key(65)
+  keyF9* = Key(66)
+  keyF10* = Key(67)
+  keyF11* = Key(68)
+  keyF12* = Key(69)
 
 proc rawEvent(wait: cint,e: ptr RawEvent): cint {.importc: "fig_event", header: bridge.}
 proc registerRaw(): uint32 {.importc: "fig_register", header: bridge.}
@@ -134,3 +201,25 @@ proc released*(i: Input,k: Key): bool = int(k) in 0..<512 and i.released[int(k)]
 proc mouseHeld*(i: Input,button: int): bool = button in 0..<8 and i.mouseHeld[button]
 proc mousePressed*(i: Input,button: int): bool = button in 0..<8 and i.mousePressed[button]
 proc mouseReleased*(i: Input,button: int): bool = button in 0..<8 and i.mouseReleased[button]
+
+proc `==`*(a,b: Key): bool {.borrow.}
+proc key*(e: Event): Key = Key(e.code.cint)
+
+proc axisRaw(p: pointer,axis: cint): cint {.importc: "fig_pad_axis", header: bridge.}
+proc buttonRaw(p: pointer,button: cint): bool {.importc: "fig_pad_button", header: bridge.}
+proc padAxis*(p: Gamepad,axis: GamepadAxis): float32 =
+  if p == nil or p.p == nil: raise newException(FigError,"Gamepad is closed")
+  let value = axisRaw(p.p,axis.ord.cint).float32
+  if axis in {leftTrigger,rightTrigger}: max(0'f32,value/32767'f32)
+  elif value < 0: value/32768'f32
+  else: value/32767'f32
+proc padButton*(p: Gamepad,button: GamepadButton): bool =
+  if p == nil or p.p == nil: raise newException(FigError,"Gamepad is closed")
+  buttonRaw(p.p,button.ord.cint)
+proc axis*(e: Event): GamepadAxis =
+  if e.kind != gamepadAxis or e.code notin 0..5: raise newException(FigError,"Event is not a gamepad axis")
+  GamepadAxis(e.code)
+proc button*(e: Event): GamepadButton =
+  if e.kind notin {gamepadDown,gamepadUp} or e.code notin 0..25:
+    raise newException(FigError,"Event is not a gamepad button")
+  GamepadButton(e.code)

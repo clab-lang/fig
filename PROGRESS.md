@@ -1,13 +1,16 @@
 # Fig overnight progress
 
 ## Completed
-Phases 0–8 implemented. Phases 0–7 committed. Phase 8 benchmark and stress checks passed. Twenty-five cumulative tests passed. AddressSanitizer stress test passed. Benchmark CSV files and methodology are saved.
+Phases 0–10 implemented and committed locally. The release candidate is prepared locally. No package or repository was published.
+
+## Verification
+Thirty automated tests passed across nine programs. All nine also passed under AddressSanitizer with leak detection. Thirteen application examples compiled and ran using dummy drivers or headless mode. A clean Nimble installation compiled and ran a separate application. The benchmark suite and CPU-only Pygame comparison completed through 100,000 objects.
 
 ## Current work
-Commit Phase 8, then complete documentation, runnable examples and clean package installation tests.
+Automated work is complete. See OVERNIGHT_REPORT.md for results and release status.
 
 ## Unresolved
-Physical display, input devices, controllers and audible playback require manual verification. Valgrind cannot start without loader debug symbols. No elevated installation attempted. Windows and macOS are unverified.
+Physical display, high-DPI, fullscreen, keyboard, mouse, IME, gamepad and audible playback checks require manual verification. Windows and macOS remain unverified. Valgrind could not start because loader debug symbols were unavailable.
 
-## Next
-Complete phases 9–10 and write OVERNIGHT_REPORT.md.
+## Next steps
+Run the deferred hardware checks on suitable systems before public release. Review the release candidate and package name availability before any publication.

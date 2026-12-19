@@ -5,6 +5,7 @@ type
     textures: int
   Surface* = ref object
     h: Handle
+    locks: int
   TextureObj = object
     h: Handle
     owner: Window
@@ -80,8 +81,17 @@ proc newSurface*(w,h: int): Surface =
   new(result)
   result.h = own(native.surface(w.cint,h.cint),3,"Create surface")
 proc close*(s: Surface) =
-  if s != nil: s.h.close()
-proc surfacePtr*(s: Surface): pointer = s.h.checked()
+  if s == nil: return
+  if s.locks != 0: raise newException(FigError,"Cannot close a locked surface")
+  s.h.close()
+proc surfacePtr*(s: Surface): pointer =
+  if s == nil: raise newException(FigError,"Surface is nil")
+  if s.locks != 0: raise newException(FigError,"Surface is locked")
+  s.h.checked()
+proc beginAccess*(s: Surface): pointer =
+  result = s.surfacePtr()
+  inc s.locks
+proc endAccess*(s: Surface) = dec s.locks
 proc adoptSurface*(p: pointer): Surface =
   new(result)
   result.h = own(p,3,"Create surface")
@@ -117,4 +127,13 @@ proc newTexture*(w: Window,s: Surface): Texture =
 proc setAlpha*(t: Texture,a: uint8) = check(native.textureAlpha(t.h.checked(),a),"Set texture alpha")
 proc setColor*(t: Texture,c: Color) = check(native.textureColor(t.h.checked(),c.r,c.g,c.b),"Set texture color")
 proc blit*(t: Texture,x,y,w,h: SomeNumber,angle = 0.0,flip = 0) =
-  check(native.textureDraw(t.owner.rendererPtr(),t.h.checked(),nil,x.cfloat,y.cfloat,w.cfloat,h.cfloat,angle,flip.cint),"Draw texture")
+  if t == nil: raise newException(FigError,"Texture is nil")
+  let p = t.h.checked()
+  check(native.textureDraw(t.owner.rendererPtr(),p,nil,x.cfloat,y.cfloat,w.cfloat,h.cfloat,angle,flip.cint),"Draw texture")
+
+proc belongsTo*(t: Texture,w: Window): bool = t != nil and t.h.p != nil and t.owner == w
+
+proc captureRaw(r: pointer): pointer {.importc: "fig_capture", header: bridge.}
+proc capture*(w: Window): Surface =
+  ## Read the current render target before presenting. This can be expensive.
+  adoptSurface(captureRaw(w.rendererPtr()))

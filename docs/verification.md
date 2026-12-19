@@ -42,4 +42,10 @@ The release benchmark suite ran through 100,000 objects. Measurements and method
 
 ## Phase 9
 
-All 12 application examples compiled and ran with dummy drivers or headless timing. Interactive examples ran for three frames. A local Nimble install into an isolated directory succeeded, and a separate application compiled against the installed package and verified a headless surface. The first installation initialized Nimble's package registry.
+All 13 application examples compiled and ran with dummy drivers or headless timing. Interactive examples ran for three frames. A local Nimble install into an isolated directory succeeded, and a separate application compiled against the installed package and verified a headless surface. The first installation initialized Nimble's package registry.
+
+## Phase 10
+
+The final regression suite passed 30 tests across nine test programs. All nine programs also passed with AddressSanitizer and leak detection enabled. Renderer readback verified offscreen pixels. The isolated Nimble installation smoke test and all 13 application examples passed. A separate source-path test with spaces in the directory name passed.
+
+The release candidate remains unverified on Windows, macOS and physical graphics or audio hardware.

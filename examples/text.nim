@@ -18,6 +18,8 @@ try:
     while pollEvent(e):
       i.update(e)
       if e.kind == textInput: text.add e.text
+    if i.pressed(keyBackspace) and text.runeLen > 0:
+      text = text.runeSubStr(0,text.runeLen-1)
     if i.pressed(keyEscape): break
     w.fill(Black)
     w.drawText(font,text,White,320,200,center)

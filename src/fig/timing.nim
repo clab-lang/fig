@@ -51,7 +51,7 @@ proc initFixedStep*(hz = 60.0,maxSteps = 8): FixedStep =
   FixedStep(step:1/hz,maxSteps:maxSteps)
 proc advance*(f: var FixedStep,dt: float64): int =
   ## Return the number of simulation steps due. Excess whole steps are dropped.
-  if f.step <= 0 or dt < 0 or classify(dt) in {fcNan,fcInf,fcNegInf}:
+  if f.step <= 0 or f.maxSteps <= 0 or classify(f.step) in {fcNan,fcInf,fcNegInf} or dt < 0 or classify(dt) in {fcNan,fcInf,fcNegInf}:
     raise newException(FigError,"Invalid fixed timestep or elapsed time")
   f.accumulator += dt
   let due = floor(f.accumulator/f.step + 1e-9)
@@ -63,6 +63,8 @@ proc alpha*(f: FixedStep): float64 = f.accumulator/f.step
 proc schedule*(t: var Timers,delay: float64,repeat = false): int =
   if delay <= 0 or classify(delay) in {fcNan,fcInf,fcNegInf}:
     raise newException(FigError,"Timer delay must be finite and positive")
+  if t.now+delay <= t.now:
+    raise newException(FigError,"Timer delay is below clock precision")
   inc t.nextId
   result = t.nextId
   t.items.add Timer(id:result,due:t.now+delay,interval:delay,repeat:repeat)
@@ -80,7 +82,9 @@ proc advance*(t: var Timers,dt: float64): seq[int] =
     while item.due <= t.now + 1e-12:
       result.add item.id
       if not item.repeat: break
-      item.due += item.interval
+      let next = item.due + item.interval
+      if next <= item.due: raise newException(FigError,"Recurring timer exceeded clock precision")
+      item.due = next
     if not item.repeat and item.due <= t.now + 1e-12:
       t.items.delete(i)
     else:

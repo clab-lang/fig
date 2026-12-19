@@ -26,6 +26,10 @@ suite "events":
     i.update(Event(kind: focusLost))
     check i.released(keyA)
     check not i.held(keyA)
+  test "typed gamepad events":
+    check Event(kind:gamepadAxis,code:2).axis == rightX
+    check Event(kind:gamepadDown,code:0).button == padSouth
+    expect FigError: discard Event(kind:keyDown,code:4).axis
   test "gamepad discovery":
     discard gamepads()
 shutdown()

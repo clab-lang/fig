@@ -138,4 +138,15 @@ static inline bool fig_rects(void *r,const FigRect *a,int n) {
  }
  return true;
 }
+
+static inline int fig_pad_axis(void *p,int axis) { return SDL_GetGamepadAxis(p,(SDL_GamepadAxis)axis); }
+static inline bool fig_pad_button(void *p,int button) { return SDL_GetGamepadButton(p,(SDL_GamepadButton)button); }
+
+static inline void *fig_capture(void *r) {
+ SDL_Surface *s=SDL_RenderReadPixels(r,NULL);
+ if(!s) return NULL;
+ SDL_Surface *out=SDL_ConvertSurface(s,SDL_PIXELFORMAT_RGBA32);
+ SDL_DestroySurface(s);
+ return out;
+}
 #endif

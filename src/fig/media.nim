@@ -1,3 +1,4 @@
+import std/math
 import ./[core, native, colors, display]
 {.compile: "media_bridge.c".}
 {.passL: "-lSDL3_ttf".}
@@ -35,6 +36,8 @@ proc loadSound*(path: string): Sound =
   result.h = own(soundRaw(path.cstring),5,"Load WAV")
 proc tone*(frequency,seconds: float): Sound =
   requireInit()
+  if classify(frequency) in {fcNan,fcInf,fcNegInf} or classify(seconds) in {fcNan,fcInf,fcNegInf} or seconds < 1.0/44100:
+    raise newException(FigError,"Tone frequency and duration must be finite, with at least one sample")
   new(result)
   result.h = own(toneRaw(frequency.cfloat,seconds.cfloat),5,"Create tone")
 proc volumeCheck(gain: float) =
