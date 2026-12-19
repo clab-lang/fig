@@ -12,6 +12,7 @@ type
     alive*: bool
   Group* = object
     items: seq[Sprite]
+    members: HashSet[pointer]
   SpatialIndex* = object
     cell: int
     cells: Table[(int,int),seq[Sprite]]
@@ -53,11 +54,15 @@ proc update*(s: Sprite,dt: float32) =
   if s.alive: s.position = s.position+s.velocity*dt
 proc add*(g: var Group,s: Sprite) =
   if s == nil: raise newException(FigError,"Cannot add a nil sprite")
-  if s notin g.items: g.items.add s
+  let key = cast[pointer](s)
+  if key notin g.members:
+    g.members.incl key
+    g.items.add s
 proc remove*(g: var Group,s: Sprite) =
   for i in 0..<g.items.len:
     if g.items[i] == s:
       g.items.delete(i)
+      g.members.excl cast[pointer](s)
       break
 proc len*(g: Group): int = g.items.len
 iterator sprites*(g: Group): Sprite =
@@ -65,6 +70,8 @@ iterator sprites*(g: Group): Sprite =
 proc update*(g: var Group,dt: float32) =
   for s in g.items: s.update(dt)
   g.items.keepItIf(it.alive)
+  g.members.clear()
+  for s in g.items: g.members.incl cast[pointer](s)
 proc render*(g: Group,w: Window) =
   # Sort references only when drawing so insertion order remains stable.
   var ordered = g.items

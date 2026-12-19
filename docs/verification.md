@@ -33,3 +33,9 @@ Twenty cumulative tests passed. The sprite dodge example compiled and ran for th
 ## Phase 7
 
 Twenty-three cumulative tests passed, including Unicode font rendering and audio channel controls with SDL's dummy audio driver. Audio playground and text examples ran for three dummy-driver frames. Audible output and visual text quality require manual verification.
+
+## Phase 8
+
+Twenty-five cumulative tests passed, including 100 window lifecycles and 1,000 texture lifecycles. The stress test passed under AddressSanitizer with leak detection enabled. Valgrind could not start because the system dynamic loader lacks the required debug symbols. No system packages were installed.
+
+The release benchmark suite ran through 100,000 objects. Measurements and methodology are in docs/performance.md and benchmarks/*.csv. A CPU-only Pygame comparison was run using an isolated environment.
