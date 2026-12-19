@@ -100,3 +100,7 @@ finally:
   screen.close()
   shutdown()
 ```
+
+## Live verification follow-up
+
+A subsequent live Wayland/OpenGL probe passed readback, resize, fullscreen and VSync checks. UTF-8 rendering and PulseAudio playback completed. The interactive test received keyboard and text events. No gamepads were detected. Visual and audible quality, mouse and scroll input remain unconfirmed. See [live verification](docs/live-verification.md).

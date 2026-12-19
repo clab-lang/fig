@@ -1,0 +1,20 @@
+# Live verification
+
+A live Linux desktop probe ran on 2026-12-19 using Wayland and SDL's OpenGL renderer. The probe read back the expected red pixels at 320×240, after resizing to 480×360, and in fullscreen. The fullscreen window reported 1920×1080 and the readback viewport was 1440×1080. VSync was enabled successfully.
+
+SDL3_ttf rendered a UTF-8 string into a 141×25 surface. A PulseAudio stream through PipeWire completed playback. A separate 0.35-second audio probe completed in approximately 0.36 seconds.
+
+The interactive diagnostic received keyboard and UTF-8 text events. It also received a resize event, which can be generated during window creation. Mouse motion, scrolling and user-initiated resizing were not confirmed during that run. No gamepads were detected. Visual quality and audible quality still need the user's observation.
+
+## Reproduce
+
+Run on a desktop with the desired SDL drivers available.
+
+```sh
+nim c -d:release --path:src -r tools/live_check.nim
+nim c -d:release --path:src -r tools/live_probe.nim
+```
+
+The interactive check closes after three minutes or on Escape. Press C to confirm visual quality, V for VSync, F11 for fullscreen, Space for a tone, and type to test text input. Move, click, scroll and resize to exercise the remaining prompts.
+
+The automated live probe briefly enters fullscreen and plays a short tone. It restores the window afterward. Run it when that behavior is appropriate for the desktop session.

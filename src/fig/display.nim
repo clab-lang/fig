@@ -137,3 +137,13 @@ proc captureRaw(r: pointer): pointer {.importc: "fig_capture", header: bridge.}
 proc capture*(w: Window): Surface =
   ## Read the current render target before presenting. This can be expensive.
   adoptSurface(captureRaw(w.rendererPtr()))
+
+proc getVideoDriver(): cstring {.importc: "SDL_GetCurrentVideoDriver", header: sdl.}
+proc getRendererName(r: pointer): cstring {.importc: "SDL_GetRendererName", header: sdl.}
+proc videoDriver*(): string =
+  requireVideo()
+  let p = getVideoDriver()
+  if p == nil: "" else: $p
+proc rendererName*(w: Window): string =
+  let p = getRendererName(w.rendererPtr())
+  if p == nil: "" else: $p

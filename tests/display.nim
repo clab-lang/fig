@@ -38,7 +38,9 @@ suite "display":
     s.close()
     w.close()
   test "window texture ownership":
+    check videoDriver().len > 0
     let w = setMode(64,64,"test",hidden=true)
+    check w.rendererName().len > 0
     let s = newSurface(4,4)
     s.fill(Green)
     let t = w.newTexture(s)

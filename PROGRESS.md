@@ -14,3 +14,6 @@ Physical display, high-DPI, fullscreen, keyboard, mouse, IME, gamepad and audibl
 
 ## Next steps
 Run the deferred hardware checks on suitable systems before public release. Review the release candidate and package name availability before any publication.
+
+## Live follow-up
+A Wayland/OpenGL live probe passed pixel readback, resizing, fullscreen, VSync, UTF-8 rendering and PulseAudio playback. The interactive run received keyboard and text events. Mouse, scrolling, physical visual/audio quality and controller input remain unconfirmed. See docs/live-verification.md.
