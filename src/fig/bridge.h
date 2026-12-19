@@ -59,4 +59,64 @@ static inline bool fig_render_clip(void *r,const FigRect *rect) {
   SDL_Rect a; if(rect) a=fig_rect(*rect);
   return SDL_SetRenderClipRect(r,rect?&a:NULL);
 }
+
+typedef struct {
+ int kind, code, value, repeat;
+ uint32_t window, device;
+ uint64_t time;
+ float x,y,dx,dy;
+ const char *text;
+} FigEvent;
+static inline int fig_event(int wait,FigEvent *out) {
+ SDL_Event e;
+ if(!(wait<0?SDL_WaitEvent(&e):wait>0?SDL_WaitEventTimeout(&e,wait):SDL_PollEvent(&e))) return 0;
+ SDL_zero(*out);
+ out->time=e.common.timestamp;
+ switch(e.type) {
+ case SDL_EVENT_QUIT: out->kind=1; break;
+ case SDL_EVENT_WINDOW_CLOSE_REQUESTED: out->kind=2; out->window=e.window.windowID; break;
+ case SDL_EVENT_WINDOW_RESIZED: case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
+   out->kind=3; out->window=e.window.windowID; out->x=e.window.data1; out->y=e.window.data2; break;
+ case SDL_EVENT_WINDOW_FOCUS_GAINED: out->kind=4; out->window=e.window.windowID; break;
+ case SDL_EVENT_WINDOW_FOCUS_LOST: out->kind=5; out->window=e.window.windowID; break;
+ case SDL_EVENT_KEY_DOWN: case SDL_EVENT_KEY_UP:
+   out->kind=e.type==SDL_EVENT_KEY_DOWN?6:7; out->window=e.key.windowID;
+   out->code=e.key.scancode; out->value=e.key.key; out->repeat=e.key.repeat; break;
+ case SDL_EVENT_MOUSE_MOTION:
+   out->kind=8; out->window=e.motion.windowID; out->x=e.motion.x; out->y=e.motion.y;
+   out->dx=e.motion.xrel; out->dy=e.motion.yrel; break;
+ case SDL_EVENT_MOUSE_BUTTON_DOWN: case SDL_EVENT_MOUSE_BUTTON_UP:
+   out->kind=e.type==SDL_EVENT_MOUSE_BUTTON_DOWN?9:10; out->window=e.button.windowID;
+   out->code=e.button.button; out->value=e.button.clicks; out->x=e.button.x; out->y=e.button.y; break;
+ case SDL_EVENT_MOUSE_WHEEL:
+   out->kind=11; out->window=e.wheel.windowID;
+   out->dx=e.wheel.x*(e.wheel.direction==SDL_MOUSEWHEEL_FLIPPED?-1:1);
+   out->dy=e.wheel.y*(e.wheel.direction==SDL_MOUSEWHEEL_FLIPPED?-1:1); break;
+ case SDL_EVENT_TEXT_INPUT: out->kind=12; out->window=e.text.windowID; out->text=e.text.text; break;
+ case SDL_EVENT_GAMEPAD_ADDED: case SDL_EVENT_GAMEPAD_REMOVED:
+   out->kind=e.type==SDL_EVENT_GAMEPAD_ADDED?13:14; out->device=e.gdevice.which; break;
+ case SDL_EVENT_GAMEPAD_AXIS_MOTION:
+   out->kind=15; out->device=e.gaxis.which; out->code=e.gaxis.axis; out->value=e.gaxis.value; break;
+ case SDL_EVENT_GAMEPAD_BUTTON_DOWN: case SDL_EVENT_GAMEPAD_BUTTON_UP:
+   out->kind=e.type==SDL_EVENT_GAMEPAD_BUTTON_DOWN?16:17; out->device=e.gbutton.which;
+   out->code=e.gbutton.button; break;
+ default:
+   if(e.type>=SDL_EVENT_USER && e.type<SDL_EVENT_LAST) {
+     out->kind=18; out->code=e.user.code; out->value=e.type; out->window=e.user.windowID;
+   }
+ }
+ return 1;
+}
+static inline uint32_t fig_register(void) { return SDL_RegisterEvents(1); }
+static inline bool fig_post(uint32_t type,int code,uint32_t window) {
+ SDL_Event e; SDL_zero(e); e.type=type; e.user.code=code; e.user.windowID=window; return SDL_PushEvent(&e);
+}
+static inline bool fig_test_key(int code,int down) {
+ SDL_Event e; SDL_zero(e); e.type=down?SDL_EVENT_KEY_DOWN:SDL_EVENT_KEY_UP;
+ e.key.scancode=(SDL_Scancode)code; e.key.down=down!=0; return SDL_PushEvent(&e);
+}
+static inline uint32_t *fig_gamepads(int *n) { return SDL_GetGamepads(n); }
+static inline void fig_free(void *p) { SDL_free(p); }
+static inline void *fig_pad(uint32_t id) { return SDL_OpenGamepad(id); }
+static inline void fig_pad_close(void *p) { SDL_CloseGamepad(p); }
 #endif

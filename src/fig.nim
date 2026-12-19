@@ -2,3 +2,5 @@ import fig/[core, colors, display]
 export core.FigError, core.initialize, core.shutdown, core.backendVersion
 export colors
 export display except rendererPtr, windowPtr, surfacePtr, adoptSurface
+import fig/events
+export events

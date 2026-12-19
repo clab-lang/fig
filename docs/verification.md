@@ -9,3 +9,7 @@ Foundation tests passed (2 tests). The example initialized SDL and shut down suc
 ## Phase 1
 
 Five total tests passed, including surface clipping, blitting, pixel reads and writes, texture ownership and automatic cleanup. The hidden-window hello example rendered and presented using the dummy driver. Physical display, high-DPI, fullscreen and GPU behavior remain unverified.
+
+## Phase 2
+
+Eight cumulative tests passed, including synthetic key transitions, custom events and gamepad discovery. Hello and input examples compiled and ran for three frames with the dummy driver. Physical keyboard, mouse, IME and controller input remain unverified.
