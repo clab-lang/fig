@@ -1,0 +1,127 @@
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file '/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79111 lines; 0.470s; 89.73MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/audit_geometry.nim; out: /home/calebw/.cache/nim/audit_geometry_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.610s; 24.809MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/audit_geometry.nim; out: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/audit_geometry [SuccessX]
+Hint: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/audit_geometry [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file '/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79182 lines; 0.492s; 89.73MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/audit_resources.nim; out: /home/calebw/.cache/nim/audit_resources_d [SuccessX]
+CC: fig/sprites.nim
+CC: audit_resources.nim
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.746s; 24.809MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/audit_resources.nim; out: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/audit_resources [SuccessX]
+Hint: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/audit_resources [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file '/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79161 lines; 0.483s; 89.758MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/display.nim; out: /home/calebw/.cache/nim/display_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.624s; 24.82MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/display.nim; out: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/display [SuccessX]
+Hint: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/display [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file '/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79134 lines; 0.475s; 89.758MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/events.nim; out: /home/calebw/.cache/nim/events_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.615s; 24.82MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/events.nim; out: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/events [SuccessX]
+Hint: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/events [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file '/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79111 lines; 0.470s; 89.754MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/foundation.nim; out: /home/calebw/.cache/nim/foundation_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.611s; 24.82MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/foundation.nim; out: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/foundation [SuccessX]
+Hint: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/foundation [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file '/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79131 lines; 0.502s; 89.758MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/geometry.nim; out: /home/calebw/.cache/nim/geometry_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.643s; 24.82MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/geometry.nim; out: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/geometry [SuccessX]
+Hint: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/geometry [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file '/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79147 lines; 0.487s; 89.762MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/images.nim; out: /home/calebw/.cache/nim/images_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.633s; 24.82MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/images.nim; out: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/images [SuccessX]
+Hint: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/images [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file '/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79147 lines; 0.481s; 89.758MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/input_cycles.nim; out: /home/calebw/.cache/nim/input_cycles_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.621s; 24.82MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/input_cycles.nim; out: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/input_cycles [SuccessX]
+Hint: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/input_cycles [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file '/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79156 lines; 0.475s; 89.758MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/media.nim; out: /home/calebw/.cache/nim/media_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.615s; 24.82MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/media.nim; out: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/media [SuccessX]
+Hint: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/media [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file '/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79130 lines; 0.475s; 89.758MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/sprites.nim; out: /home/calebw/.cache/nim/sprites_d [SuccessX]
+CC: fig/colors.nim
+CC: fig/geometry.nim
+CC: tables.nim
+CC: fig/sprites.nim
+CC: sprites.nim
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.693s; 24.82MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/sprites.nim; out: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/sprites [SuccessX]
+Hint: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/sprites [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file '/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79119 lines; 0.476s; 89.75MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/stress.nim; out: /home/calebw/.cache/nim/stress_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.618s; 24.82MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/stress.nim; out: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/stress [SuccessX]
+Hint: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/stress [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file '/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79128 lines; 0.480s; 89.758MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/timing.nim; out: /home/calebw/.cache/nim/timing_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.621s; 24.82MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/timing.nim; out: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/timing [SuccessX]
+Hint: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/timing [Exec]

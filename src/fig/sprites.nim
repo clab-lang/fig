@@ -49,7 +49,9 @@ proc newSprite*(position,size: Vec2,color = White,layer = 0,texture: Texture = n
   if size.x <= 0 or size.y <= 0: raise newException(FigError,"Sprite size must be positive")
   Sprite(position:position,size:size,color:color,layer:layer,texture:texture,alive:true)
 proc bounds*(s: Sprite): Rect =
-  rect(floor(s.position.x).int,floor(s.position.y).int,ceil(s.size.x).int,ceil(s.size.y).int)
+  let x = floor(s.position.x).int
+  let y = floor(s.position.y).int
+  rect(x,y,ceil(s.position.x+s.size.x).int-x,ceil(s.position.y+s.size.y).int-y)
 proc update*(s: Sprite,dt: float32) =
   if s.alive: s.position = s.position+s.velocity*dt
 proc add*(g: var Group,s: Sprite) =
@@ -68,10 +70,14 @@ proc len*(g: Group): int = g.items.len
 iterator sprites*(g: Group): Sprite =
   for s in g.items: yield s
 proc update*(g: var Group,dt: float32) =
-  for s in g.items: s.update(dt)
-  g.items.keepItIf(it.alive)
-  g.members.clear()
-  for s in g.items: g.members.incl cast[pointer](s)
+  var hasDead = false
+  for s in g.items:
+    s.update(dt)
+    if not s.alive: hasDead = true
+  if hasDead:
+    g.items.keepItIf(it.alive)
+    g.members.clear()
+    for s in g.items: g.members.incl cast[pointer](s)
 proc render*(g: Group,w: Window) =
   # Sort references only when drawing so insertion order remains stable.
   var ordered = g.items
@@ -83,7 +89,9 @@ proc render*(g: Group,w: Window) =
       s.texture.blit(s.position.x,s.position.y,s.size.x,s.size.y)
     else:
       rectangle(w,s.color,s.bounds(),true)
-proc collides*(a,b: Sprite): bool = overlaps(a.bounds(),b.bounds())
+proc collides*(a,b: Sprite): bool =
+  a.position.x < b.position.x+b.size.x and b.position.x < a.position.x+a.size.x and
+    a.position.y < b.position.y+b.size.y and b.position.y < a.position.y+a.size.y
 proc circleCollides*(a,b: Sprite): bool =
   let ac = a.position+a.size*0.5
   let bc = b.position+b.size*0.5

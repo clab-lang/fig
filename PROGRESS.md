@@ -22,3 +22,6 @@ A Wayland/OpenGL live probe passed pixel readback, resizing, fullscreen, VSync, 
 Added a focused live input diagnostic and SDL event-path regression tests. The first live run timed out without input cycles. A second diagnostic is available for physical verification. Automated tests cover 100 keyboard and 100 mouse cycles.
 
 The second physical input run passed. The user confirmed all controls worked. The log recorded complete cycles for all seven controls, a chord and wheel input, and zero state mismatches. See docs/live-verification.md.
+
+## Final engineering audit
+The audit repaired fractional sprite bounds and unnecessary group-update membership rebuilding. Release and sanitizer suites passed 40 tests each. Native Wayland, X11 and PulseAudio probes passed. See audit/ for measurements, coverage, reproduction instructions and the final stability result. Physical controller and high-DPI verification remain open.

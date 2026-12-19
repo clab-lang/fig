@@ -1,0 +1,69 @@
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file '/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/config.nims' [Conf]
+..........................................................................................................................................
+/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/benchmarks/suite.nim(2, 34) Warning: imported and not used: 'os' [UnusedImport]
+Hint: codegen mm: orc; threads: on; opt: speed; options: -d:release
+74084 lines; 0.428s; 89.773MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/benchmarks/suite.nim; out: /home/calebw/.cache/nim/suite_r [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: speed; options: -d:release
+21722 lines; 0.571s; 24.82MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/benchmarks/suite.nim; out: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/suite [SuccessX]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file '/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/config.nims' [Conf]
+..........................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: speed; options: -d:release
+73999 lines; 0.421s; 89.773MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/benchmarks/memory.nim; out: /home/calebw/.cache/nim/memory_r [SuccessX]
+CC: image_bridge
+CC: media_bridge
+CC: system/exceptions.nim
+CC: std/private/digitsutils.nim
+CC: std/assertions.nim
+CC: system/dollars.nim
+CC: std/syncio.nim
+CC: system.nim
+CC: parseutils.nim
+CC: math.nim
+CC: strutils.nim
+CC: times.nim
+CC: std/envvars.nim
+CC: std/cmdline.nim
+CC: fig/native.nim
+CC: fig/core.nim
+CC: fig/colors.nim
+CC: fig/display.nim
+CC: fig/geometry.nim
+CC: fig/timing.nim
+CC: sets.nim
+CC: fig/sprites.nim
+CC: memory.nim
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: speed; options: -d:release
+21722 lines; 3.450s; 24.82MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/benchmarks/memory.nim; out: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/memory [SuccessX]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file '/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/config.nims' [Conf]
+..........................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: speed; options: -d:release
+73999 lines; 0.421s; 89.734MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/benchmarks/cpu_rects.nim; out: /home/calebw/.cache/nim/cpu_rects_r [SuccessX]
+CC: image_bridge
+CC: media_bridge
+CC: system/exceptions.nim
+CC: std/private/digitsutils.nim
+CC: std/assertions.nim
+CC: system/dollars.nim
+CC: system.nim
+CC: algorithm.nim
+CC: strutils.nim
+CC: times.nim
+CC: std/envvars.nim
+CC: std/cmdline.nim
+CC: fig/core.nim
+CC: fig/colors.nim
+CC: fig/display.nim
+CC: fig/draw.nim
+CC: fig/timing.nim
+CC: cpu_rects.nim
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: speed; options: -d:release
+21722 lines; 3.417s; 24.809MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/benchmarks/cpu_rects.nim; out: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/cpu_rects [SuccessX]

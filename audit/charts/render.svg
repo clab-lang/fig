@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="sans-serif" fill="#17263a">
+<text x="30" y="32" font-size="22" font-weight="bold">Rendering throughput</text>
+<path d="M92.0 62 V430" stroke="#e0e7eb"/>
+<text x="92.0" y="450" text-anchor="middle" font-size="12">100</text>
+<path d="M231.5 62 V430" stroke="#e0e7eb"/>
+<text x="231.5" y="450" text-anchor="middle" font-size="12">1000</text>
+<path d="M371.0 62 V430" stroke="#e0e7eb"/>
+<text x="371.0" y="450" text-anchor="middle" font-size="12">10000</text>
+<path d="M510.5 62 V430" stroke="#e0e7eb"/>
+<text x="510.5" y="450" text-anchor="middle" font-size="12">100000</text>
+<path d="M650.0 62 V430" stroke="#e0e7eb"/>
+<text x="650.0" y="450" text-anchor="middle" font-size="12">1e+06</text>
+<path d="M92 430.0 H650" stroke="#e0e7eb"/>
+<text x="82" y="434.0" text-anchor="end" font-size="12">0.01</text>
+<path d="M92 356.4 H650" stroke="#e0e7eb"/>
+<text x="82" y="360.4" text-anchor="end" font-size="12">0.1</text>
+<path d="M92 282.8 H650" stroke="#e0e7eb"/>
+<text x="82" y="286.8" text-anchor="end" font-size="12">1</text>
+<path d="M92 209.2 H650" stroke="#e0e7eb"/>
+<text x="82" y="213.2" text-anchor="end" font-size="12">10</text>
+<path d="M92 135.6 H650" stroke="#e0e7eb"/>
+<text x="82" y="139.6" text-anchor="end" font-size="12">100</text>
+<path d="M92 62.0 H650" stroke="#e0e7eb"/>
+<text x="82" y="66.0" text-anchor="end" font-size="12">1000</text>
+<path d="M92 192.9 H650" stroke="#a33" stroke-dasharray="6 4"/>
+<polyline points="92.0,354.2 231.5,301.5 329.0,252.5 371.0,230.3 426.5,202.0 468.5,179.9 510.5,157.6 566.0,128.5" fill="none" stroke="#007e87" stroke-width="2.5"/>
+<circle cx="92.0" cy="354.2" r="3.5" fill="#007e87"/>
+<circle cx="231.5" cy="301.5" r="3.5" fill="#007e87"/>
+<circle cx="329.0" cy="252.5" r="3.5" fill="#007e87"/>
+<circle cx="371.0" cy="230.3" r="3.5" fill="#007e87"/>
+<circle cx="426.5" cy="202.0" r="3.5" fill="#007e87"/>
+<circle cx="468.5" cy="179.9" r="3.5" fill="#007e87"/>
+<circle cx="510.5" cy="157.6" r="3.5" fill="#007e87"/>
+<circle cx="566.0" cy="128.5" r="3.5" fill="#007e87"/>
+<text x="665" y="80" font-size="12" fill="#007e87">rect</text>
+<polyline points="92.0,311.6 231.5,243.3 329.0,192.3 371.0,170.3 426.5,140.9 468.5,118.5 510.5,96.7 566.0,66.8" fill="none" stroke="#e36d36" stroke-width="2.5"/>
+<circle cx="92.0" cy="311.6" r="3.5" fill="#e36d36"/>
+<circle cx="231.5" cy="243.3" r="3.5" fill="#e36d36"/>
+<circle cx="329.0" cy="192.3" r="3.5" fill="#e36d36"/>
+<circle cx="371.0" cy="170.3" r="3.5" fill="#e36d36"/>
+<circle cx="426.5" cy="140.9" r="3.5" fill="#e36d36"/>
+<circle cx="468.5" cy="118.5" r="3.5" fill="#e36d36"/>
+<circle cx="510.5" cy="96.7" r="3.5" fill="#e36d36"/>
+<circle cx="566.0" cy="66.8" r="3.5" fill="#e36d36"/>
+<text x="665" y="102" font-size="12" fill="#e36d36">circle</text>
+<polyline points="92.0,365.9 231.5,334.3 329.0,294.5 371.0,273.9 426.5,244.2 468.5,222.9 510.5,201.2 566.0,172.7" fill="none" stroke="#526bc4" stroke-width="2.5"/>
+<circle cx="92.0" cy="365.9" r="3.5" fill="#526bc4"/>
+<circle cx="231.5" cy="334.3" r="3.5" fill="#526bc4"/>
+<circle cx="329.0" cy="294.5" r="3.5" fill="#526bc4"/>
+<circle cx="371.0" cy="273.9" r="3.5" fill="#526bc4"/>
+<circle cx="426.5" cy="244.2" r="3.5" fill="#526bc4"/>
+<circle cx="468.5" cy="222.9" r="3.5" fill="#526bc4"/>
+<circle cx="510.5" cy="201.2" r="3.5" fill="#526bc4"/>
+<circle cx="566.0" cy="172.7" r="3.5" fill="#526bc4"/>
+<text x="665" y="124" font-size="12" fill="#526bc4">line</text>
+<polyline points="92.0,343.5 231.5,283.3 329.0,233.4 371.0,211.6 426.5,182.5 468.5,160.5 510.5,138.0 566.0,108.5" fill="none" stroke="#a33a8a" stroke-width="2.5"/>
+<circle cx="92.0" cy="343.5" r="3.5" fill="#a33a8a"/>
+<circle cx="231.5" cy="283.3" r="3.5" fill="#a33a8a"/>
+<circle cx="329.0" cy="233.4" r="3.5" fill="#a33a8a"/>
+<circle cx="371.0" cy="211.6" r="3.5" fill="#a33a8a"/>
+<circle cx="426.5" cy="182.5" r="3.5" fill="#a33a8a"/>
+<circle cx="468.5" cy="160.5" r="3.5" fill="#a33a8a"/>
+<circle cx="510.5" cy="138.0" r="3.5" fill="#a33a8a"/>
+<circle cx="566.0" cy="108.5" r="3.5" fill="#a33a8a"/>
+<text x="665" y="146" font-size="12" fill="#a33a8a">textured</text>
+<polyline points="92.0,353.7 231.5,300.0 329.0,251.5 371.0,229.6 426.5,200.2 468.5,178.9 510.5,156.4 566.0,126.7" fill="none" stroke="#49843c" stroke-width="2.5"/>
+<circle cx="92.0" cy="353.7" r="3.5" fill="#49843c"/>
+<circle cx="231.5" cy="300.0" r="3.5" fill="#49843c"/>
+<circle cx="329.0" cy="251.5" r="3.5" fill="#49843c"/>
+<circle cx="371.0" cy="229.6" r="3.5" fill="#49843c"/>
+<circle cx="426.5" cy="200.2" r="3.5" fill="#49843c"/>
+<circle cx="468.5" cy="178.9" r="3.5" fill="#49843c"/>
+<circle cx="510.5" cy="156.4" r="3.5" fill="#49843c"/>
+<circle cx="566.0" cy="126.7" r="3.5" fill="#49843c"/>
+<text x="665" y="168" font-size="12" fill="#49843c">moving</text>
+<polyline points="92.0,325.6 231.5,263.7 329.0,217.4 371.0,196.4 426.5,168.1 468.5,146.3 510.5,124.3 566.0,95.1" fill="none" stroke="#b09500" stroke-width="2.5"/>
+<circle cx="92.0" cy="325.6" r="3.5" fill="#b09500"/>
+<circle cx="231.5" cy="263.7" r="3.5" fill="#b09500"/>
+<circle cx="329.0" cy="217.4" r="3.5" fill="#b09500"/>
+<circle cx="371.0" cy="196.4" r="3.5" fill="#b09500"/>
+<circle cx="426.5" cy="168.1" r="3.5" fill="#b09500"/>
+<circle cx="468.5" cy="146.3" r="3.5" fill="#b09500"/>
+<circle cx="510.5" cy="124.3" r="3.5" fill="#b09500"/>
+<circle cx="566.0" cy="95.1" r="3.5" fill="#b09500"/>
+<text x="665" y="190" font-size="12" fill="#b09500">mixed</text>
+<polyline points="92.0,357.3 231.5,304.7 329.0,257.1 371.0,235.3 426.5,206.4 468.5,184.1 510.5,161.6 566.0,132.2" fill="none" stroke="#526477" stroke-width="2.5"/>
+<circle cx="92.0" cy="357.3" r="3.5" fill="#526477"/>
+<circle cx="231.5" cy="304.7" r="3.5" fill="#526477"/>
+<circle cx="329.0" cy="257.1" r="3.5" fill="#526477"/>
+<circle cx="371.0" cy="235.3" r="3.5" fill="#526477"/>
+<circle cx="426.5" cy="206.4" r="3.5" fill="#526477"/>
+<circle cx="468.5" cy="184.1" r="3.5" fill="#526477"/>
+<circle cx="510.5" cy="161.6" r="3.5" fill="#526477"/>
+<circle cx="566.0" cy="132.2" r="3.5" fill="#526477"/>
+<text x="665" y="212" font-size="12" fill="#526477">batch</text>
+<text x="371.0" y="482" text-anchor="middle" font-size="14">Objects (log scale)</text>
+<text transform="translate(22 250) rotate(-90)" text-anchor="middle" font-size="14">Median completed frame ms (log scale)</text>
+</g></svg>

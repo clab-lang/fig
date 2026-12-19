@@ -1,0 +1,2 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/work/pygame-env, got /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/../../work/pygame-env
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/work/pygame-env, got /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/../../work/pygame-env

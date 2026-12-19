@@ -1,0 +1,64 @@
+
+[Suite] fractional sprite geometry
+  [OK] bounds enclose fractional extents
+  [OK] sprite collision uses fractional positions
+
+[Suite] audit resources
+  [OK] repeated initialization and shutdown
+  [OK] closed resources reject access and close is idempotent
+  [OK] large textures and owner mismatch
+  [OK] malformed image and missing assets
+  [OK] cleanup through an exception
+  [OK] group membership after removing dead sprites
+
+[Suite] display
+  [OK] surface pixels, clipping and blit
+  [OK] surface alpha blending
+  [OK] renderer readback
+  [OK] window texture ownership
+  [OK] automatic texture cleanup
+
+[Suite] events
+  [OK] custom events
+  [OK] key transitions and focus loss
+  [OK] typed gamepad events
+  [OK] gamepad discovery
+
+[Suite] foundation
+  [OK] SDL version
+  [OK] initialization is repeatable
+
+[Suite] geometry and drawing
+  [OK] vectors and bounds
+  [OK] raster shapes
+  [OK] window workload
+
+[Suite] images
+  [OK] round trips
+  [OK] transforms and bulk pixels
+  [OK] locked surfaces reject unsafe operations
+  [OK] missing image
+
+[Suite] SDL input cycles
+  [OK] keyboard press repeat release and chord
+  [OK] mouse buttons and focus release
+
+[Suite] media
+  [OK] font measurement and rendering
+  [OK] audio channels and voice control
+  [OK] WAV loading and playback completion
+  [OK] missing font
+
+[Suite] sprites
+  [OK] masks
+  [OK] groups and collisions
+
+[Suite] resource stress
+  [OK] repeated windows and textures
+  [OK] shutdown rejects live resources
+
+[Suite] timing
+  [OK] fixed step is deterministic
+  [OK] timers
+  [OK] frame limiter
+  [OK] headless windows rejected

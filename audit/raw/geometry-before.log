@@ -1,0 +1,48 @@
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file '/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79107 lines; 0.492s; 89.73MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/audit_geometry.nim; out: /home/calebw/.cache/nim/audit_geometry_d [SuccessX]
+CC: image_bridge
+CC: media_bridge
+CC: system/exceptions.nim
+CC: std/private/digitsutils.nim
+CC: std/assertions.nim
+CC: std/objectdollar.nim
+CC: system/dollars.nim
+CC: std/syncio.nim
+CC: system.nim
+CC: std/exitprocs.nim
+CC: math.nim
+CC: unicode.nim
+CC: strutils.nim
+CC: streams.nim
+CC: times.nim
+CC: hashes.nim
+CC: sets.nim
+CC: std/envvars.nim
+CC: std/cmdline.nim
+CC: strformat.nim
+CC: terminal.nim
+CC: unittest.nim
+CC: fig/native.nim
+CC: fig/core.nim
+CC: fig/colors.nim
+CC: fig/display.nim
+CC: fig/geometry.nim
+CC: fig/sprites.nim
+CC: audit_geometry.nim
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.923s; 24.809MiB peakmem; proj: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/audit_geometry.nim; out: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/audit-geometry [SuccessX]
+Hint: /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/audit-geometry [Exec]
+
+[Suite] fractional sprite geometry
+    /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/audit_geometry.nim(6, 21): Check failed: s.bounds() == rect(0, 0, 2, 2)
+    s.bounds() was (x: 0, y: 0, w: 1, h: 1)
+    rect(0, 0, 2, 2) was (x: 0, y: 0, w: 2, h: 2)
+  [FAILED] bounds enclose fractional extents
+    /home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/tests/audit_geometry.nim(10, 20): Check failed: a.collides(b)
+  [FAILED] sprite collision uses fractional positions
+Error: execution of an external program failed: '/home/calebw/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/outputs/fig/.build/audit-geometry'

@@ -1,5 +1,7 @@
 # Verification
 
+This is the historical phase verification record. For current measurements and platform limitations, see [the final audit](../audit/FINAL_REPORT.md).
+
 Linux x86_64, CachyOS. Nim 2.4.2, Nimble 0.26.2, SDL 3.4.22. No graphical session is available in the shell. Automated window checks use SDL's dummy video driver.
 
 ## Phase 0

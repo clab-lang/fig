@@ -7,7 +7,8 @@ Import fig for the public API. All resource creation requires initialize first. 
 - initialize(headless = false), shutdown(), backendVersion()
 - setMode(width, height, title, resizable = true, hidden = false, fullscreen = false) returns Window
 - Window.close, setTitle, resize, setFullscreen, setVisible, setVsync, setLogicalSize, size, pixelSize, id
-- Window.fill, flip, setClip, clearClip
+- Window.fill, flip, setClip, clearClip, capture, rendererName
+- videoDriver()
 - newSurface(width, height) returns Surface
 - Surface.close, size, fill, pixel, setPixel, blit, setClip, clearClip, setAlpha, setColor
 - window.newTexture(surface) returns Texture
@@ -27,7 +28,8 @@ Import fig for the public API. All resource creation requires initialize first. 
 - Event, EventKind, Input, Key, beginFrame, update, held, pressed, released
 - pollEvent, waitEvent, newEventType, post
 - startTextInput, stopTextInput, gamepads, openGamepad, Gamepad.close
-- Input.mouse, mouseHeld, mousePressed, mouseReleased, quitRequested
+- Input.mouse, mouseHeld, mousePressed, mouseReleased
+- Event.key, axis, button; Gamepad.padAxis and padButton, quitRequested
 
 ## Images
 

@@ -1,0 +1,775 @@
+{
+  "project_nim_lines_excluding_audit": 2435,
+  "project_nim_files_excluding_audit": 44,
+  "visible_worktree_bytes": 2175975,
+  "source_nim_files": 12,
+  "source_nim_lines": 1133,
+  "test_nim_files": 12,
+  "test_nim_lines": 469,
+  "documentation_files": 20,
+  "documentation_lines": 517,
+  "public_callable_declarations": 149,
+  "distinct_callable_names": 121,
+  "tracked_worktree_bytes": 2175975,
+  "source_files": {
+    "src/fig/colors.nim": 14,
+    "src/fig/core.nim": 72,
+    "src/fig/display.nim": 149,
+    "src/fig/draw.nim": 140,
+    "src/fig/events.nim": 225,
+    "src/fig/geometry.nim": 29,
+    "src/fig/images.nim": 98,
+    "src/fig/media.nim": 115,
+    "src/fig/native.nim": 58,
+    "src/fig/sprites.nim": 125,
+    "src/fig/timing.nim": 92,
+    "src/fig.nim": 16
+  },
+  "public_api": [
+    {
+      "module": "src/fig/colors.nim",
+      "name": "rgb",
+      "signature": "func rgb*(r,g,b: uint8, a: uint8 = 255): Color"
+    },
+    {
+      "module": "src/fig/colors.nim",
+      "name": "rect",
+      "signature": "func rect*(x,y,w,h: int): Rect"
+    },
+    {
+      "module": "src/fig/colors.nim",
+      "name": "point",
+      "signature": "func point*(x,y: SomeNumber): Point"
+    },
+    {
+      "module": "src/fig/core.nim",
+      "name": "initialize",
+      "signature": "proc initialize*(headless = false)"
+    },
+    {
+      "module": "src/fig/core.nim",
+      "name": "shutdown",
+      "signature": "proc shutdown*()"
+    },
+    {
+      "module": "src/fig/core.nim",
+      "name": "backendVersion",
+      "signature": "proc backendVersion*(): tuple[major, minor, patch: int]"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "close",
+      "signature": "proc close*(t: Texture)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "setMode",
+      "signature": "proc setMode*(w,h: int, title: string, resizable = true, hidden = false, fullscreen = false): Window"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "close",
+      "signature": "proc close*(w: Window)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "id",
+      "signature": "proc id*(w: Window): uint32"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "setTitle",
+      "signature": "proc setTitle*(w: Window,s: string)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "resize",
+      "signature": "proc resize*(w: Window,x,y: int)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "setFullscreen",
+      "signature": "proc setFullscreen*(w: Window,v: bool)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "setVisible",
+      "signature": "proc setVisible*(w: Window,v: bool)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "setVsync",
+      "signature": "proc setVsync*(w: Window,v: bool)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "setLogicalSize",
+      "signature": "proc setLogicalSize*(w: Window,x,y: int)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "size",
+      "signature": "proc size*(w: Window): tuple[w,h: int]"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "pixelSize",
+      "signature": "proc pixelSize*(w: Window): tuple[w,h: int]"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "fill",
+      "signature": "proc fill*(w: Window,c: Color)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "flip",
+      "signature": "proc flip*(w: Window)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "setClip",
+      "signature": "proc setClip*(w: Window,r: Rect)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "clearClip",
+      "signature": "proc clearClip*(w: Window)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "newSurface",
+      "signature": "proc newSurface*(w,h: int): Surface"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "close",
+      "signature": "proc close*(s: Surface)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "size",
+      "signature": "proc size*(s: Surface): tuple[w,h: int]"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "fill",
+      "signature": "proc fill*(s: Surface,c: Color)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "fill",
+      "signature": "proc fill*(s: Surface,c: Color,r: Rect)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "pixel",
+      "signature": "proc pixel*(s: Surface,x,y: int): Color"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "setPixel",
+      "signature": "proc setPixel*(s: Surface,x,y: int,c: Color)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "setClip",
+      "signature": "proc setClip*(s: Surface,r: Rect)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "clearClip",
+      "signature": "proc clearClip*(s: Surface)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "setAlpha",
+      "signature": "proc setAlpha*(s: Surface,a: uint8)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "blit",
+      "signature": "proc blit*(src,dst: Surface,x,y: int)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "blit",
+      "signature": "proc blit*(src,dst: Surface,area: Rect,x,y: int)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "newTexture",
+      "signature": "proc newTexture*(w: Window,s: Surface): Texture"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "setAlpha",
+      "signature": "proc setAlpha*(t: Texture,a: uint8)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "setColor",
+      "signature": "proc setColor*(t: Texture,c: Color)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "blit",
+      "signature": "proc blit*(t: Texture,x,y,w,h: SomeNumber,angle = 0.0,flip = 0)"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "capture",
+      "signature": "proc capture*(w: Window): Surface"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "videoDriver",
+      "signature": "proc videoDriver*(): string"
+    },
+    {
+      "module": "src/fig/display.nim",
+      "name": "rendererName",
+      "signature": "proc rendererName*(w: Window): string"
+    },
+    {
+      "module": "src/fig/draw.nim",
+      "name": "rectangle",
+      "signature": "proc rectangle*[T: Target](t: T,c: Color,r: Rect,filled = false,thickness = 1)"
+    },
+    {
+      "module": "src/fig/draw.nim",
+      "name": "line",
+      "signature": "proc line*[T: Target](t: T,c: Color,a,b: Point,thickness = 1)"
+    },
+    {
+      "module": "src/fig/draw.nim",
+      "name": "polyline",
+      "signature": "proc polyline*[T: Target](t: T,c: Color,points: openArray[Point],thickness = 1,closed = false)"
+    },
+    {
+      "module": "src/fig/draw.nim",
+      "name": "polygon",
+      "signature": "proc polygon*[T: Target](t: T,c: Color,points: openArray[Point],filled = true)"
+    },
+    {
+      "module": "src/fig/draw.nim",
+      "name": "ellipse",
+      "signature": "proc ellipse*[T: Target](t: T,c: Color,center: Point,rx,ry: int,filled = false,thickness = 1)"
+    },
+    {
+      "module": "src/fig/draw.nim",
+      "name": "circle",
+      "signature": "proc circle*[T: Target](t: T,c: Color,center: Point,radius: int,filled = false,thickness = 1)"
+    },
+    {
+      "module": "src/fig/draw.nim",
+      "name": "roundedRectangle",
+      "signature": "proc roundedRectangle*[T: Target](t: T,c: Color,r: Rect,radius: int,filled = false,thickness = 1)"
+    },
+    {
+      "module": "src/fig/draw.nim",
+      "name": "rectangles",
+      "signature": "proc rectangles*(t: Window,c: Color,items: openArray[Rect])"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "close",
+      "signature": "proc close*(p: Gamepad)"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "gamepads",
+      "signature": "proc gamepads*(): seq[uint32]"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "openGamepad",
+      "signature": "proc openGamepad*(id: uint32): Gamepad"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "startTextInput",
+      "signature": "proc startTextInput*(w: Window)"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "stopTextInput",
+      "signature": "proc stopTextInput*(w: Window)"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "newEventType",
+      "signature": "proc newEventType*(): EventType"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "post",
+      "signature": "proc post*(t: EventType,code: int,window = 0'u32)"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "pollEvent",
+      "signature": "proc pollEvent*(e: var Event): bool"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "waitEvent",
+      "signature": "proc waitEvent*(e: var Event,timeoutMs = -1): bool"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "beginFrame",
+      "signature": "proc beginFrame*(i: var Input)"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "update",
+      "signature": "proc update*(i: var Input,e: Event)"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "held",
+      "signature": "proc held*(i: Input,k: Key): bool"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "pressed",
+      "signature": "proc pressed*(i: Input,k: Key): bool"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "released",
+      "signature": "proc released*(i: Input,k: Key): bool"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "mouseHeld",
+      "signature": "proc mouseHeld*(i: Input,button: int): bool"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "mousePressed",
+      "signature": "proc mousePressed*(i: Input,button: int): bool"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "mouseReleased",
+      "signature": "proc mouseReleased*(i: Input,button: int): bool"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "==",
+      "signature": "proc `==`*(a,b: Key): bool {.borrow.}"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "key",
+      "signature": "proc key*(e: Event): Key"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "padAxis",
+      "signature": "proc padAxis*(p: Gamepad,axis: GamepadAxis): float32"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "padButton",
+      "signature": "proc padButton*(p: Gamepad,button: GamepadButton): bool"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "axis",
+      "signature": "proc axis*(e: Event): GamepadAxis"
+    },
+    {
+      "module": "src/fig/events.nim",
+      "name": "button",
+      "signature": "proc button*(e: Event): GamepadButton"
+    },
+    {
+      "module": "src/fig/geometry.nim",
+      "name": "vec2",
+      "signature": "func vec2*(x,y: SomeNumber): Vec2"
+    },
+    {
+      "module": "src/fig/geometry.nim",
+      "name": "+",
+      "signature": "func `+`*(a,b: Vec2): Vec2"
+    },
+    {
+      "module": "src/fig/geometry.nim",
+      "name": "-",
+      "signature": "func `-`*(a,b: Vec2): Vec2"
+    },
+    {
+      "module": "src/fig/geometry.nim",
+      "name": "*",
+      "signature": "func `*`*(a: Vec2,k: SomeNumber): Vec2"
+    },
+    {
+      "module": "src/fig/geometry.nim",
+      "name": "/",
+      "signature": "func `/`*(a: Vec2,k: SomeNumber): Vec2"
+    },
+    {
+      "module": "src/fig/geometry.nim",
+      "name": "dot",
+      "signature": "func dot*(a,b: Vec2): float32"
+    },
+    {
+      "module": "src/fig/geometry.nim",
+      "name": "length",
+      "signature": "func length*(a: Vec2): float32"
+    },
+    {
+      "module": "src/fig/geometry.nim",
+      "name": "distance",
+      "signature": "func distance*(a,b: Vec2): float32"
+    },
+    {
+      "module": "src/fig/geometry.nim",
+      "name": "normalized",
+      "signature": "func normalized*(a: Vec2): Vec2"
+    },
+    {
+      "module": "src/fig/geometry.nim",
+      "name": "rotated",
+      "signature": "func rotated*(a: Vec2,radians: float32): Vec2"
+    },
+    {
+      "module": "src/fig/geometry.nim",
+      "name": "lerp",
+      "signature": "func lerp*(a,b: Vec2,t: float32): Vec2"
+    },
+    {
+      "module": "src/fig/geometry.nim",
+      "name": "contains",
+      "signature": "func contains*(r: Rect,p: Vec2): bool"
+    },
+    {
+      "module": "src/fig/geometry.nim",
+      "name": "overlaps",
+      "signature": "func overlaps*(a,b: Rect): bool"
+    },
+    {
+      "module": "src/fig/geometry.nim",
+      "name": "intersection",
+      "signature": "func intersection*(a,b: Rect): Rect"
+    },
+    {
+      "module": "src/fig/geometry.nim",
+      "name": "circlesOverlap",
+      "signature": "func circlesOverlap*(a: Vec2,ar: float32,b: Vec2,br: float32): bool"
+    },
+    {
+      "module": "src/fig/images.nim",
+      "name": "loadImage",
+      "signature": "proc loadImage*(path: string): Surface"
+    },
+    {
+      "module": "src/fig/images.nim",
+      "name": "saveImage",
+      "signature": "proc saveImage*(s: Surface,path: string,format = png,quality = 90)"
+    },
+    {
+      "module": "src/fig/images.nim",
+      "name": "[]",
+      "signature": "proc `[]`*(v: PixelView,x,y: int): Color"
+    },
+    {
+      "module": "src/fig/images.nim",
+      "name": "[]=",
+      "signature": "proc `[]=`*(v: var PixelView,x,y: int,c: Color)"
+    },
+    {
+      "module": "src/fig/images.nim",
+      "name": "withPixels",
+      "signature": "template withPixels*(s: Surface,view: untyped,body: untyped)"
+    },
+    {
+      "module": "src/fig/images.nim",
+      "name": "crop",
+      "signature": "proc crop*(s: Surface,area: Rect): Surface"
+    },
+    {
+      "module": "src/fig/images.nim",
+      "name": "scaled",
+      "signature": "proc scaled*(s: Surface,w,h: int,smooth = false): Surface"
+    },
+    {
+      "module": "src/fig/images.nim",
+      "name": "flipped",
+      "signature": "proc flipped*(s: Surface,horizontal = false,vertical = false): Surface"
+    },
+    {
+      "module": "src/fig/images.nim",
+      "name": "rotated",
+      "signature": "proc rotated*(s: Surface,degrees: float): Surface"
+    },
+    {
+      "module": "src/fig/images.nim",
+      "name": "setColor",
+      "signature": "proc setColor*(s: Surface,c: Color)"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "close",
+      "signature": "proc close*(s: Sound)"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "close",
+      "signature": "proc close*(v: Voice)"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "close",
+      "signature": "proc close*(f: Font)"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "loadSound",
+      "signature": "proc loadSound*(path: string): Sound"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "tone",
+      "signature": "proc tone*(frequency,seconds: float): Sound"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "play",
+      "signature": "proc play*(s: Sound,loops = 0,volume = 1.0): Voice"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "pause",
+      "signature": "proc pause*(v: Voice)"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "resume",
+      "signature": "proc resume*(v: Voice)"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "stop",
+      "signature": "proc stop*(v: Voice)"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "finished",
+      "signature": "proc finished*(v: Voice): bool"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "setVolume",
+      "signature": "proc setVolume*(v: Voice,volume: float)"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "initMixer",
+      "signature": "proc initMixer*(channels = 16): Mixer"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "update",
+      "signature": "proc update*(m: var Mixer)"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "play",
+      "signature": "proc play*(m: var Mixer,s: Sound,loops = 0,volume = 1.0): Voice"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "close",
+      "signature": "proc close*(m: var Mixer)"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "loadFont",
+      "signature": "proc loadFont*(path: string,size: float): Font"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "measure",
+      "signature": "proc measure*(f: Font,text: string): tuple[w,h: int]"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "renderText",
+      "signature": "proc renderText*(f: Font,text: string,c: Color): Surface"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "drawText",
+      "signature": "proc drawText*(w: Window,f: Font,text: string,c: Color,x,y: float,align = left)"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "playMusic",
+      "signature": "proc playMusic*(p: var MusicPlayer,s: Sound,loops = -1,volume = 1.0)"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "pause",
+      "signature": "proc pause*(p: MusicPlayer)"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "resume",
+      "signature": "proc resume*(p: MusicPlayer)"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "setVolume",
+      "signature": "proc setVolume*(p: MusicPlayer,volume: float)"
+    },
+    {
+      "module": "src/fig/media.nim",
+      "name": "stop",
+      "signature": "proc stop*(p: var MusicPlayer)"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "newMask",
+      "signature": "proc newMask*(w,h: int): Mask"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "[]",
+      "signature": "proc `[]`*(m: Mask,x,y: int): bool"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "[]=",
+      "signature": "proc `[]=`*(m: var Mask,x,y: int,v: bool)"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "maskFromSurface",
+      "signature": "proc maskFromSurface*(s: Surface,threshold: uint8 = 127): Mask"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "maskOverlap",
+      "signature": "proc maskOverlap*(a,b: Mask,offsetX,offsetY: int): bool"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "newSprite",
+      "signature": "proc newSprite*(position,size: Vec2,color = White,layer = 0,texture: Texture = nil): Sprite"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "bounds",
+      "signature": "proc bounds*(s: Sprite): Rect"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "update",
+      "signature": "proc update*(s: Sprite,dt: float32)"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "add",
+      "signature": "proc add*(g: var Group,s: Sprite)"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "remove",
+      "signature": "proc remove*(g: var Group,s: Sprite)"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "len",
+      "signature": "proc len*(g: Group): int"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "sprites",
+      "signature": "iterator sprites*(g: Group): Sprite"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "update",
+      "signature": "proc update*(g: var Group,dt: float32)"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "render",
+      "signature": "proc render*(g: Group,w: Window)"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "collides",
+      "signature": "proc collides*(a,b: Sprite): bool"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "circleCollides",
+      "signature": "proc circleCollides*(a,b: Sprite): bool"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "initSpatialIndex",
+      "signature": "proc initSpatialIndex*(cellSize = 64): SpatialIndex"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "rebuild",
+      "signature": "proc rebuild*(idx: var SpatialIndex,g: Group)"
+    },
+    {
+      "module": "src/fig/sprites.nim",
+      "name": "query",
+      "signature": "proc query*(idx: SpatialIndex,area: Rect): seq[Sprite]"
+    },
+    {
+      "module": "src/fig/timing.nim",
+      "name": "seconds",
+      "signature": "proc seconds*(): float64"
+    },
+    {
+      "module": "src/fig/timing.nim",
+      "name": "initClock",
+      "signature": "proc initClock*(fps = 0.0): FrameClock"
+    },
+    {
+      "module": "src/fig/timing.nim",
+      "name": "tick",
+      "signature": "proc tick*(clock: var FrameClock): float64"
+    },
+    {
+      "module": "src/fig/timing.nim",
+      "name": "initFixedStep",
+      "signature": "proc initFixedStep*(hz = 60.0,maxSteps = 8): FixedStep"
+    },
+    {
+      "module": "src/fig/timing.nim",
+      "name": "advance",
+      "signature": "proc advance*(f: var FixedStep,dt: float64): int"
+    },
+    {
+      "module": "src/fig/timing.nim",
+      "name": "alpha",
+      "signature": "proc alpha*(f: FixedStep): float64"
+    },
+    {
+      "module": "src/fig/timing.nim",
+      "name": "schedule",
+      "signature": "proc schedule*(t: var Timers,delay: float64,repeat = false): int"
+    },
+    {
+      "module": "src/fig/timing.nim",
+      "name": "cancel",
+      "signature": "proc cancel*(t: var Timers,id: int)"
+    },
+    {
+      "module": "src/fig/timing.nim",
+      "name": "advance",
+      "signature": "proc advance*(t: var Timers,dt: float64): seq[int]"
+    }
+  ]
+}
