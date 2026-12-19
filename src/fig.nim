@@ -10,3 +10,5 @@ import fig/images
 export images
 import fig/timing
 export timing
+import fig/sprites
+export sprites

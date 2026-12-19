@@ -1,0 +1,109 @@
+import std/[algorithm, tables, sets, math, sequtils]
+import ./[colors, geometry, display, draw, core]
+type
+  Mask* = object
+    w*, h*: int
+    bits: seq[uint64]
+  Sprite* = ref object
+    position*, velocity*, size*: Vec2
+    color*: Color
+    texture*: Texture
+    layer*: int
+    alive*: bool
+  Group* = object
+    items: seq[Sprite]
+  SpatialIndex* = object
+    cell: int
+    cells: Table[(int,int),seq[Sprite]]
+
+proc newMask*(w,h: int): Mask =
+  if w <= 0 or h <= 0: raise newException(FigError,"Mask dimensions must be positive")
+  result.w = w
+  result.h = h
+  result.bits = newSeq[uint64]((w*h+63) div 64)
+proc `[]`*(m: Mask,x,y: int): bool =
+  if x notin 0..<m.w or y notin 0..<m.h: return false
+  let i = y*m.w+x
+  (m.bits[i div 64] and (1'u64 shl (i mod 64))) != 0
+proc `[]=`*(m: var Mask,x,y: int,v: bool) =
+  if x notin 0..<m.w or y notin 0..<m.h: raise newException(IndexDefect,"Mask coordinate outside bounds")
+  let i = y*m.w+x
+  let bit = 1'u64 shl (i mod 64)
+  if v: m.bits[i div 64] = m.bits[i div 64] or bit
+  else: m.bits[i div 64] = m.bits[i div 64] and not bit
+proc maskFromSurface*(s: Surface,threshold: uint8 = 127): Mask =
+  let sz = s.size()
+  result = newMask(sz.w,sz.h)
+  # SDL pixel reads also support surfaces with different internal formats.
+  for y in 0..<sz.h:
+    for x in 0..<sz.w:
+      result[x,y] = s.pixel(x,y).a > threshold
+proc maskOverlap*(a,b: Mask,offsetX,offsetY: int): bool =
+  ## offset is the top-left of b relative to a.
+  for y in max(0,offsetY)..<min(a.h,offsetY+b.h):
+    for x in max(0,offsetX)..<min(a.w,offsetX+b.w):
+      if a[x,y] and b[x-offsetX,y-offsetY]: return true
+
+proc newSprite*(position,size: Vec2,color = White,layer = 0,texture: Texture = nil): Sprite =
+  if size.x <= 0 or size.y <= 0: raise newException(FigError,"Sprite size must be positive")
+  Sprite(position:position,size:size,color:color,layer:layer,texture:texture,alive:true)
+proc bounds*(s: Sprite): Rect =
+  rect(floor(s.position.x).int,floor(s.position.y).int,ceil(s.size.x).int,ceil(s.size.y).int)
+proc update*(s: Sprite,dt: float32) =
+  if s.alive: s.position = s.position+s.velocity*dt
+proc add*(g: var Group,s: Sprite) =
+  if s == nil: raise newException(FigError,"Cannot add a nil sprite")
+  if s notin g.items: g.items.add s
+proc remove*(g: var Group,s: Sprite) =
+  for i in 0..<g.items.len:
+    if g.items[i] == s:
+      g.items.delete(i)
+      break
+proc len*(g: Group): int = g.items.len
+iterator sprites*(g: Group): Sprite =
+  for s in g.items: yield s
+proc update*(g: var Group,dt: float32) =
+  for s in g.items: s.update(dt)
+  g.items.keepItIf(it.alive)
+proc render*(g: Group,w: Window) =
+  # Sort references only when drawing so insertion order remains stable.
+  var ordered = g.items
+  ordered.sort(proc(a,b: Sprite): int = cmp(a.layer,b.layer))
+  for s in ordered:
+    if not s.alive: continue
+    if s.texture != nil:
+      s.texture.blit(s.position.x,s.position.y,s.size.x,s.size.y)
+    else:
+      rectangle(w,s.color,s.bounds(),true)
+proc collides*(a,b: Sprite): bool = overlaps(a.bounds(),b.bounds())
+proc circleCollides*(a,b: Sprite): bool =
+  let ac = a.position+a.size*0.5
+  let bc = b.position+b.size*0.5
+  circlesOverlap(ac,min(a.size.x,a.size.y)/2,bc,min(b.size.x,b.size.y)/2)
+
+proc initSpatialIndex*(cellSize = 64): SpatialIndex =
+  if cellSize <= 0: raise newException(FigError,"Cell size must be positive")
+  SpatialIndex(cell:cellSize)
+proc cellRange(r: Rect,cell: int): tuple[x0,y0,x1,y1: int] =
+  (floor(r.x.float/cell.float).int,floor(r.y.float/cell.float).int,
+   floor((r.x.int+r.w.int-1).float/cell.float).int,
+   floor((r.y.int+r.h.int-1).float/cell.float).int)
+proc rebuild*(idx: var SpatialIndex,g: Group) =
+  if idx.cell <= 0: raise newException(FigError,"Initialize the spatial index first")
+  idx.cells.clear()
+  for s in g.items:
+    if not s.alive: continue
+    let r = cellRange(s.bounds(),idx.cell)
+    for y in r.y0..r.y1:
+      for x in r.x0..r.x1:
+        idx.cells.mgetOrPut((x,y),@[]).add s
+proc query*(idx: SpatialIndex,area: Rect): seq[Sprite] =
+  if idx.cell <= 0 or area.w <= 0 or area.h <= 0: return
+  let r = cellRange(area,idx.cell)
+  var seen = initHashSet[pointer]()
+  for y in r.y0..r.y1:
+    for x in r.x0..r.x1:
+      for s in idx.cells.getOrDefault((x,y)):
+        if cast[pointer](s) notin seen:
+          seen.incl cast[pointer](s)
+          if overlaps(s.bounds(),area): result.add s

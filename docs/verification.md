@@ -25,3 +25,7 @@ Fourteen cumulative tests passed, including PNG, JPEG and BMP round trips, pixel
 ## Phase 5
 
 Eighteen cumulative tests passed. Fixed timestep, timer scheduling, frame limiting and headless mode were exercised. The headless timing example ran successfully. The limiter test measured a minimum elapsed time of 8 ms for a 10 ms target.
+
+## Phase 6
+
+Twenty cumulative tests passed. The sprite dodge example compiled and ran for three dummy-driver frames. Mask collisions, group updates and spatial queries were tested.
