@@ -215,3 +215,10 @@ suite "GPU compute on SDL":
     let missing: Readback[float32] = nil
     expect GpuError: discard missing.ready()
     expect GpuError: discard missing.read()
+
+  test "scoped resources unwind after an exception":
+    withGpu(device):
+      expect ValueError:
+        withGpuResource(values, device.buffer([3'f32])):
+          check values.read() == @[3'f32]
+          raise newException(ValueError,"intentional")

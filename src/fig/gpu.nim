@@ -474,3 +474,10 @@ proc gpuDrivers*(): seq[string] =
 proc supportsDriver*(driver: string, format = spirv): bool =
   ## probe runtime support. this temporarily initializes SDL video.
   supportsDriverRaw(fmt(format),if driver.len == 0: nil else: driver.cstring)
+
+template withGpuResource*(name, create, body: untyped) =
+  ## close one owned resource on every exit, leaving waits to the caller
+  block:
+    let name = create
+    try: body
+    finally: close(name)

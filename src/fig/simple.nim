@@ -144,6 +144,9 @@ template gameWithFps*(windowWidth, windowHeight: int, title: string, fpsLimit: f
       figCtx.camera = initCamera()
       figCtx.clock = initClock(fpsLimit)
       figCtx.window = setMode(windowWidth, windowHeight, title)
+      mixin figAutoUi, Ui
+      when declared(figAutoUi):
+        var defaultControls: Ui
       figCtx.running = true
       try:
         while figCtx.running:
@@ -158,7 +161,10 @@ template gameWithFps*(windowWidth, windowHeight: int, title: string, fpsLimit: f
           let window {.inject.} = figCtx.window
           let renderer {.inject.} = figCtx.window.rendererPtr()
           template input: untyped {.inject.} = figCtx.input
-          body
+          when declared(figAutoUi):
+            figAutoUi(defaultControls, window, input, body)
+          else:
+            body
           figCtx.window.flip()
       finally:
         closeSimple(figCtx)

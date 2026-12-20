@@ -152,3 +152,15 @@ suite "optional UI":
         check not slider("Speed",speed,0,1)
       check speed == 0.25
       stopGame()
+
+  test "lazy default frame resets layout and releases the game":
+    var speed = 1.0
+    var frame = 0
+    gameWithFps(320,180,"Demo",0):
+      background Black
+      at(rect(0,0,100,40))
+      slider("Speed",speed,0,10)
+      circle(mouse.position, speed * 10, Red)
+      inc frame
+      if frame == 3: stopGame()
+    check frame == 3

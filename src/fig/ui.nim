@@ -251,7 +251,7 @@ template label*(message: string) =
     let r = uiCtx.allocate()
     uiCtx.caption(message, r, uiCtx.theme.text)
 
-proc uiButton(ui: Ui, name: string): bool =
+proc uiButton(ui: Ui, name: string): bool {.discardable.} =
   let id = ui.widgetId(name)
   let r = ui.allocate()
   result = ui.interact(id, r)
@@ -262,7 +262,7 @@ template button*(name: string): bool =
   ## report when the user activates this control
   uiButton(uiCtx, name)
 
-proc uiCheck(ui: Ui, name: string, value: var bool): bool =
+proc uiCheck(ui: Ui, name: string, value: var bool): bool {.discardable.} =
   let id = ui.widgetId(name)
   let r = ui.allocate()
   if ui.interact(id,r):
@@ -276,7 +276,7 @@ template checkbox*(name: string, value: var bool): bool =
   ## toggle a boolean and report changes
   uiCheck(uiCtx, name, value)
 
-proc uiRadio(ui: Ui, name: string, selected: bool): bool =
+proc uiRadio(ui: Ui, name: string, selected: bool): bool {.discardable.} =
   let id = ui.widgetId(name)
   let r = ui.allocate()
   result = ui.interact(id,r)
@@ -289,7 +289,7 @@ template radioButton*(name: string, selected: bool): bool =
   ## report activation so the caller can select this option
   uiRadio(uiCtx,name,selected)
 
-proc uiSlider(ui: Ui, name: string, value: var float, low, high: float): bool =
+proc uiSlider(ui: Ui, name: string, value: var float, low, high: float): bool {.discardable.} =
   if not (low < high) or classify(low) in {fcNan,fcInf,fcNegInf} or classify(high) in {fcNan,fcInf,fcNegInf}:
     raise newException(ValueError, "Slider range must be finite and increasing")
   let id = ui.widgetId(name)
@@ -409,7 +409,7 @@ template collapsible*(name: string, expanded: var bool, body: untyped) =
     if button(name & (if expanded: "  -" else: "  +")): expanded = not expanded
     if expanded: body
 
-proc editField(ui: Ui, id: Hash, r: Rect, value: var string): bool =
+proc editField(ui: Ui, id: Hash, r: Rect, value: var string): bool {.discardable.} =
   discard ui.interact(id, r)
   let old = value
   var chars = value.toRunes()
@@ -484,7 +484,7 @@ template textField*(name: string, value: var string): bool =
     let fieldId = uiCtx.widgetId("field:" & name)
     editField(uiCtx, fieldId, uiCtx.allocate(), value)
 
-proc numberField(ui: Ui, name: string, value: var float, low, high: float): bool =
+proc numberField(ui: Ui, name: string, value: var float, low, high: float): bool {.discardable.} =
   if not (low <= high) or classify(low) in {fcNan,fcInf,fcNegInf} or classify(high) in {fcNan,fcInf,fcNegInf}:
     raise newException(ValueError, "Invalid numeric input range")
   let id = ui.widgetId("number:" & name)
@@ -505,7 +505,7 @@ template numericInput*(name: string, value: var float, low, high: float): bool =
   ## edit a number within the given limits
   numberField(uiCtx, name, value, low, high)
 
-proc dropdownField(ui: Ui, name: string, selected: var int, choices: openArray[string]): bool =
+proc dropdownField(ui: Ui, name: string, selected: var int, choices: openArray[string]): bool {.discardable.} =
   let id = ui.widgetId("dropdown:" & name)
   let r = ui.allocate()
   if ui.interact(id, r):
@@ -613,7 +613,7 @@ template statistic*(name: string, value: untyped) =
   ## show a name beside its current value
   label(name & ": " & $value)
 
-proc colorField(ui: Ui, name: string, value: var Color): bool =
+proc colorField(ui: Ui, name: string, value: var Color): bool {.discardable.} =
   ui.caption(name,ui.allocate(),ui.theme.text)
   var channels = [value.r.float,value.g.float,value.b.float,value.a.float]
   for i,channel in ["R","G","B","A"]:
@@ -625,3 +625,18 @@ proc colorField(ui: Ui, name: string, value: var Color): bool =
 template colorPicker*(name: string, value: var Color): bool =
   ## edit color channels and report changes
   colorField(uiCtx,name,value)
+
+template figAutoUi*(state, owner, events, commands: untyped) =
+  ## open the default frame only when the first widget asks for it
+  block:
+    template uiCtx: untyped {.inject.} =
+      block:
+        if state == nil:
+          state = initUi()
+          let owned = state
+          onGameClose(proc() = owned.close())
+        if not state.inFrame: beginUi(state, owner, events)
+        state
+    try: commands
+    finally:
+      if state != nil and state.inFrame: endUi(state)
