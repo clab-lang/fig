@@ -353,8 +353,11 @@ proc finishUnified(device: GpuDevice) =
 template gpuGame*(w,h: int,title: string,body: untyped) =
   ## run simple drawing and explicit gpu passes on one device with sdl 3.4
   block:
-    var gpuDevice {.inject.}: GpuDevice
-    gameWithBackend(openUnified(gpuDevice,w,h,title),finishUnified(gpuDevice),60.0,body)
+    # give frame locals a real closure environment even in a top level game
+    proc runUnified() =
+      var gpuDevice {.inject.}: GpuDevice
+      gameWithBackend(openUnified(gpuDevice,w,h,title),finishUnified(gpuDevice),60.0,body)
+    runUnified()
 
 proc drawTarget*(window: Window,target: RenderTarget,x,y,w,h: float) =
   ## draw a submitted image without a host copy and reuse its view next frame

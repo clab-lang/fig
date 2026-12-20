@@ -1,0 +1,130 @@
+[
+  {
+    "test": "audit_geometry",
+    "exit": 0,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 0.8316426420024072
+  },
+  {
+    "test": "audit_resources",
+    "exit": 0,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 10.743830946001253
+  },
+  {
+    "test": "display",
+    "exit": 0,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 1.1163565249989915
+  },
+  {
+    "test": "events",
+    "exit": 0,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 1.0474575279986311
+  },
+  {
+    "test": "foundation",
+    "exit": 0,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 1.205573375998938
+  },
+  {
+    "test": "geometry",
+    "exit": 0,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 1.0348065709986258
+  },
+  {
+    "test": "gpu_phase3",
+    "exit": 0,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 1.1189106819983863
+  },
+  {
+    "test": "images",
+    "exit": 0,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 1.0399303939993843
+  },
+  {
+    "test": "input_cycles",
+    "exit": 0,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 1.0044507670027087
+  },
+  {
+    "test": "media",
+    "exit": 0,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 1.1717486899979122
+  },
+  {
+    "test": "shaders_phase3",
+    "exit": 0,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 3.035221387999627
+  },
+  {
+    "test": "simple_api",
+    "exit": 0,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 4.519200506998459
+  },
+  {
+    "test": "sprites",
+    "exit": 0,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 0.9028621369980101
+  },
+  {
+    "test": "stress",
+    "exit": 0,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 1.1090627970006608
+  },
+  {
+    "test": "timing",
+    "exit": 0,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 0.9143157270009397
+  },
+  {
+    "test": "ui_phase3",
+    "exit": 0,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 1.6564252620009938
+  }
+]

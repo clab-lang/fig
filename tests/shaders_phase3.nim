@@ -207,6 +207,7 @@ suite "GPU rendering":
 
 import fig
 import fig/ui
+from fig/core import isInitialized
 
 suite "shared renderer":
   test "gpu texture, camera, ui and clip across frames":
@@ -237,3 +238,15 @@ suite "shared renderer":
       pixels.close()
       inc frame
       if frame == 3: stopGame()
+
+  test "exception releases a wrapped target before the renderer":
+    expect ValueError:
+      gpuGame(96,96,"cleanup"):
+        let target = gpuDevice.renderTarget(8,8)
+        onGameClose(proc() = target.close())
+        let commands = gpuDevice.beginBatch()
+        commands.clearTarget(target,[1'f32,0,0,1])
+        commands.submit().close()
+        window.drawTarget(target,0,0,96,96)
+        raise newException(ValueError,"intentional")
+    check not isInitialized()

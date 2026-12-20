@@ -222,3 +222,14 @@ suite "GPU compute on SDL":
         withGpuResource(values, device.buffer([3'f32])):
           check values.read() == @[3'f32]
           raise newException(ValueError,"intentional")
+
+  test "persistent storage survives repeated submissions and readbacks":
+    withGpu(device):
+      withGpuResource(kernel, device.kernel("relu",1,1)):
+        withGpuResource(source, device.buffer([-1'f32,2,-3,4])):
+          withGpuResource(output, buffer[float32](device,4)):
+            for iteration in 1..1000:
+              kernel.dispatch([source],[output],[1,1,1])
+              if iteration mod 50 == 0:
+                withGpuResource(ticket, output.readAsync()):
+                  check ticket.read() == @[0'f32,2,0,4]

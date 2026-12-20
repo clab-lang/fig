@@ -20,3 +20,13 @@ suite "resource stress":
     expect FigError: shutdown()
     s.close()
 shutdown()
+
+suite "simulation stress":
+  test "one million updates stay in sync with the step counter":
+    var sim = initSimulation(120)
+    for i in 1..1_000_000:
+      if sim.advance(1.0/120) != 1:
+        fail()
+        break
+    check sim.tickCount == 1_000_000
+    check sim.dropped == 0
