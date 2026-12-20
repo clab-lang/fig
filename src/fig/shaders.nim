@@ -1,6 +1,6 @@
 ## optional SDL GPU rendering. render targets and pipelines belong to one device.
 import std/[os, typetraits]
-import ./gpu
+import ./[gpu, display, simple]
 const shaderDir = currentSourcePath().parentDir
 {.passC: "-I\"" & shaderDir & "\"".}
 const hdr = "shader_bridge.h"
@@ -9,6 +9,7 @@ const effectsCode = staticRead(shaderDir / "shader_assets" / "effects.frag.spv")
 
 type
   RenderTarget* = ref object
+    view: Texture
     p: pointer
     device: GpuDevice
     w, h: int
@@ -88,6 +89,9 @@ proc close*(t: RenderTarget) =
   ## release this resource when finished with it
   if t == nil or t.p == nil: return
   t.device.requireIdleRecording()
+  if t.view != nil:
+    t.view.close()
+    t.view = nil
   releaseTarget(t.device.nativeDeviceHandle(),t.p)
   t.p = nil
   t.device.releaseGpuChild()
@@ -331,3 +335,34 @@ proc uploadPixels*(target: RenderTarget, rgba: openArray[uint8]) =
     try: fence.wait()
     finally: fence.close()
   finally: batch.close()
+
+proc rendererRaw(device,window: pointer): pointer {.importc:"fs_renderer",header:hdr.}
+proc wrapRaw(renderer,device,texture: pointer,w,h: cint): pointer {.importc:"fs_wrap",header:hdr.}
+
+proc openUnified(device: var GpuDevice,w,h: int,title: string): Window =
+  device = initGpu()
+  device.retainGpuChild()
+  let handle = device.nativeDeviceHandle()
+  backendWindow(w,h,title,proc(win: pointer): pointer = rendererRaw(handle,win))
+
+proc finishUnified(device: GpuDevice) =
+  if device != nil:
+    device.releaseGpuChild()
+    device.close()
+
+template gpuGame*(w,h: int,title: string,body: untyped) =
+  ## run simple drawing and explicit gpu passes on one device with sdl 3.4
+  block:
+    var gpuDevice {.inject.}: GpuDevice
+    gameWithBackend(openUnified(gpuDevice,w,h,title),finishUnified(gpuDevice),60.0,body)
+
+proc drawTarget*(window: Window,target: RenderTarget,x,y,w,h: float) =
+  ## draw a submitted image without a host copy and reuse its view next frame
+  discard target.size()
+  target.device.requireIdleRecording()
+  if target.view == nil:
+    let p = checked(wrapRaw(window.rendererPtr(),target.device.nativeDeviceHandle(),
+      target.p,target.w.cint,target.h.cint),"Wrap GPU texture")
+    target.view = window.adoptTexture(p)
+  if not target.view.belongsTo(window): failShader("Target belongs to another window")
+  target.view.blit(x,y,w,h)

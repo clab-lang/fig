@@ -16,14 +16,12 @@ type Demo = ref object
   device: GpuDevice
   source, destination: Buffer[array[4,float32]]
   update: Kernel
-  particles, presentPipe: GraphicsPipeline
+  particles: GraphicsPipeline
   effects: Effects
   scene, processed, finalImage: RenderTarget
-  window: GpuWindow
 
 proc close(d: Demo) =
   if d == nil: return
-  if d.presentPipe != nil: d.presentPipe.close()
   if d.particles != nil: d.particles.close()
   if d.effects != nil: d.effects.close()
   if d.finalImage != nil: d.finalImage.close()
@@ -32,8 +30,6 @@ proc close(d: Demo) =
   if d.update != nil: d.update.close()
   if d.destination != nil: d.destination.close()
   if d.source != nil: d.source.close()
-  if d.window != nil: d.window.close()
-  if d.device != nil: d.device.close()
 
 proc initialState(): seq[array[4,float32]] =
   var rng = initRand(42)
@@ -42,10 +38,10 @@ proc initialState(): seq[array[4,float32]] =
     p = [rng.rand(W.float).float32,rng.rand(H.float).float32,
          rng.rand(-90.0..90.0).float32,rng.rand(-90.0..90.0).float32]
 
-proc initDemo(): Demo =
+proc initDemo(device: GpuDevice): Demo =
   result = Demo()
   try:
-    result.device = initGpu()
+    result.device = device
     let d = result.device
     result.source = d.buffer(initialState())
     result.destination = buffer[array[4,float32]](d,Count)
@@ -56,8 +52,6 @@ proc initDemo(): Demo =
     result.scene = d.renderTarget(W,H)
     result.processed = d.renderTarget(W,H)
     result.finalImage = d.renderTarget(W,H)
-    result.window = d.gpuWindow(W,H,"GPU particles")
-    result.presentPipe = d.presentationPipeline(result.window)
   except:
     result.close()
     raise
@@ -78,7 +72,6 @@ proc frame(d: Demo, elapsed: float32, paused: bool, selected: Effect,
     fence.close()
     if not paused: swap(d.source,d.destination)
   finally: batch.close()
-  d.window.present(d.presentPipe,d.finalImage,d.effects.sampler)
 
 var controls = initUi()
 var demo: Demo
@@ -93,9 +86,9 @@ var frameNumber = 0
 var elapsed = 0.0
 var camera = initCamera()
 
-game(360,600,"Fig GPU controls"):
+gpuGame(W+360,H,"Fig GPU particles"):
   if demo == nil:
-    demo = initDemo()
+    demo = initDemo(gpuDevice)
     onGameClose(proc() = demo.close())
   background rgb(22,25,32)
   history[frameNumber mod history.len] = dt*1000
@@ -116,6 +109,7 @@ game(360,600,"Fig GPU controls"):
     camera.position += movement(Arrows)*120*dt
   demo.frame(min(dt,0.05).float32*speed.float32,paused,choices[choice],
              strength.float32,elapsed.float32,camera)
+  window.drawTarget(demo.finalImage,360,0,max(1,width-360).float,height.float)
   inc frameNumber
   if pressed(keyEscape): stopGame()
   when defined(smokeTest):

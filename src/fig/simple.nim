@@ -133,8 +133,8 @@ proc closeSimple(ctx: var SimpleContext) =
   if ctx.window != nil: ctx.window.close()
   if cleanupError != nil: raise cleanupError
 
-template gameWithFps*(windowWidth, windowHeight: int, title: string, fpsLimit: float, body: untyped) =
-  ## zero FPS means unlimited. context names exist only inside the body.
+template gameWithBackend*(openWindow, finishBackend: untyped, fpsLimit: float, body: untyped) =
+  ## share input and cleanup across renderers while keeping device lifetime inside sdl
   block:
     if isInitialized():
       raise newException(FigError, "game owns Fig initialization; close the existing session first")
@@ -143,7 +143,7 @@ template gameWithFps*(windowWidth, windowHeight: int, title: string, fpsLimit: f
       var figCtx {.inject.}: SimpleContext
       figCtx.camera = initCamera()
       figCtx.clock = initClock(fpsLimit)
-      figCtx.window = setMode(windowWidth, windowHeight, title)
+      figCtx.window = openWindow
       mixin figAutoUi, Ui
       when declared(figAutoUi):
         var defaultControls: Ui
@@ -169,7 +169,12 @@ template gameWithFps*(windowWidth, windowHeight: int, title: string, fpsLimit: f
       finally:
         closeSimple(figCtx)
     finally:
-      shutdown()
+      try: finishBackend
+      finally: shutdown()
+
+template gameWithFps*(windowWidth, windowHeight: int, title: string, fpsLimit: float, body: untyped) =
+  ## zero FPS means unlimited. context names exist only inside the body.
+  gameWithBackend(setMode(windowWidth,windowHeight,title), (discard), fpsLimit, body)
 
 template game*(windowWidth, windowHeight: int, title: string, body: untyped) =
   ## run a managed window loop at 60 FPS.

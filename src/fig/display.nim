@@ -167,13 +167,28 @@ proc blit*(src,dst: Surface,area: Rect,x,y: int) =
   var a = area
   var b = rect(x,y,0,0)
   check(native.blit(src.surfacePtr(),addr a,dst.surfacePtr(),addr b),"Blit surface")
-proc newTexture*(w: Window,s: Surface): Texture =
-  ## upload once and reuse the texture on the same window
-  let p = native.texture(w.rendererPtr(),s.surfacePtr())
+proc adoptTexture*(w: Window,p: pointer): Texture =
+  ## count a native texture against its renderer until close
   new(result)
   result.h = own(p,4,"Create texture")
   result.owner = w
   inc w.textures
+proc newTexture*(w: Window,s: Surface): Texture =
+  ## upload once and reuse the texture on the same window
+  w.adoptTexture(native.texture(w.rendererPtr(),s.surfacePtr()))
+
+proc backendWindow*(width,height: int, title: string, factory: proc(win: pointer): pointer {.closure.}): Window =
+  ## let an extension attach its renderer before exposing the window
+  requireVideo()
+  if width <= 0 or height <= 0 or width > high(cint).int or height > high(cint).int:
+    raise newException(FigError,"Invalid window size")
+  new(result)
+  result.win = own(native.window(width.cint,height.cint,title.cstring,1),1,"Create window")
+  try: result.ren = own(factory(result.win.p),2,"Create backend renderer")
+  except:
+    result.win.close()
+    raise
+
 proc setAlpha*(t: Texture,a: uint8) =
   ## adjust opacity for future copies
   check(native.textureAlpha(t.h.checked(),a),"Set texture alpha")

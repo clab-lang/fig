@@ -204,3 +204,36 @@ suite "GPU rendering":
           let factor = if kind == vignette: max(0.0,1-2*(dx*dx+dy*dy)) else: 1.0
           check abs(channel(result,8,x,y,0).float-80*factor) <= 3
           check abs(channel(result,8,x,y,2).float-120*factor) <= 3
+
+import fig
+import fig/ui
+
+suite "shared renderer":
+  test "gpu texture, camera, ui and clip across frames":
+    var t: RenderTarget
+    var speed = 1.0
+    var frame = 0
+    gpuGame(240,160,"test"):
+      if t == nil:
+        t = gpuDevice.renderTarget(64,64)
+        onGameClose(proc() = t.close())
+      let batch = gpuDevice.beginBatch()
+      batch.clearTarget(t,[0'f32,1,0,1])
+      batch.submit().close()
+      background Black
+      window.drawTarget(t,0,0,240,160)
+      slider("Speed",speed,0,10)
+      withCamera(initCamera(vec2(10,10))):
+        circle(80,100,10,Red)
+      text("Fig",10,120)
+      let pixels = window.capture()
+      withClip(rect(120,80,10,15)):
+        rectangle(110,70,40,40,Blue)
+      let clipped = window.capture()
+      check clipped.pixel(125,85).b == 255
+      check clipped.pixel(115,85).g == 255
+      clipped.close()
+      check pixels.pixel(70,90).r == 255 and pixels.pixel(180,90).g == 255
+      pixels.close()
+      inc frame
+      if frame == 3: stopGame()

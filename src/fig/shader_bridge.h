@@ -99,4 +99,31 @@ static inline void *fs_download_transfer(void *d,unsigned bytes) {
   SDL_GPUTransferBufferCreateInfo i={0}; i.size=bytes; i.usage=SDL_GPU_TRANSFERBUFFERUSAGE_DOWNLOAD;
   return SDL_CreateGPUTransferBuffer(d,&i);
 }
+/* the renderer alone owns the swapchain. only wrap textures from its device. */
+static inline void *fs_renderer(void *device,void *window) {
+#if SDL_VERSION_ATLEAST(3,4,0)
+  return SDL_CreateGPURenderer(device,window);
+#else
+  SDL_SetError("gpuGame requires SDL 3.4"); return NULL;
+#endif
+}
+static inline void *fs_wrap(void *renderer,void *device,void *texture,int w,int h) {
+#if SDL_VERSION_ATLEAST(3,4,0)
+  if (SDL_GetGPURendererDevice(renderer)!=device) {
+    SDL_SetError("GPU renderer device mismatch"); return NULL;
+  }
+  SDL_PropertiesID props=SDL_CreateProperties();
+  if (!props) return NULL;
+  SDL_Texture *view=NULL;
+  if (SDL_SetNumberProperty(props,SDL_PROP_TEXTURE_CREATE_FORMAT_NUMBER,SDL_PIXELFORMAT_RGBA32) &&
+      SDL_SetNumberProperty(props,SDL_PROP_TEXTURE_CREATE_WIDTH_NUMBER,w) &&
+      SDL_SetNumberProperty(props,SDL_PROP_TEXTURE_CREATE_HEIGHT_NUMBER,h) &&
+      SDL_SetPointerProperty(props,SDL_PROP_TEXTURE_CREATE_GPU_TEXTURE_POINTER,texture))
+    view=SDL_CreateTextureWithProperties(renderer,props);
+  SDL_DestroyProperties(props);
+  return view;
+#else
+  SDL_SetError("gpuGame requires SDL 3.4"); return NULL;
+#endif
+}
 #endif

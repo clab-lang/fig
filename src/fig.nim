@@ -3,7 +3,7 @@
 import fig/[core, colors, display]
 export core.FigError, core.initialize, core.shutdown, core.backendVersion
 export colors
-export display except rendererPtr, windowPtr, surfacePtr, adoptSurface, belongsTo, beginAccess, endAccess
+export display except backendWindow, adoptTexture, rendererPtr, windowPtr, surfacePtr, adoptSurface, belongsTo, beginAccess, endAccess
 import fig/events
 export events
 import fig/[geometry, draw]
