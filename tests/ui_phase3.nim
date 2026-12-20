@@ -141,3 +141,14 @@ suite "optional UI":
         onGameClose(proc() = cleaned = true)
         stopGame()
     check cleaned
+
+  test "release over a slider after pressing elsewhere leaves it unchanged":
+    let state = initUi()
+    var speed = 0.25
+    gameWithFps(180,100,"release",0):
+      input.update(Event(kind: mouseUp, code: 1, position: vec2(85,20)))
+      uiFrame(state,window,input):
+        at(rect(0,0,100,40))
+        check not slider("Speed",speed,0,1)
+      check speed == 0.25
+      stopGame()

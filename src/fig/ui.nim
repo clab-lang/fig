@@ -294,9 +294,12 @@ proc uiSlider(ui: Ui, name: string, value: var float, low, high: float): bool =
     raise newException(ValueError, "Slider range must be finite and increasing")
   let id = ui.widgetId(name)
   let r = ui.allocate()
+  # remember the drag before interact clears capture on release
+  let dragging = ui.active == id or (r.contains(ui.input[].mouse) and
+    ui.layouts[^1].clip.contains(ui.input[].mouse) and ui.input[].mousePressed(Left.ord))
   discard ui.interact(id,r)
   let old = value
-  if ui.active == id or (ui.hot == id and ui.input[].mouseReleased(Left.ord)):
+  if ui.active == id or (dragging and ui.hot == id and ui.input[].mouseReleased(Left.ord)):
     value = low + clamp((ui.input[].mouse.x-r.x.float)/max(1,r.w.int).float,0.0,1.0)*(high-low)
   if ui.focus == id:
     if ui.input[].pressed(keyLeft): value -= (high-low)/100

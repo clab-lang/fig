@@ -31,3 +31,9 @@ suite "sprites":
     g.update(0)
     check g.len == 1
 shutdown()
+
+suite "mask bounds":
+  test "reject overflow before allocating":
+    expect FigError: discard newMask(high(int),2)
+    let small = newMask(2,2)
+    check not maskOverlap(small,small,high(int),high(int))

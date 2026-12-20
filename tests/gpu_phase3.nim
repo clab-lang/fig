@@ -203,3 +203,15 @@ suite "GPU compute on SDL":
     finally: batch.close()
     let values = output.read()
     for i,v in values: check v == i.uint32
+
+  test "reject extreme host ranges before arithmetic":
+    let d = initGpu()
+    defer: d.close()
+    let values = d.buffer([1'f32])
+    defer: values.close()
+    expect GpuError: discard values.readAsync(low(int))
+    expect GpuError: discard d.computeShader("", high(int), 1)
+    expect GpuError: discard d.computeShader("bad", high(int), 1)
+    let missing: Readback[float32] = nil
+    expect GpuError: discard missing.ready()
+    expect GpuError: discard missing.read()

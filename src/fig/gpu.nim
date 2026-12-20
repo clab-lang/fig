@@ -169,8 +169,10 @@ proc computeShader*(d: GpuDevice, code: string, readOnly, readWrite: int,
   ## build a reusable pipeline from compiled code and its binding counts
   d.idleRecording()
   if code.len == 0 or entry.len == 0 or readOnly < 0 or readWrite < 0 or uniforms < 0 or
-      readOnly+readWrite > 32 or uniforms > 4 or local[0] <= 0 or local[1] <= 0 or local[2] <= 0:
+      readOnly > 32 or readWrite > 32-readOnly or uniforms > 4 or local[0] <= 0 or local[1] <= 0 or local[2] <= 0:
     problem("Invalid compute shader layout")
+  for dimension in local:
+    if dimension.uint64 > high(uint32).uint64: problem("Workgroup dimension exceeds uint32")
   if (d.shaderFormats() and fmt(format)) == 0: problem("Shader format unsupported by device")
   if format == spirv and (code.len < 20 or code.len mod 4 != 0 or code[0..3] != "\x03\x02\x23\x07"):
     problem("Invalid SPIR-V header")
@@ -317,6 +319,7 @@ proc buffer*[T](d: GpuDevice, data: openArray[T]): Buffer[T] =
 proc readAsync*[T](b: Buffer[T], offset = 0, count = -1): Readback[T] =
   ## queue a download and keep the ticket until the results are ready
   if b == nil or b.p == nil: problem("GPU buffer is closed")
+  if offset < 0 or offset >= b.count: problem("Readback offset out of bounds")
   let n = if count == -1: b.count-offset else: count
   if offset < 0 or n <= 0 or offset > b.count or n > b.count-offset: problem("Readback out of bounds")
   let bytes = checkedSize(n*sizeof(T))
@@ -338,10 +341,11 @@ proc readAsync*[T](b: Buffer[T], offset = 0, count = -1): Readback[T] =
     raise
 proc ready*[T](r: Readback[T]): bool =
   ## check completion without blocking
+  if r == nil: problem("Missing readback")
   r.fence.ready()
 proc read*[T](r: Readback[T]): seq[T] =
   ## wait for the download and return a host copy
-  # the device must finish writing before the host touches staging memory
+  if r == nil: problem("Missing readback")
   r.fence.wait()
   let t = r.transfer
   if t == nil or t.p == nil: problem("Readback is closed")

@@ -22,6 +22,7 @@ type
 proc newMask*(w,h: int): Mask =
   ## pack each row of pixels into a continuous stream of bits
   if w <= 0 or h <= 0: raise newException(FigError,"Mask dimensions must be positive")
+  if w > (high(int)-63) div h: raise newException(FigError,"Mask dimensions overflow")
   result.w = w
   result.h = h
   result.bits = newSeq[uint64]((w*h+63) div 64)
@@ -47,6 +48,7 @@ proc maskFromSurface*(s: Surface,threshold: uint8 = 127): Mask =
       result[x,y] = s.pixel(x,y).a > threshold
 proc maskOverlap*(a,b: Mask,offsetX,offsetY: int): bool =
   ## offset is the top-left of b relative to a.
+  if offsetX >= a.w or offsetY >= a.h or offsetX <= -b.w or offsetY <= -b.h: return false
   for y in max(0,offsetY)..<min(a.h,offsetY+b.h):
     for x in max(0,offsetX)..<min(a.w,offsetX+b.w):
       if a[x,y] and b[x-offsetX,y-offsetY]: return true
