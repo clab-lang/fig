@@ -19,7 +19,7 @@ type
     input: ptr Input
     filtered: Input
     font: Font
-    texts: Table[string, Texture]
+    texts: Table[(string,uint32), Texture]
     layouts: seq[Layout]
     counts: Table[Hash, int]
     scrolls: Table[Hash, int]
@@ -202,8 +202,11 @@ proc box(ui: Ui, r: Rect, color: Color) =
   draw.roundedRectangle(ui.window, ui.theme.border, r, ui.theme.radius, filled=false)
 proc caption(ui: Ui, message: string, r: Rect, color: Color) =
   if message.len == 0: return
-  var tex = ui.texts.getOrDefault(message & "\x00" & $color.r & "," & $color.g & "," & $color.b & "," & $color.a)
-  let key = message & "\x00" & $color.r & "," & $color.g & "," & $color.b & "," & $color.a
+  # pack the four channels once instead of formatting two strings per caption
+  let rgba = color.r.uint32 shl 24 or color.g.uint32 shl 16 or
+             color.b.uint32 shl 8 or color.a.uint32
+  let key = (message, rgba)
+  var tex = ui.texts.getOrDefault(key)
   if tex == nil:
     if ui.texts.len >= 256:
       for t in ui.texts.values: t.close()
