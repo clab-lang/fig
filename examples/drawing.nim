@@ -1,3 +1,5 @@
+## combine drawing primitives on one canvas
+
 import fig
 import support
 initialize()

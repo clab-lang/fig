@@ -1,3 +1,5 @@
+## check sdl input cycles
+
 import std/[unittest, os]
 import fig
 const fixture = currentSourcePath().parentDir / "input_fixture.h"

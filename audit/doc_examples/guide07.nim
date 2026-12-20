@@ -1,3 +1,5 @@
+## move sprites in a group
+
 import fig
 initialize(headless = true)
 var group: Group

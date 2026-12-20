@@ -1,3 +1,5 @@
+## time controls and graphs without presenting the frame
+
 import std/[strutils, os, math]
 import fig
 import fig/ui

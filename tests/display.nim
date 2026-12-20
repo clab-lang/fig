@@ -1,3 +1,5 @@
+## check display
+
 import std/unittest
 import fig
 initialize()

@@ -1,3 +1,5 @@
+## change an image before drawing it
+
 import fig
 import support
 initialize()

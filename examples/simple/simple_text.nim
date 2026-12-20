@@ -1,3 +1,5 @@
+## show how to render letters from a font
+
 import fig
 
 game(640, 480, "Text"):

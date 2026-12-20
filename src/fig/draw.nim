@@ -1,4 +1,4 @@
-## Immediate drawing onto windows or CPU surfaces.
+## immediate drawing onto windows or CPU surfaces.
 import std/[math, algorithm]
 import ./[native, core, colors, display, geometry]
 
@@ -18,6 +18,7 @@ proc prepare[T: Target](t: T,c: Color) =
     check(native.drawColor(t.rendererPtr(),c),"Set drawing color")
 
 proc rectangle*[T: Target](t: T,c: Color,r: Rect,filled = false,thickness = 1) =
+  ## draw a box from its top left corner
   if r.w <= 0 or r.h <= 0 or thickness <= 0: return
   prepare(t,c)
   let k = min(thickness,min(r.w.int,r.h.int))
@@ -32,6 +33,7 @@ proc rectangle*[T: Target](t: T,c: Color,r: Rect,filled = false,thickness = 1) =
 proc polygon*[T: Target](t: T,c: Color,points: openArray[Point],filled = true)
 
 proc line*[T: Target](t: T,c: Color,a,b: Point,thickness = 1) =
+  ## connect two endpoints with the requested thickness
   if thickness <= 0: return
   prepare(t,c)
   when T is Window:
@@ -55,6 +57,7 @@ proc line*[T: Target](t: T,c: Color,a,b: Point,thickness = 1) =
     let dy = -abs(by-y)
     let sx = if x < bx: 1 else: -1
     let sy = if y < by: 1 else: -1
+    # track how far the pixel path has drifted from the ideal line
     var err = dx+dy
     while true:
       span(t,c,x,y,1,1)
@@ -64,11 +67,13 @@ proc line*[T: Target](t: T,c: Color,a,b: Point,thickness = 1) =
       if e <= dx: err += dx; y += sy
 
 proc polyline*[T: Target](t: T,c: Color,points: openArray[Point],thickness = 1,closed = false) =
+  ## join consecutive points and optionally close the path
   if points.len < 2: return
   for i in 1..<points.len: line(t,c,points[i-1],points[i],thickness)
   if closed: line(t,c,points[^1],points[0],thickness)
 
 proc polygon*[T: Target](t: T,c: Color,points: openArray[Point],filled = true) =
+  ## connect the vertices and optionally fill the interior
   if points.len < 3: return
   if not filled:
     polyline(t,c,points,closed=true)
@@ -79,6 +84,7 @@ proc polygon*[T: Target](t: T,c: Color,points: openArray[Point],filled = true) =
   for p in points:
     low = min(low,p.y)
     high = max(high,p.y)
+  # pair the sorted edge crossings to fill only the inside of each row
   var crossings = newSeq[float32](points.len)
   for y in ceil(low).int..<ceil(high).int:
     let fy = y.float32 + 0.5
@@ -98,6 +104,7 @@ proc polygon*[T: Target](t: T,c: Color,points: openArray[Point],filled = true) =
       j += 2
 
 proc ellipse*[T: Target](t: T,c: Color,center: Point,rx,ry: int,filled = false,thickness = 1) =
+  ## draw around a center using separate horizontal and vertical radii
   if rx <= 0 or ry <= 0 or thickness <= 0: return
   prepare(t,c)
   let cx = round(center.x).int
@@ -105,6 +112,7 @@ proc ellipse*[T: Target](t: T,c: Color,center: Point,rx,ry: int,filled = false,t
   let ix = rx-thickness
   let iy = ry-thickness
   for y in -ry..ry:
+    # solve the ellipse equation for the width of this row
     let outer = floor(rx.float * sqrt(max(0.0,1.0-(y.float/ry.float)^2))).int
     if filled or ix <= 0 or iy <= 0 or abs(y) >= iy:
       span(t,c,cx-outer,cy+y,2*outer+1,1)
@@ -114,9 +122,11 @@ proc ellipse*[T: Target](t: T,c: Color,center: Point,rx,ry: int,filled = false,t
       span(t,c,cx+inner+1,cy+y,outer-inner,1)
 
 proc circle*[T: Target](t: T,c: Color,center: Point,radius: int,filled = false,thickness = 1) =
+  ## draw around a center using one radius
   ellipse(t,c,center,radius,radius,filled,thickness)
 
 proc roundedRectangle*[T: Target](t: T,c: Color,r: Rect,radius: int,filled = false,thickness = 1) =
+  ## round the corners of a box
   if r.w <= 0 or r.h <= 0 or thickness <= 0: return
   let rad = clamp(radius,0,min(r.w.int,r.h.int) div 2)
   if rad == 0:
@@ -134,7 +144,7 @@ proc roundedRectangle*[T: Target](t: T,c: Color,r: Rect,radius: int,filled = fal
       span(t,c,r.x.int+max(inset,r.w.int-inset-thickness),r.y.int+y,min(thickness,w),1)
 
 proc rectangles*(t: Window,c: Color,items: openArray[Rect]) =
-  ## Batch filled rectangles with a single renderer call.
+  ## batch filled rectangles with a single renderer call.
   if items.len == 0: return
   prepare(t,c)
   check(native.renderRects(t.rendererPtr(),unsafeAddr items[0],items.len.cint),"Draw rectangles")

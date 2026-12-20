@@ -1,3 +1,5 @@
+## control sound playback
+
 import fig
 import support
 initialize()

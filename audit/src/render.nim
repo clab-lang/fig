@@ -1,3 +1,5 @@
+## run the render diagnostic for the original performance audit
+
 import std/[os, strutils, times, json]
 import fig
 const glHeader = currentSourcePath().parentDir / "glinfo.h"

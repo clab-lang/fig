@@ -1,3 +1,5 @@
+## measure elapsed time between frames
+
 import fig
 initialize(headless=true)
 try:

@@ -1,3 +1,5 @@
+## draw a shape inside the game loop
+
 import fig
 
 game(640, 480, "Shape"):

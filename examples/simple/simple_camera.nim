@@ -1,3 +1,5 @@
+## move the view independently of the world
+
 import fig
 
 var camera = initCamera()

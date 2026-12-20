@@ -1,3 +1,4 @@
+/* translate buffer bindings and submission fences into sdl gpu calls */
 #ifndef FIG_GPU_BRIDGE_H
 #define FIG_GPU_BRIDGE_H
 #include <SDL3/SDL.h>

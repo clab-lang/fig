@@ -1,3 +1,5 @@
+## apply a built in filter to a render target
+
 import fig
 import fig/gpu
 import fig/shaders

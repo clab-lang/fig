@@ -1,3 +1,5 @@
+## draw shapes in memory
+
 import fig
 initialize(headless = true)
 let s = newSurface(160, 120)

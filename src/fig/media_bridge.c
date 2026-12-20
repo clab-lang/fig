@@ -1,3 +1,4 @@
+/* keep audio and font data alive while native code uses it */
 #include <SDL3/SDL.h>
 #include <SDL3_ttf/SDL_ttf.h>
 #include <math.h>

@@ -1,4 +1,5 @@
 #version 450
+// sample the source image using the filter selected by the host
 layout(location=0) in vec2 uv;
 layout(location=0) out vec4 color;
 layout(set=2,binding=0) uniform sampler2D source;

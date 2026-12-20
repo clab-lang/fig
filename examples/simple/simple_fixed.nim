@@ -1,3 +1,5 @@
+## use a fixed tick rate even when frame times vary
+
 import fig
 
 var simulation = initSimulation(60)

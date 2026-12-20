@@ -1,3 +1,5 @@
+## update many moving points each frame
+
 import std/[random, math]
 import fig
 import support

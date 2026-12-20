@@ -1,3 +1,5 @@
+## check geometry and drawing
+
 import std/[unittest, math]
 import fig
 initialize()

@@ -1,3 +1,5 @@
+## add vectors on the gpu and download the result
+
 import fig/gpu
 
 proc main() =

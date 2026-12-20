@@ -1,3 +1,4 @@
+/* use the surface row stride when addressing individual pixels */
 #ifndef FIG_PIXELS_H
 #define FIG_PIXELS_H
 #include <SDL3/SDL.h>

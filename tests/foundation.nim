@@ -1,3 +1,5 @@
+## check foundation
+
 import std/unittest
 import fig
 suite "foundation":

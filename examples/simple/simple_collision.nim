@@ -1,3 +1,5 @@
+## test for overlap during play
+
 import fig
 
 var position = vec2(40, 200)

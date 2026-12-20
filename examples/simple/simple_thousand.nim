@@ -1,3 +1,5 @@
+## draw a thousand objects in one frame
+
 import fig
 
 var elapsed = 0.0

@@ -1,3 +1,5 @@
+## show headless with explicit resources
+
 import fig
 
 initialize(headless=true)

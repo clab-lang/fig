@@ -1,3 +1,5 @@
+## reuse a loaded image across frames
+
 import std/os
 import fig
 

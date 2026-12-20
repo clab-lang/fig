@@ -1,3 +1,5 @@
+## show camera with explicit resources
+
 import std/math
 import fig
 

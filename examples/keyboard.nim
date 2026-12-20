@@ -1,3 +1,5 @@
+## respond to key changes during play
+
 import fig
 import support
 initialize()

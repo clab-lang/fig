@@ -1,4 +1,5 @@
 #version 450
+// shade a particle using its local coordinates
 layout(location=0) in vec2 local;
 layout(location=0) out vec4 color;
 void main() {

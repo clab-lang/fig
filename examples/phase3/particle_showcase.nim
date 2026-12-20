@@ -1,3 +1,5 @@
+## feed simulated positions directly into a vertex shader
+
 import std/[random, math]
 import fig
 import fig/ui

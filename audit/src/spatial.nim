@@ -1,3 +1,5 @@
+## run the spatial diagnostic for the original performance audit
+
 import std/[os, strutils, times, random, sets, json]
 import fig
 

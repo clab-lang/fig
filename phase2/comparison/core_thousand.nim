@@ -1,3 +1,5 @@
+## show thousand with explicit resources
+
 import fig
 
 initialize()

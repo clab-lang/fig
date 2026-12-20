@@ -1,3 +1,5 @@
+## check fig simple
+
 import std/[unittest, os, math]
 import fig
 import fig/[core, native]

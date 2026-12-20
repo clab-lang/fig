@@ -1,4 +1,5 @@
 #version 450
+// combine one row with one column for each output cell
 layout(local_size_x=8,local_size_y=8) in;
 layout(set=0,binding=0,std430) readonly buffer A { float a[]; };
 layout(set=0,binding=1,std430) readonly buffer B { float b[]; };

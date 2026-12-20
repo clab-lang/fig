@@ -1,4 +1,4 @@
-## Managed, immediate-mode conveniences over the Fig core.
+## managed, immediate-mode conveniences over the fig core.
 import std/[tables, math, os]
 import ./[core, colors, display, events, geometry, draw, images, timing, media,
            camera]
@@ -51,7 +51,7 @@ const
   Right* = mouseRight
 
 proc movement*(pad: Gamepad, deadzone = 0.15'f32, normalize = true): Vec2 =
-  ## Read the left stick. Values inside the radial dead zone become zero.
+  ## read the left stick. values inside the radial dead zone become zero.
   if not (deadzone >= 0 and deadzone < 1):
     raise newException(ValueError, "Dead zone must be in [0, 1)")
   let v = vec2(pad.padAxis(leftX), pad.padAxis(leftY))
@@ -60,23 +60,31 @@ proc movement*(pad: Gamepad, deadzone = 0.15'f32, normalize = true): Vec2 =
   if normalize and magnitude > 1: return v / magnitude
   v
 
-func x*(m: SimpleMouse): float32 = m.position.x
-func y*(m: SimpleMouse): float32 = m.position.y
+func x*(m: SimpleMouse): float32 =
+  ## read the horizontal mouse coordinate
+  m.position.x
+func y*(m: SimpleMouse): float32 =
+  ## read the vertical mouse coordinate
+  m.position.y
 
 proc movement*(input: Input, bindings: Bindings, normalize = true): Vec2 =
+  ## turn bound keys into a direction and optionally normalize it
   let v = vec2(ord(input.held(bindings.right))-ord(input.held(bindings.left)),
                ord(input.held(bindings.down))-ord(input.held(bindings.up)))
   if normalize: v.normalized else: v
 
 proc close*(image: FigImage) =
+  ## release this resource when finished with it
   if image != nil and image.texture != nil:
     image.texture.close()
     image.texture = nil
 proc close*(sound: FigSound) =
+  ## release this resource when finished with it
   if sound != nil and sound.sound != nil:
     sound.sound.close()
     sound.sound = nil
 proc close*(font: FigFont) =
+  ## release this resource when finished with it
   if font != nil and font.font != nil:
     font.font.close()
     font.font = nil
@@ -126,7 +134,7 @@ proc closeSimple(ctx: var SimpleContext) =
   if cleanupError != nil: raise cleanupError
 
 template gameWithFps*(windowWidth, windowHeight: int, title: string, fpsLimit: float, body: untyped) =
-  ## Zero FPS means unlimited. Context names exist only inside the body.
+  ## zero FPS means unlimited. context names exist only inside the body.
   block:
     if isInitialized():
       raise newException(FigError, "game owns Fig initialization; close the existing session first")
@@ -158,35 +166,44 @@ template gameWithFps*(windowWidth, windowHeight: int, title: string, fpsLimit: f
       shutdown()
 
 template game*(windowWidth, windowHeight: int, title: string, body: untyped) =
-  ## Run a managed window loop at 60 FPS.
+  ## run a managed window loop at 60 FPS.
   gameWithFps(windowWidth, windowHeight, title, 60.0, body)
 
 template background*(color: Color) =
+  ## clear the frame to a single color
   mixin figCtx
   figCtx.window.fill(color)
 
 template held*(key: Key): bool =
+  ## check whether this key is down
   mixin figCtx
   figCtx.input.held(key)
 template pressed*(key: Key): bool =
+  ## check whether this key went down this frame
   mixin figCtx
   figCtx.input.pressed(key)
 template released*(key: Key): bool =
+  ## check whether this key went up this frame
   mixin figCtx
   figCtx.input.released(key)
 template clicked*(button: MouseButton): bool =
+  ## check for a mouse press this frame
   mixin figCtx
   figCtx.input.mousePressed(button.ord)
 template mouseHeld*(button: MouseButton): bool =
+  ## check whether this mouse button is down
   mixin figCtx
   figCtx.input.mouseHeld(button.ord)
 template mouseReleased*(button: MouseButton): bool =
+  ## check whether this mouse button went up this frame
   mixin figCtx
   figCtx.input.mouseReleased(button.ord)
 template movement*(bindings: Bindings, normalize = true): Vec2 =
+  ## turn bound keys into a direction and optionally normalize it
   mixin figCtx
   movement(figCtx.input, bindings, normalize)
 template stopGame*() =
+  ## request an end to the game loop
   mixin figCtx
   figCtx.running = false
 
@@ -215,12 +232,15 @@ proc simpleEllipse(ctx: SimpleContext, p: Vec2, rx, ry: float32, color: Color,
     max(1, round(thickness.float32*ctx.camera.zoom).int))
 
 template line*(x1,y1,x2,y2: SomeNumber, color: Color, thickness = 1) =
+  ## connect two endpoints with the requested thickness
   mixin figCtx
   simpleLine(figCtx, vec2(x1,y1), vec2(x2,y2), color, thickness)
 template line*(a,b: Vec2, color: Color, thickness = 1) =
+  ## connect two endpoints with the requested thickness
   mixin figCtx
   simpleLine(figCtx, a, b, color, thickness)
 template rectangle*(x,y,w,h: SomeNumber, color: Color, filled = true, thickness = 1) =
+  ## draw a box from its top left corner
   mixin figCtx
   simpleRect(figCtx, x.float32,y.float32,w.float32,h.float32,color,filled,thickness,0)
 proc simpleRectValue(ctx: SimpleContext, r: Rect, color: Color, filled: bool, thickness: int) =
@@ -229,19 +249,24 @@ proc simpleRectValue(ctx: SimpleContext, r: Rect, color: Color, filled: bool, th
   else:
     simpleRect(ctx,r.x.float32,r.y.float32,r.w.float32,r.h.float32,color,filled,thickness,0)
 template rectangle*(r: Rect, color: Color, filled = true, thickness = 1) =
+  ## draw a box from its top left corner
   mixin figCtx
   simpleRectValue(figCtx,r,color,filled,thickness)
 template roundedRectangle*(x,y,w,h: SomeNumber, radius: int, color: Color,
                            filled = true, thickness = 1) =
+  ## round the corners of a box
   mixin figCtx
   simpleRect(figCtx,x.float32,y.float32,w.float32,h.float32,color,filled,thickness,radius)
 template circle*(x,y,r: SomeNumber, color: Color, filled = true, thickness = 1) =
+  ## draw around a center using one radius
   mixin figCtx
   simpleEllipse(figCtx,vec2(x,y),r.float32,r.float32,color,filled,thickness)
 template circle*(center: Vec2, radius: SomeNumber, color: Color, filled = true, thickness = 1) =
+  ## draw around a center using one radius
   mixin figCtx
   simpleEllipse(figCtx,center,radius.float32,radius.float32,color,filled,thickness)
 template ellipse*(x,y,rx,ry: SomeNumber, color: Color, filled = true, thickness = 1) =
+  ## draw around a center using separate horizontal and vertical radii
   mixin figCtx
   simpleEllipse(figCtx,vec2(x,y),rx.float32,ry.float32,color,filled,thickness)
 
@@ -250,6 +275,7 @@ proc simplePolygon(ctx: SimpleContext, points: openArray[Vec2], color: Color, fi
   for i, p in points: transformed[i] = ctx.screenPoint(p)
   draw.polygon(ctx.window,color,transformed,filled)
 template polygon*(points: openArray[Vec2], color: Color, filled = true) =
+  ## connect the vertices and optionally fill the interior
   mixin figCtx
   simplePolygon(figCtx,points,color,filled)
 
@@ -262,20 +288,23 @@ proc simpleRectangles(ctx: SimpleContext, items: openArray[Rect], color: Color) 
       transformed[i] = ctx.screenRect(r.x.float32,r.y.float32,r.w.float32,r.h.float32)
     rectangles(ctx.window,color,transformed)
 template batchRectangles*(items: openArray[Rect], color: Color) =
+  ## draw a collection of boxes with one color
   mixin figCtx
   simpleRectangles(figCtx,items,color)
 
 template withCamera*(viewCamera: Camera, body: untyped) =
+  ## apply this view until the block ends
   mixin figCtx
   block:
     let figPreviousCamera = figCtx.camera
     let figNextCamera = viewCamera
-    discard figNextCamera.screenToWorld(vec2(0,0)) # Validate before changing state.
+    discard figNextCamera.screenToWorld(vec2(0,0)) # validate before changing state.
     figCtx.camera = figNextCamera
     try: body
     finally: figCtx.camera = figPreviousCamera
 
 template screenSpace*(body: untyped) =
+  ## temporarily draw without camera movement or zoom
   mixin figCtx
   block:
     let figPreviousCamera = figCtx.camera
@@ -284,11 +313,12 @@ template screenSpace*(body: untyped) =
     finally: figCtx.camera = figPreviousCamera
 
 template worldMouse*(camera: Camera): Vec2 =
+  ## convert the pointer to world coordinates
   mixin figCtx
   camera.screenToWorld(figCtx.mouse.position)
 
 template withClip*(area: Rect, body: untyped) =
-  ## Clip in screen coordinates, restoring any enclosing clip on exit.
+  ## clip in screen coordinates, restoring any enclosing clip on exit.
   mixin figCtx
   block:
     let figOldClip = figCtx.clip
@@ -332,19 +362,24 @@ proc simpleFont(ctx: var SimpleContext, path: string, size: float, bundled: bool
   ctx.fonts[key] = result
 
 template image*(path: string): FigImage =
+  ## load or reuse an image from the game cache
   mixin figCtx
   simpleImage(figCtx, path)
 template sound*(path: string): FigSound =
+  ## load or reuse a sound from the game cache
   mixin figCtx
   simpleSound(figCtx, path)
 template font*(path: string, size = 20.0): FigFont =
+  ## reuse a font by path and size
   mixin figCtx
   simpleFont(figCtx, path, size, false)
 template defaultFont*(size = 20.0): FigFont =
+  ## get the bundled font at the requested size
   mixin figCtx
   simpleFont(figCtx, "", size, true)
 
 proc size*(image: FigImage): tuple[w,h: int] =
+  ## read width and height
   if image == nil or image.texture == nil:
     raise newException(FigError, "Image is closed; load it again with image(path)")
   (image.w, image.h)
@@ -368,6 +403,7 @@ proc simpleDraw(ctx: SimpleContext, image: FigImage, position: Vec2, scale, rota
 
 template draw*(image: FigImage, position: Vec2, scale = 1.0, rotation = 0.0,
                tint = White, opacity = 255'u8) =
+  ## place an image with scale and rotation
   mixin figCtx
   simpleDraw(figCtx,image,position,scale,rotation,tint,opacity)
 
@@ -378,6 +414,7 @@ proc simplePlay(ctx: var SimpleContext, sound: FigSound, volume: float, loops: i
   ctx.voices.add(result)
 
 template play*(sound: FigSound, volume = 1.0, loops = 0): untyped =
+  ## start playback and return a voice for controlling it
   mixin figCtx
   simplePlay(figCtx,sound,volume,loops)
 
@@ -412,20 +449,25 @@ proc simpleText(ctx: var SimpleContext, message: string, x,y: float32, color: Co
 
 template text*(message: string, x,y: SomeNumber, color: Color = White,
                font: FigFont = nil, size = 20.0, align = left) =
+  ## draw a message using the game text cache
   mixin figCtx
   simpleText(figCtx,message,x.float32,y.float32,color,font,size,align)
 
 template clearTextCache*() =
+  ## free cached text textures before the next draw
   mixin figCtx
   clearTextCache(figCtx)
 
 proc debugBox*(window: Window, area: Rect, color = Green) =
+  ## outline a rectangle for inspection
   draw.rectangle(window,color,area,false)
 
 template debugBox*(area: Rect, color = Green) =
+  ## outline a rectangle for inspection
   rectangle(area,color,false)
 
 template debugOverlay*(objects = -1) =
+  ## show frame statistics during play
   mixin figCtx
   screenSpace:
     text("FPS: " & $figCtx.clock.fps.int & "  Frame: " &
@@ -433,6 +475,7 @@ template debugOverlay*(objects = -1) =
          (if objects >= 0: "  Objects: " & $objects else: ""), 8, 8, White)
 
 template debugGrid*(spacing = 32, color = Green) =
+  ## draw guide lines at regular intervals
   mixin figCtx
   if spacing <= 0: raise newException(ValueError, "Grid spacing must be positive")
   screenSpace:
@@ -442,17 +485,21 @@ template debugGrid*(spacing = 32, color = Green) =
       line(0,figY,figCtx.window.size().w,figY,color)
 
 proc elapsedMilliseconds*(startSeconds: float64): float64 =
+  ## measure milliseconds since a timestamp in seconds
   (seconds()-startSeconds)*1000
 
 template rectangle*(position, dimensions: Vec2, color: Color, filled = true, thickness = 1) =
+  ## draw a box from its top left corner
   mixin figCtx
   simpleRect(figCtx,position.x,position.y,dimensions.x,dimensions.y,color,filled,thickness,0)
 
 template roundedRectangle*(r: Rect, radius: int, color: Color, filled = true, thickness = 1) =
+  ## round the corners of a box
   mixin figCtx
   simpleRect(figCtx,r.x.float32,r.y.float32,r.w.float32,r.h.float32,color,filled,thickness,radius)
 
 template ellipse*(center: Vec2, rx,ry: SomeNumber, color: Color, filled = true, thickness = 1) =
+  ## draw around a center using separate horizontal and vertical radii
   mixin figCtx
   simpleEllipse(figCtx,center,rx.float32,ry.float32,color,filled,thickness)
 
@@ -471,10 +518,11 @@ proc simpleDrawTexture(ctx: SimpleContext, texture: Texture, position: Vec2,
 
 template draw*(texture: Texture, position: Vec2, scale = 1.0, rotation = 0.0,
                tint = White, opacity = 255'u8) =
+  ## place an image with scale and rotation
   mixin figCtx
   simpleDrawTexture(figCtx,texture,position,scale,rotation,tint,opacity)
 
 template onGameClose*(callback: untyped) =
-  ## Register an owning application's cleanup before the window closes.
+  ## register an owning application's cleanup before the window closes.
   mixin figCtx
   figCtx.cleanup.add(callback)

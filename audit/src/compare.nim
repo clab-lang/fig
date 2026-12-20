@@ -1,3 +1,5 @@
+## run the compare diagnostic for the original performance audit
+
 import std/[os,strutils,times,json]
 import fig
 proc mem(): int =

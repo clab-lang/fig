@@ -1,3 +1,5 @@
+## separate transfer costs from repeated device computation
+
 import std/[monotimes, os, strutils, json, math]
 import fig/gpu
 
@@ -24,7 +26,7 @@ proc main() =
   let t2 = now()
   src.upload(input)
   let uploadTime = now()-t2
-  # Warm up pipeline and driver before measuring.
+  # warm up pipeline and driver before measuring.
   kernel.dispatch([src],[dst],[groupsFor(n,64),1,1])
   device.waitIdle()
   let t3 = now()

@@ -1,3 +1,5 @@
+## combine timers and fixed steps
+
 import fig
 initialize(headless = true)
 var fixed = initFixedStep(60)

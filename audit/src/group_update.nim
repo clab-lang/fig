@@ -1,3 +1,5 @@
+## run the group update diagnostic for the original performance audit
+
 import std/[os,strutils,json,times]
 import fig
 let n = parseInt(paramStr(1))

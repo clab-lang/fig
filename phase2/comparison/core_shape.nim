@@ -1,3 +1,5 @@
+## show shape with explicit resources
+
 import fig
 
 initialize()

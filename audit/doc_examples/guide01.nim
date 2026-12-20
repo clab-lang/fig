@@ -1,3 +1,5 @@
+## run a window until quit
+
 import fig
 initialize()
 let w = setMode(800, 600, "Hello, Fig!")

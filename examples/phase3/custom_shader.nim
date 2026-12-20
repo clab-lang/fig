@@ -1,3 +1,5 @@
+## supply changing parameters to a fragment shader
+
 import fig
 import fig/gpu
 import fig/shaders

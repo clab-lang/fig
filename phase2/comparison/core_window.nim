@@ -1,3 +1,5 @@
+## show window with explicit resources
+
 import fig
 
 initialize()

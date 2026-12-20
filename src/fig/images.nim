@@ -1,3 +1,5 @@
+## load, save and transform images in host memory
+
 import std/[math, os]
 import ./[native, core, colors, display]
 {.compile: "image_bridge.c".}
@@ -18,20 +20,24 @@ type
     stride, w, h: int
 
 proc loadImage*(path: string): Surface =
+  ## decode a file into an owned surface
   requireInit()
   adoptSurface(loadRaw(path.cstring))
 proc saveImage*(s: Surface,path: string,format = png,quality = 90) =
+  ## write surface pixels to disk
   if quality notin 1..100: raise newException(FigError,"JPEG quality must be 1..100")
   check(saveRaw(s.surfacePtr(),path.cstring,format.ord.cint,quality.cint),"Save image")
 proc `[]`*(v: PixelView,x,y: int): Color =
+  ## read the value at a pixel coordinate
   if x notin 0..<v.w or y notin 0..<v.h: raise newException(IndexDefect,"Pixel outside view")
   cast[ptr UncheckedArray[Color]](cast[uint](v.data)+uint(y*v.stride))[x]
 proc `[]=`*(v: var PixelView,x,y: int,c: Color) =
+  ## change the value at a pixel coordinate
   if x notin 0..<v.w or y notin 0..<v.h: raise newException(IndexDefect,"Pixel outside view")
   cast[ptr UncheckedArray[Color]](cast[uint](v.data)+uint(y*v.stride))[x] = c
 
 template withPixels*(s: Surface,view: untyped,body: untyped) =
-  ## The view is valid only inside this block. Do not retain or copy it.
+  ## the view is valid only inside this block. do not retain or copy it.
   block:
     let lockedSurface = s
     let dimensions = lockedSurface.size()
@@ -49,12 +55,13 @@ template withPixels*(s: Surface,view: untyped,body: untyped) =
       lockedSurface.endAccess()
 
 proc crop*(s: Surface,area: Rect): Surface =
+  ## copy a rectangular region into a new image
   let sz = s.size()
   if area.x < 0 or area.y < 0 or area.w <= 0 or area.h <= 0 or
       area.x.int+area.w.int > sz.w or area.y.int+area.h.int > sz.h:
     raise newException(FigError,"Crop must be inside the surface")
   result = newSurface(area.w.int,area.h.int)
-  # Copy pixels directly so source blend settings do not affect the result.
+  # copy pixels directly so source blend settings do not affect the result.
   withPixels(s,src):
     withPixels(result,dst):
       for y in 0..<area.h.int:
@@ -62,10 +69,12 @@ proc crop*(s: Surface,area: Rect): Surface =
           dst[x,y] = src[x+area.x.int,y+area.y.int]
 
 proc scaled*(s: Surface,w,h: int,smooth = false): Surface =
+  ## resample the image at a new size
   result = newSurface(w,h)
   check(scaleRaw(s.surfacePtr(),result.surfacePtr(),(if smooth: 1 else: 0).cint),"Scale surface")
 
 proc flipped*(s: Surface,horizontal = false,vertical = false): Surface =
+  ## mirror the image along the selected axes
   let sz = s.size()
   result = newSurface(sz.w,sz.h)
   withPixels(s,src):
@@ -75,7 +84,7 @@ proc flipped*(s: Surface,horizontal = false,vertical = false): Surface =
           dst[x,y] = src[(if horizontal: sz.w-1-x else: x),(if vertical: sz.h-1-y else: y)]
 
 proc rotated*(s: Surface,degrees: float): Surface =
-  ## Rotate clockwise about the center using nearest-neighbor sampling.
+  ## rotate clockwise about the center using nearest-neighbor sampling.
   let sz = s.size()
   let a = degrees*PI/180
   let c = cos(a)
@@ -95,4 +104,5 @@ proc rotated*(s: Surface,degrees: float): Surface =
           if sx in 0..<sz.w and sy in 0..<sz.h: dst[x,y] = src[sx,sy]
 
 proc setColor*(s: Surface,c: Color) =
+  ## tint subsequent draws by multiplying color channels
   check(modRaw(s.surfacePtr(),c.r,c.g,c.b),"Set surface color modulation")

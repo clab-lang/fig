@@ -1,3 +1,5 @@
+## move and draw a group of sprites
+
 import fig
 import support
 initialize()

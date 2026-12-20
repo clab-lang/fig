@@ -1,3 +1,5 @@
+## show mouse with explicit resources
+
 import fig
 
 initialize()

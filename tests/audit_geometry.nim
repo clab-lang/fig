@@ -1,3 +1,5 @@
+## check fractional sprite geometry
+
 import std/unittest
 import fig
 suite "fractional sprite geometry":

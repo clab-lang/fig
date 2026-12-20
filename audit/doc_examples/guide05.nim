@@ -1,3 +1,5 @@
+## edit and mirror pixels
+
 import fig
 initialize(headless = true)
 let s = newSurface(8, 6)

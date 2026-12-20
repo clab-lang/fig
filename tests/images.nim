@@ -1,3 +1,5 @@
+## check images
+
 import std/[unittest, os]
 import fig
 initialize()

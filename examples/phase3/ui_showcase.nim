@@ -1,3 +1,5 @@
+## combine controls and graphs in a single panel
+
 import fig
 import fig/ui
 

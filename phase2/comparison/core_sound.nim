@@ -1,3 +1,5 @@
+## show sound with explicit resources
+
 import fig
 
 initialize()

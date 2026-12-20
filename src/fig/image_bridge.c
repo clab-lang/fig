@@ -1,3 +1,4 @@
+/* pass image data between file codecs and sdl surfaces */
 #include <SDL3/SDL.h>
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_NO_HDR

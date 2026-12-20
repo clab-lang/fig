@@ -1,4 +1,5 @@
 #version 450
+// vary color channels over time to make ripples
 layout(location=0) in vec2 uv;
 layout(location=0) out vec4 color;
 layout(set=3,binding=0,std140) uniform Water { vec4 params; };

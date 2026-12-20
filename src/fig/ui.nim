@@ -1,4 +1,4 @@
-## Optional immediate-mode UI. Use uiFrame inside a Fig game.
+## optional immediate-mode UI. use uiFrame inside a fig game.
 import std/[tables, hashes, math, unicode, strutils, os]
 import ../fig
 
@@ -39,16 +39,19 @@ type
     mouseUsed, keyboardUsed: bool
 
 proc darkTheme*(): Theme =
+  ## get dark panel colors and default sizing
   Theme(background: rgb(22,25,32), panel: rgb(34,39,49),
     accent: rgb(77,158,255), text: rgb(235,240,248), border: rgb(65,73,88),
     hover: rgb(54,65,83), active: rgb(40,95,160), muted: rgb(145,157,175),
     radius: 6, fontSize: 16, spacing: 6, padding: 10, rowHeight: 28)
 proc lightTheme*(): Theme =
+  ## get light panel colors and default sizing
   Theme(background: rgb(235,239,245), panel: rgb(250,251,253),
     accent: rgb(30,105,200), text: rgb(24,32,44), border: rgb(190,200,215),
     hover: rgb(222,231,245), active: rgb(184,210,246), muted: rgb(92,104,120),
     radius: 6, fontSize: 16, spacing: 6, padding: 10, rowHeight: 28)
 proc initUi*(theme = darkTheme()): Ui =
+  ## create a context that keeps focus between frames
   Ui(theme: theme)
 
 proc captureMouse(value: bool): bool
@@ -58,6 +61,7 @@ proc clipboardSet(s: cstring): bool {.importc: "SDL_SetClipboardText", header: "
 proc sdlFree(p: pointer) {.importc: "SDL_free", header: "<SDL3/SDL.h>".}
 
 proc close*(ui: Ui) =
+  ## release this resource when finished with it
   if ui == nil: return
   if ui.textStarted and ui.window != nil:
     ui.window.stopTextInput()
@@ -78,9 +82,15 @@ proc close*(ui: Ui) =
   ui.mouseUsed = false
   ui.keyboardUsed = false
 
-proc mouseCaptured*(ui: Ui): bool = ui.mouseUsed or ui.active != 0 or ui.opened != 0
-proc keyboardCaptured*(ui: Ui): bool = ui.keyboardUsed or ui.focus != 0
-proc hovered*(ui: Ui): bool = ui.hot != 0
+proc mouseCaptured*(ui: Ui): bool =
+  ## check whether controls are using the pointer
+  ui.mouseUsed or ui.active != 0 or ui.opened != 0
+proc keyboardCaptured*(ui: Ui): bool =
+  ## check whether controls are using the keyboard
+  ui.keyboardUsed or ui.focus != 0
+proc hovered*(ui: Ui): bool =
+  ## check whether a widget is under the pointer
+  ui.hot != 0
 
 proc requireFrame(ui: Ui) =
   if ui == nil or not ui.inFrame: raise newException(ValueError, "Use widgets inside uiFrame")
@@ -144,7 +154,7 @@ proc endUi(ui: Ui) =
     ui.layouts.setLen(0)
 
 template uiFrame*(context: Ui, window: Window, input: var Input, body: untyped) =
-  ## The context is closed automatically when the owning game exits.
+  ## the context is closed automatically when the owning game exits.
   block:
     let uiOwner = context
     if uiOwner == nil: raise newException(ValueError, "UI context is nil")
@@ -156,6 +166,7 @@ template uiFrame*(context: Ui, window: Window, input: var Input, body: untyped) 
     finally: endUi(uiOwner)
 
 proc widgetId(ui: Ui, name: string): Hash =
+  # combine the parent, label and occurrence so repeated labels stay distinct
   let base = !$((ui.layouts[^1].id !& hash(name)))
   let n = ui.counts.getOrDefault(base)
   ui.counts[base] = n+1
@@ -178,9 +189,11 @@ proc allocate(ui: Ui, width = 0, height = 0): Rect =
   ui.nextH = 0
 
 template at*(area: Rect) =
+  ## place the next widget in a specific rectangle
   uiCtx.nextRect = area
   uiCtx.hasRect = true
 template nextSize*(w, h: int) =
+  ## set dimensions for the next widget
   uiCtx.nextW = w
   uiCtx.nextH = h
 
@@ -233,6 +246,7 @@ proc style(ui: Ui, id: Hash): Color =
   else: ui.theme.panel
 
 template label*(message: string) =
+  ## show a line of text
   block:
     let r = uiCtx.allocate()
     uiCtx.caption(message, r, uiCtx.theme.text)
@@ -244,7 +258,9 @@ proc uiButton(ui: Ui, name: string): bool =
   ui.box(r, ui.style(id))
   if ui.focus == id: draw.rectangle(ui.window, ui.theme.accent, r)
   ui.caption(name, r, ui.theme.text)
-template button*(name: string): bool = uiButton(uiCtx, name)
+template button*(name: string): bool =
+  ## report when the user activates this control
+  uiButton(uiCtx, name)
 
 proc uiCheck(ui: Ui, name: string, value: var bool): bool =
   let id = ui.widgetId(name)
@@ -256,7 +272,9 @@ proc uiCheck(ui: Ui, name: string, value: var bool): bool =
   let mark = rect(r.x.int+4, r.y.int+4, max(1,r.h.int-8), max(1,r.h.int-8))
   ui.box(mark, if value: ui.theme.accent else: ui.theme.border)
   ui.caption(name, rect(mark.x.int+mark.w.int+3,r.y.int,r.w.int,r.h.int), ui.theme.text)
-template checkbox*(name: string, value: var bool): bool = uiCheck(uiCtx, name, value)
+template checkbox*(name: string, value: var bool): bool =
+  ## toggle a boolean and report changes
+  uiCheck(uiCtx, name, value)
 
 proc uiRadio(ui: Ui, name: string, selected: bool): bool =
   let id = ui.widgetId(name)
@@ -267,7 +285,9 @@ proc uiRadio(ui: Ui, name: string, selected: bool): bool =
   draw.circle(ui.window, if selected: ui.theme.accent else: ui.theme.border,
     vec2(mark.x.int+mark.w.int div 2, mark.y.int+mark.h.int div 2), mark.w.int div 2, true)
   ui.caption(name,rect(r.x.int+r.h.int,r.y.int,r.w.int,r.h.int),ui.theme.text)
-template radioButton*(name: string, selected: bool): bool = uiRadio(uiCtx,name,selected)
+template radioButton*(name: string, selected: bool): bool =
+  ## report activation so the caller can select this option
+  uiRadio(uiCtx,name,selected)
 
 proc uiSlider(ui: Ui, name: string, value: var float, low, high: float): bool =
   if not (low < high) or classify(low) in {fcNan,fcInf,fcNegInf} or classify(high) in {fcNan,fcInf,fcNegInf}:
@@ -290,6 +310,7 @@ proc uiSlider(ui: Ui, name: string, value: var float, low, high: float): bool =
   if fill.w > 0: ui.box(fill,ui.theme.active)
   ui.caption(name & "  " & formatFloat(value,ffDecimal,2),r,ui.theme.text)
 template slider*(name: string, value: var float, low, high: float): bool =
+  ## adjust a number between two limits and report changes
   uiSlider(uiCtx,name,value,low,high)
 
 proc uiProgress(ui: Ui, name: string, fraction: float) =
@@ -298,8 +319,11 @@ proc uiProgress(ui: Ui, name: string, fraction: float) =
   ui.box(r,ui.theme.panel)
   if f > 0: ui.box(rect(r.x.int,r.y.int,round(r.w.float*f).int,r.h.int),ui.theme.active)
   ui.caption(name,r,ui.theme.text)
-template progressBar*(name: string, fraction: float) = uiProgress(uiCtx,name,fraction)
+template progressBar*(name: string, fraction: float) =
+  ## show progress as a fraction of the full width
+  uiProgress(uiCtx,name,fraction)
 template separator*() =
+  ## draw a line between controls
   block:
     let r = uiCtx.allocate(height=2)
     draw.rectangle(uiCtx.window,uiCtx.theme.border,r,true)
@@ -326,6 +350,7 @@ proc popLayout(ui: Ui, scrollable: bool) =
   else: ui.window.setClip(ui.layouts[^1].clip)
 
 template panel*(name: string, area: Rect, body: untyped) =
+  ## group and clip controls inside a rectangle
   block:
     let uiArea = area
     uiCtx.box(uiArea, uiCtx.theme.background)
@@ -336,6 +361,7 @@ template panel*(name: string, area: Rect, body: untyped) =
     finally: uiCtx.popLayout(false)
 
 template scrollPanel*(name: string, area: Rect, body: untyped) =
+  ## let the wheel move content inside a clipped panel
   block:
     let uiArea = area
     uiCtx.box(uiArea, uiCtx.theme.background)
@@ -346,6 +372,7 @@ template scrollPanel*(name: string, area: Rect, body: untyped) =
     finally: uiCtx.popLayout(true)
 
 template row*(rowHeight: int, body: untyped) =
+  ## arrange children side by side
   block:
     let uiArea = uiCtx.allocate(height=rowHeight)
     discard uiCtx.pushLayout("row", uiArea, true, false)
@@ -353,6 +380,7 @@ template row*(rowHeight: int, body: untyped) =
     finally: uiCtx.popLayout(false)
 
 template column*(columnHeight: int, body: untyped) =
+  ## stack children vertically
   block:
     let uiArea = uiCtx.allocate(height=columnHeight)
     discard uiCtx.pushLayout("column", uiArea, false, false)
@@ -360,6 +388,7 @@ template column*(columnHeight: int, body: untyped) =
     finally: uiCtx.popLayout(false)
 
 template idScope*(name: string, body: untyped) =
+  ## give repeated controls a distinct identity
   block:
     let uiArea = uiCtx.layouts[^1].area
     let oldLayout = uiCtx.layouts[^1]
@@ -372,6 +401,7 @@ template idScope*(name: string, body: untyped) =
       uiCtx.layouts[^1].y = finalLayout.y
 
 template collapsible*(name: string, expanded: var bool, body: untyped) =
+  ## toggle whether the enclosed controls appear
   block:
     if button(name & (if expanded: "  -" else: "  +")): expanded = not expanded
     if expanded: body
@@ -445,6 +475,7 @@ proc editField(ui: Ui, id: Hash, r: Rect, value: var string): bool =
   result = value != old
 
 template textField*(name: string, value: var string): bool =
+  ## edit a string and report changes
   block:
     label(name)
     let fieldId = uiCtx.widgetId("field:" & name)
@@ -468,6 +499,7 @@ proc numberField(ui: Ui, name: string, value: var float, low, high: float): bool
   value != before
 
 template numericInput*(name: string, value: var float, low, high: float): bool =
+  ## edit a number within the given limits
   numberField(uiCtx, name, value, low, high)
 
 proc dropdownField(ui: Ui, name: string, selected: var int, choices: openArray[string]): bool =
@@ -492,9 +524,11 @@ proc dropdownField(ui: Ui, name: string, selected: var int, choices: openArray[s
         break
 
 template dropdown*(name: string, selected: var int, choices: untyped): bool =
+  ## select an item by index
   dropdownField(uiCtx, name, selected, choices)
 
 template tooltip*(message: string) =
+  ## explain the previous control on hover
   block:
     if uiCtx.hot != 0 and uiCtx.hot == uiCtx.lastId:
       let uiTip = rect(uiCtx.lastRect.x.int+8, uiCtx.lastRect.y.int+uiCtx.lastRect.h.int,
@@ -560,11 +594,21 @@ proc graph(ui: Ui, name: string, values: openArray[float], kind: int, bins: int)
     previous = p
     havePrevious = true
 
-template plot*(name: string, values: untyped) = graph(uiCtx,name,values,0,0)
-template barGraph*(name: string, values: untyped) = graph(uiCtx,name,values,1,0)
-template histogram*(name: string, values: untyped, bins = 16) = graph(uiCtx,name,values,2,bins)
-template performanceGraph*(name: string, values: untyped) = graph(uiCtx,name,values,0,0)
-template statistic*(name: string, value: untyped) = label(name & ": " & $value)
+template plot*(name: string, values: untyped) =
+  ## draw a line through samples in order
+  graph(uiCtx,name,values,0,0)
+template barGraph*(name: string, values: untyped) =
+  ## draw bars for the supplied values
+  graph(uiCtx,name,values,1,0)
+template histogram*(name: string, values: untyped, bins = 16) =
+  ## group samples by value and show their counts
+  graph(uiCtx,name,values,2,bins)
+template performanceGraph*(name: string, values: untyped) =
+  ## plot a history supplied by the caller
+  graph(uiCtx,name,values,0,0)
+template statistic*(name: string, value: untyped) =
+  ## show a name beside its current value
+  label(name & ": " & $value)
 
 proc colorField(ui: Ui, name: string, value: var Color): bool =
   ui.caption(name,ui.allocate(),ui.theme.text)
@@ -575,4 +619,6 @@ proc colorField(ui: Ui, name: string, value: var Color): bool =
                  round(channels[2]).uint8,round(channels[3]).uint8)
   result = next.r != value.r or next.g != value.g or next.b != value.b or next.a != value.a
   value = next
-template colorPicker*(name: string, value: var Color): bool = colorField(uiCtx,name,value)
+template colorPicker*(name: string, value: var Color): bool =
+  ## edit color channels and report changes
+  colorField(uiCtx,name,value)

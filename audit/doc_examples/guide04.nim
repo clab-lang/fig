@@ -1,3 +1,5 @@
+## collect text and key events
+
 import fig
 initialize()
 let w = setMode(500, 300, "Input demo")

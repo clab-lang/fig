@@ -1,3 +1,5 @@
+## run the native probe diagnostic for the original performance audit
+
 import std/[os, strutils, json]
 import fig
 const glHeader = currentSourcePath().parentDir / "glinfo.h"

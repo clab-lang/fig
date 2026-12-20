@@ -1,3 +1,5 @@
+## time completed effect passes at different resolutions
+
 import std/[monotimes, os, strutils, json]
 import fig/gpu
 import fig/shaders

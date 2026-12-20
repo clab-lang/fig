@@ -1,4 +1,4 @@
-## Run once per process with an object count argument.
+## run once per process with an object count argument.
 import std/[os, strutils]
 import fig
 proc rssKiB(): int =

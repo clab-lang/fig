@@ -1,4 +1,4 @@
-## CPU-only comparison with pygame_rects.py. No presentation or VSync.
+## cPU-only comparison with pygame_rects.py. no presentation or VSync.
 import std/[algorithm, strutils]
 import fig
 initialize(headless=true)

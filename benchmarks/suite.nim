@@ -1,4 +1,4 @@
-## Run with -d:release. Rendering includes presentation and uses the selected SDL driver.
+## run with -d:release. rendering includes presentation and uses the selected SDL driver.
 import std/[algorithm, strutils, os]
 import fig
 

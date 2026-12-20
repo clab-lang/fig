@@ -1,3 +1,5 @@
+## run the stability diagnostic for the original performance audit
+
 import std/[os, strutils, math, times]
 import fig
 

@@ -1,3 +1,5 @@
+## upload surface pixels to a texture
+
 import fig
 initialize()
 let w = setMode(320, 240, "Surface demo")

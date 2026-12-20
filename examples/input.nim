@@ -1,3 +1,5 @@
+## turn window events into input state
+
 import fig
 import support
 initialize()

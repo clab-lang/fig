@@ -1,3 +1,5 @@
+## measure and render unicode text
+
 import fig
 initialize(headless = true)
 let font = loadFont(

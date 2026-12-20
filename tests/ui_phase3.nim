@@ -1,3 +1,5 @@
+## check optional ui
+
 import std/[unittest, math]
 import fig
 import fig/ui
@@ -35,7 +37,7 @@ suite "optional UI":
         if button("Go"): inc clicks
         at(rect(120,10,180,40))
         discard slider("Speed",speed,0,10)
-        # Text field consumes a label row before its editor.
+        # text field consumes a label row before its editor.
         panel("Editor",rect(0,65,120,115)):
           discard textField("Name",value)
         at(rect(120,50,100,28))
@@ -52,7 +54,7 @@ suite "optional UI":
         check value == "a"
         stopGame()
       inc frame
-    # The game owns and closes the UI resources.
+    # the game owns and closes the UI resources.
     state.close()
     check not state.mouseCaptured()
 

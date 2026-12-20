@@ -1,3 +1,5 @@
+## check sprites
+
 import std/unittest
 import fig
 initialize(headless=true)

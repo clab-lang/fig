@@ -1,4 +1,4 @@
-## Optional SDL GPU compute API. All sizes and offsets at the native boundary are bytes.
+## optional SDL GPU compute API. all sizes and offsets at the native boundary are bytes.
 import std/[os, sets, typetraits]
 import ./[core, native]
 const gpuDir = currentSourcePath().parentDir
@@ -39,7 +39,7 @@ type
     fence: Fence
     count: int
   UniformBuffer*[T] = object
-    ## Host-side std140 bytes pushed into a command buffer.
+    ## host-side std140 bytes pushed into a command buffer.
     value*: T
 
 proc nativeDevice(driver: cstring, formats: uint32, debug: bool): pointer {.importc:"fg_device", header:hdr.}
@@ -91,19 +91,23 @@ proc checkedSize(n: int): uint32 =
   n.uint32
 
 proc initGpu*(driver = "", format = spirv, debug = false): GpuDevice =
-  ## Requires SDL video initialization internally. No window is created.
+  ## requires SDL video initialization internally. no window is created.
   let p = checked(nativeDevice(if driver.len == 0: nil else: driver.cstring, fmt(format), debug), "Create GPU device")
   GpuDevice(p:p)
 proc backend*(d: GpuDevice): string =
+  ## read the selected gpu driver
   d.valid()
   $driverRaw(d.p)
 proc shaderFormats*(d: GpuDevice): uint32 =
+  ## return the supported shader formats as a bit mask
   d.valid()
   formatsRaw(d.p)
 proc waitIdle*(d: GpuDevice) =
+  ## block until all submitted work finishes
   d.idleRecording()
   ok(idleRaw(d.p), "Wait for GPU")
 proc close*(d: GpuDevice) =
+  ## release this resource when finished with it
   if d == nil or d.p == nil: return
   if d.resources != 0: problem("Close GPU resources before the device")
   if d.recording: problem("Cancel the active GPU batch before closing the device")
@@ -111,6 +115,7 @@ proc close*(d: GpuDevice) =
   d.p = nil
 
 proc buffer*[T](d: GpuDevice, count: int): Buffer[T] =
+  ## create device storage for typed elements and close it before the device
   when not supportsCopyMem(T):
     {.error: "GPU elements must be plain copyable data".}
   d.idleRecording()
@@ -119,11 +124,15 @@ proc buffer*[T](d: GpuDevice, count: int): Buffer[T] =
   let p = checked(bufferRaw(d.p,bytes.uint32,storageUsage()),"Create GPU buffer")
   inc d.resources
   Buffer[T](p:p,device:d,bytes:bytes,count:count)
-proc len*[T](b: Buffer[T]): int = b.count
+proc len*[T](b: Buffer[T]): int =
+  ## count stored elements
+  b.count
 proc byteSize*(b: GpuBuffer): int =
+  ## measure storage in bytes rather than elements
   if b == nil or b.p == nil: problem("GPU buffer is closed")
   b.bytes
 proc close*(b: GpuBuffer) =
+  ## release this resource when finished with it
   if b == nil or b.p == nil: return
   b.device.idleRecording()
   releaseBuffer(b.device.p,b.p)
@@ -131,17 +140,20 @@ proc close*(b: GpuBuffer) =
   dec b.device.resources
 
 proc transferBuffer*(d: GpuDevice, bytes: int): TransferBuffer =
+  ## reserve reusable staging space for uploads
   d.idleRecording()
   let p = checked(transferRaw(d.p,checkedSize(bytes),false),"Create upload transfer")
   inc d.resources
   TransferBuffer(p:p,device:d,bytes:bytes)
 proc close*(t: TransferBuffer) =
+  ## release this resource when finished with it
   if t == nil or t.p == nil: return
   t.device.idleRecording()
   releaseTransfer(t.device.p,t.p)
   t.p = nil
   dec t.device.resources
 proc write*[T](t: TransferBuffer, data: openArray[T]) =
+  ## copy host data into the staging buffer
   when not supportsCopyMem(T): {.error: "Transfer elements must be plain copyable data".}
   if t == nil or t.p == nil: problem("Transfer buffer is closed")
   t.device.idleRecording()
@@ -154,6 +166,7 @@ proc write*[T](t: TransferBuffer, data: openArray[T]) =
 proc computeShader*(d: GpuDevice, code: string, readOnly, readWrite: int,
                     local: array[3,int] = [64,1,1], uniforms = 0,
                     entry = "main", format = spirv): Kernel =
+  ## build a reusable pipeline from compiled code and its binding counts
   d.idleRecording()
   if code.len == 0 or entry.len == 0 or readOnly < 0 or readWrite < 0 or uniforms < 0 or
       readOnly+readWrite > 32 or uniforms > 4 or local[0] <= 0 or local[1] <= 0 or local[2] <= 0:
@@ -169,8 +182,10 @@ proc computeShader*(d: GpuDevice, code: string, readOnly, readWrite: int,
 proc loadComputeShader*(d: GpuDevice, path: string, readOnly, readWrite: int,
                          local: array[3,int] = [64,1,1], uniforms = 0,
                          entry = "main", format = spirv): Kernel =
+  ## read a compiled kernel from disk and create its pipeline
   d.computeShader(readFile(path),readOnly,readWrite,local,uniforms,entry,format)
 proc close*(k: Kernel) =
+  ## release this resource when finished with it
   if k == nil or k.p == nil: return
   k.device.idleRecording()
   releaseKernel(k.device.p,k.p)
@@ -178,6 +193,7 @@ proc close*(k: Kernel) =
   dec k.device.resources
 
 proc beginBatch*(d: GpuDevice): Batch =
+  ## start recording commands for a later submission
   d.idleRecording()
   let p = checked(acquire(d.p),"Acquire GPU command buffer")
   d.recording = true
@@ -185,12 +201,14 @@ proc beginBatch*(d: GpuDevice): Batch =
 proc valid(b: Batch) =
   if b == nil or b.p == nil: problem("GPU batch is closed")
 proc close*(b: Batch) =
+  ## release this resource when finished with it
   if b == nil or b.p == nil: return
   let p = b.p
   b.p = nil
   b.device.recording = false
   ok(cancel(p),"Cancel GPU batch")
 proc submit*(b: Batch): Fence =
+  ## send recorded commands and return a fence to track completion
   b.valid()
   let p = b.p
   b.p = nil
@@ -199,12 +217,15 @@ proc submit*(b: Batch): Fence =
   inc b.device.resources
   Fence(p:f,device:b.device)
 proc wait*(f: Fence) =
+  ## block until the submitted batch finishes
   if f == nil or f.p == nil: problem("GPU fence is closed")
   ok(waitRaw(f.device.p,f.p),"Wait for GPU fence")
 proc ready*(f: Fence): bool =
+  ## check completion without blocking
   if f == nil or f.p == nil: problem("GPU fence is closed")
   queryRaw(f.device.p,f.p)
 proc close*(f: Fence) =
+  ## drop the fence without waiting for submitted commands
   if f == nil or f.p == nil: return
   f.device.idleRecording()
   releaseFence(f.device.p,f.p)
@@ -218,6 +239,7 @@ proc region(b: GpuBuffer, offset, size: int) =
       offset > b.bytes or size > b.bytes-offset: problem("Invalid aligned buffer region")
 
 proc pushUniform*[T](b: Batch, slot: int, value: T) =
+  ## supply parameters for a compute slot in this batch
   when not supportsCopyMem(T): {.error: "Uniform must be plain copyable data".}
   b.valid()
   if slot < 0 or slot >= 4 or sizeof(T) mod 16 != 0: problem("Uniform slot or std140 size is invalid")
@@ -225,6 +247,7 @@ proc pushUniform*[T](b: Batch, slot: int, value: T) =
   b.pushed.incl slot
 proc dispatch*(b: Batch, k: Kernel, readOnly, readWrite: openArray[GpuBuffer],
                groups: array[3,int]) =
+  ## record work without waiting for the gpu
   b.valid()
   if k == nil or k.p == nil or k.device != b.device: problem("Invalid compute pipeline")
   if readOnly.len != k.ro or readWrite.len != k.rw: problem("Compute buffer binding count mismatch")
@@ -246,6 +269,7 @@ proc dispatch*(b: Batch, k: Kernel, readOnly, readWrite: openArray[GpuBuffer],
   ok(dispatchRaw(b.p,k.p,addr ro[0],readOnly.len.uint32,addr rw[0],readWrite.len.uint32,
                  groups[0].uint32,groups[1].uint32,groups[2].uint32),"Record compute pass")
 proc dispatch*(k: Kernel, readOnly, readWrite: openArray[GpuBuffer], groups: array[3,int]) =
+  ## submit without waiting, then use a read or an explicit fence to check completion
   if k == nil: problem("Invalid compute pipeline")
   let batch = k.device.beginBatch()
   try:
@@ -255,6 +279,7 @@ proc dispatch*(k: Kernel, readOnly, readWrite: openArray[GpuBuffer], groups: arr
   finally: batch.close()
 
 proc copyBuffer*(b: Batch, src, dst: GpuBuffer, sourceOffset, destOffset, bytes: int) =
+  ## record a device copy using byte offsets
   b.valid()
   src.checkBuffer(b.device)
   dst.checkBuffer(b.device)
@@ -264,6 +289,7 @@ proc copyBuffer*(b: Batch, src, dst: GpuBuffer, sourceOffset, destOffset, bytes:
   ok(copyRaw(b.p,src.p,dst.p,sourceOffset.uint32,destOffset.uint32,bytes.uint32),"Copy GPU buffer")
 
 proc upload*[T](b: Buffer[T], data: openArray[T], offset = 0) =
+  ## copy host elements to device storage
   if b == nil or b.p == nil: problem("GPU buffer is closed")
   if offset < 0 or offset > b.count or data.len > b.count-offset: problem("Upload out of bounds")
   if data.len == 0: return
@@ -281,6 +307,7 @@ proc upload*[T](b: Buffer[T], data: openArray[T], offset = 0) =
     finally: batch.close()
   finally: t.close()
 proc buffer*[T](d: GpuDevice, data: openArray[T]): Buffer[T] =
+  ## create device storage for typed elements and close it before the device
   result = buffer[T](d,data.len)
   try: result.upload(data)
   except:
@@ -288,6 +315,7 @@ proc buffer*[T](d: GpuDevice, data: openArray[T]): Buffer[T] =
     raise
 
 proc readAsync*[T](b: Buffer[T], offset = 0, count = -1): Readback[T] =
+  ## queue a download and keep the ticket until the results are ready
   if b == nil or b.p == nil: problem("GPU buffer is closed")
   let n = if count == -1: b.count-offset else: count
   if offset < 0 or n <= 0 or offset > b.count or n > b.count-offset: problem("Readback out of bounds")
@@ -308,8 +336,12 @@ proc readAsync*[T](b: Buffer[T], offset = 0, count = -1): Readback[T] =
     if batch != nil: batch.close()
     t.close()
     raise
-proc ready*[T](r: Readback[T]): bool = r.fence.ready()
+proc ready*[T](r: Readback[T]): bool =
+  ## check completion without blocking
+  r.fence.ready()
 proc read*[T](r: Readback[T]): seq[T] =
+  ## wait for the download and return a host copy
+  # the device must finish writing before the host touches staging memory
   r.fence.wait()
   let t = r.transfer
   if t == nil or t.p == nil: problem("Readback is closed")
@@ -319,17 +351,21 @@ proc read*[T](r: Readback[T]): seq[T] =
     copyMem(addr result[0],p,r.count*sizeof(T))
   finally: unmapRaw(t.device.p,t.p)
 proc close*[T](r: Readback[T]) =
+  ## release this resource when finished with it
   if r == nil: return
   if r.fence != nil and r.fence.p != nil:
+    # the device must finish writing before the host touches staging memory
     r.fence.wait()
     r.fence.close()
   r.transfer.close()
 proc read*[T](b: Buffer[T], offset = 0, count = -1): seq[T] =
+  ## wait for the download and return a host copy
   let ticket = b.readAsync(offset,count)
   try: result = ticket.read()
   finally: ticket.close()
 
 proc groupsFor*(count, localSize: int): int =
+  ## round up to include the final partial group
   if count <= 0 or localSize <= 0: problem("Work size and local size must be positive")
   1+(count-1) div localSize
 
@@ -337,6 +373,7 @@ converter asGpuBuffer*[T](b: Buffer[T]): GpuBuffer = GpuBuffer(b)
 
 proc dispatch*[A: GpuBuffer, B: GpuBuffer](batch: Batch, k: Kernel,
     readOnly: openArray[A], readWrite: openArray[B], groups: array[3,int]) =
+  ## record work without waiting for the gpu
   if readOnly.len > 32 or readWrite.len > 32: problem("Too many bindings")
   var ro, rw: array[32,GpuBuffer]
   for i, b in readOnly: ro[i] = b
@@ -344,6 +381,7 @@ proc dispatch*[A: GpuBuffer, B: GpuBuffer](batch: Batch, k: Kernel,
   batch.dispatch(k, ro.toOpenArray(0,readOnly.len-1), rw.toOpenArray(0,readWrite.len-1), groups)
 proc dispatch*[A: GpuBuffer, B: GpuBuffer](k: Kernel,
     readOnly: openArray[A], readWrite: openArray[B], groups: array[3,int]) =
+  ## submit without waiting, then use a read or an explicit fence to check completion
   if k == nil: problem("Invalid compute pipeline")
   let batch = k.device.beginBatch()
   try:
@@ -353,10 +391,11 @@ proc dispatch*[A: GpuBuffer, B: GpuBuffer](k: Kernel,
   finally: batch.close()
 
 proc supports*(d: GpuDevice, format: ShaderFormat): bool =
+  ## test one shader format against device support
   (d.shaderFormats() and fmt(format)) != 0
 
 template withGpu*(device: untyped, body: untyped) =
-  ## Open a device and close it after the body. Close child resources first.
+  ## open a device and close it after the body. close child resources first.
   block:
     let device = initGpu()
     try: body
@@ -364,19 +403,23 @@ template withGpu*(device: untyped, body: untyped) =
 
 proc deviceNameRaw(d: pointer): cstring {.importc:"fg_device_name", header:hdr.}
 proc deviceName*(d: GpuDevice): string =
+  ## read the selected adapter name
   d.valid()
   $deviceNameRaw(d.p)
 
 proc uniformBuffer*[T](value: T): UniformBuffer[T] =
+  ## prepare host parameters for a uniform slot
   when not supportsCopyMem(T): {.error: "Uniform data must be plain copyable".}
   if sizeof(T) mod 16 != 0: problem("Uniform data must have a std140 size divisible by 16")
   UniformBuffer[T](value:value)
 
 proc pushUniform*[T](b: Batch, slot: int, value: UniformBuffer[T]) =
+  ## supply parameters for a compute slot in this batch
   b.pushUniform(slot,value.value)
 
 proc upload*(batch: Batch, transfer: TransferBuffer, dst: GpuBuffer,
              bytes: int, offset = 0) =
+  ## record a copy from staging storage using byte offsets
   batch.valid()
   if transfer == nil or transfer.p == nil or transfer.device != batch.device:
     problem("Transfer buffer is closed or belongs to another device")
@@ -386,38 +429,44 @@ proc upload*(batch: Batch, transfer: TransferBuffer, dst: GpuBuffer,
   ok(uploadRaw(batch.p,transfer.p,dst.p,offset.uint32,bytes.uint32),"Record upload")
 
 proc nativeDeviceHandle*(d: GpuDevice): pointer =
-  ## Borrowed native SDL_GPUDevice pointer for extensions.
+  ## borrowed native SDL_GPUDevice pointer for extensions.
   d.valid()
   d.p
 proc nativeBatchHandle*(b: Batch): pointer =
+  ## borrow the command buffer while recording
   b.valid()
   b.p
 proc deviceOf*(b: Batch): GpuDevice =
+  ## find the device that owns this recording
   b.valid()
   b.device
 proc nativeBufferHandle*(b: GpuBuffer, d: GpuDevice): pointer =
+  ## check ownership before borrowing device storage
   b.checkBuffer(d)
   b.p
 proc retainGpuChild*(d: GpuDevice) =
-  ## Extension resource tracking. Pair with releaseGpuChild.
+  ## extension resource tracking. pair with releaseGpuChild.
   d.idleRecording()
   inc d.resources
 proc releaseGpuChild*(d: GpuDevice) =
+  ## balance a child registration when an extension closes
   d.idleRecording()
   if d.resources <= 0: problem("GPU resource accounting underflow")
   dec d.resources
-proc requireIdleRecording*(d: GpuDevice) = d.idleRecording()
+proc requireIdleRecording*(d: GpuDevice) =
+  ## reject changes while a batch is being recorded
+  d.idleRecording()
 
 proc driverCount(): cint {.importc:"SDL_GetNumGPUDrivers", header:"<SDL3/SDL_gpu.h>".}
 proc driverAt(i: cint): cstring {.importc:"SDL_GetGPUDriver", header:"<SDL3/SDL_gpu.h>".}
 proc supportsDriverRaw(format: uint32, driver: cstring): bool {.importc:"fg_supports_driver", header:hdr.}
 
 proc gpuDrivers*(): seq[string] =
-  ## Names of backends compiled into SDL, not a list of physical adapters.
+  ## names of backends compiled into SDL, not a list of physical adapters.
   for i in 0..<driverCount().int:
     let name = driverAt(i.cint)
     if name != nil: result.add $name
 
 proc supportsDriver*(driver: string, format = spirv): bool =
-  ## Probe runtime support. This temporarily initializes SDL video.
+  ## probe runtime support. this temporarily initializes SDL video.
   supportsDriverRaw(fmt(format),if driver.len == 0: nil else: driver.cstring)

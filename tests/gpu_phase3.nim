@@ -1,3 +1,5 @@
+## check gpu compute on sdl
+
 import std/[unittest, math]
 import fig/gpu
 

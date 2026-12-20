@@ -1,3 +1,4 @@
+/* record graphics passes and present through the device that owns the window */
 #ifndef FIG_SHADER_BRIDGE_H
 #define FIG_SHADER_BRIDGE_H
 #include <SDL3/SDL.h>

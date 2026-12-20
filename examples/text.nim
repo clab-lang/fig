@@ -1,3 +1,5 @@
+## show how to render letters from a font
+
 import std/[os, unicode]
 import fig
 import support

@@ -1,3 +1,5 @@
+## play a tone through a mixer
+
 import std/os
 import fig
 initialize(headless = true)

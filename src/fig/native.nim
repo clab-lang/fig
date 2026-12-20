@@ -1,4 +1,4 @@
-## Private SDL3 bindings. Public modules own the native handles.
+## private SDL3 bindings. public modules own the native handles.
 {.passC: "-DSDL_MAIN_HANDLED".}
 {.passL: "-lSDL3".}
 const sdl* = "<SDL3/SDL.h>"

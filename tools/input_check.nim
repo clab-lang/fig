@@ -1,4 +1,4 @@
-## Live input diagnostic. Complete three press/release cycles per control.
+## live input diagnostic. complete three press/release cycles per control.
 import std/os
 import fig
 

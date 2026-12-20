@@ -1,3 +1,5 @@
+## show collision with explicit resources
+
 import fig
 
 initialize()

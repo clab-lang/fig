@@ -1,3 +1,5 @@
+## compare core and simple frame costs for matching tasks
+
 import std/[os, strutils, times, json, math, tables]
 import fig
 const support = currentSourcePath().parentDir / "bench_support.h"

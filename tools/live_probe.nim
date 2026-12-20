@@ -1,4 +1,4 @@
-## Live desktop integration probe. Briefly toggles this window's fullscreen state.
+## live desktop integration probe. briefly toggles this window's fullscreen state.
 import std/os
 import fig
 

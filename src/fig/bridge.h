@@ -1,3 +1,4 @@
+/* adapt sdl calls and event fields for the nim bindings */
 #ifndef FIG_BRIDGE_H
 #define FIG_BRIDGE_H
 #include <SDL3/SDL.h>

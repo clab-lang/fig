@@ -1,4 +1,4 @@
-## Run from the repository root. The CPU comparisons live in tests/gpu_phase3.nim.
+## run from the repository root. the CPU comparisons live in tests/gpu_phase3.nim.
 import fig/gpu
 
 const shaders = "phase3/shaders/"

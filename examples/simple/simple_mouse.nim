@@ -1,3 +1,5 @@
+## follow the pointer in screen coordinates
+
 import fig
 
 game(640, 480, "Mouse follower"):

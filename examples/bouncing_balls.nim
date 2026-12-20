@@ -1,3 +1,5 @@
+## reverse motion at window edges
+
 import std/random
 import fig
 import support

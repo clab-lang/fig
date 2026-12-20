@@ -1,3 +1,5 @@
+## show fixed with explicit resources
+
 import fig
 
 initialize()

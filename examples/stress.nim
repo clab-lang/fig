@@ -1,3 +1,5 @@
+## put repeated drawing under load
+
 import std/[math, os, strutils]
 import fig
 import support

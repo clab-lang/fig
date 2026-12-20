@@ -1,3 +1,5 @@
+## check media
+
 import std/[unittest, os]
 import fig
 initialize(headless=true)

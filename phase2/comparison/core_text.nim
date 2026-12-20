@@ -1,3 +1,5 @@
+## show text with explicit resources
+
 import fig
 
 initialize()

@@ -1,4 +1,4 @@
-## Interactive diagnostic. Follow the on-screen prompts. Escape exits.
+## interactive diagnostic. follow the on-screen prompts. escape exits.
 import std/os
 import fig
 

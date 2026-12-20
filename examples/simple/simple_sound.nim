@@ -1,3 +1,5 @@
+## play a cached sound
+
 import std/os
 import fig
 

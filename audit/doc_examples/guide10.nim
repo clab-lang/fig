@@ -1,3 +1,5 @@
+## handle invalid surface dimensions
+
 import fig
 initialize(headless = true)
 try:

@@ -1,4 +1,4 @@
-## Optional SDL GPU rendering. Render targets and pipelines belong to one device.
+## optional SDL GPU rendering. render targets and pipelines belong to one device.
 import std/[os, typetraits]
 import ./gpu
 const shaderDir = currentSourcePath().parentDir
@@ -73,6 +73,7 @@ proc valid(s: Sampler, d: GpuDevice) =
   if s == nil or s.p == nil or s.device != d: failShader("Invalid sampler or device")
 
 proc renderTarget*(d: GpuDevice, width,height: int): RenderTarget =
+  ## allocate a device image for an offscreen pass
   d.requireIdleRecording()
   if width <= 0 or height <= 0 or width > 16384 or height > 16384:
     failShader("Invalid render target dimensions")
@@ -80,32 +81,38 @@ proc renderTarget*(d: GpuDevice, width,height: int): RenderTarget =
   d.retainGpuChild()
   RenderTarget(p:p,device:d,w:width,h:height)
 proc size*(t: RenderTarget): tuple[w,h: int] =
+  ## read width and height
   if t == nil or t.p == nil: failShader("Render target is closed")
   (t.w,t.h)
 proc close*(t: RenderTarget) =
+  ## release this resource when finished with it
   if t == nil or t.p == nil: return
   t.device.requireIdleRecording()
   releaseTarget(t.device.nativeDeviceHandle(),t.p)
   t.p = nil
   t.device.releaseGpuChild()
 proc sampler*(d: GpuDevice, linear = true): Sampler =
+  ## choose how to sample pixels between texel centers
   d.requireIdleRecording()
   let p = checked(samplerRaw(d.nativeDeviceHandle(),linear),"Create sampler")
   d.retainGpuChild()
   Sampler(p:p,device:d)
 proc close*(s: Sampler) =
+  ## release this resource when finished with it
   if s == nil or s.p == nil: return
   s.device.requireIdleRecording()
   releaseSampler(s.device.nativeDeviceHandle(),s.p)
   s.p = nil
   s.device.releaseGpuChild()
 proc gpuWindow*(d: GpuDevice, width,height: int, title: string): GpuWindow =
+  ## open a window whose presentation belongs to this device
   d.requireIdleRecording()
   if width <= 0 or height <= 0: failShader("Invalid window size")
   let p = checked(windowRaw(d.nativeDeviceHandle(),title.cstring,width.cint,height.cint),"Claim GPU window")
   d.retainGpuChild()
   GpuWindow(p:p,device:d)
 proc close*(w: GpuWindow) =
+  ## release this resource when finished with it
   if w == nil or w.p == nil: return
   if w.pipelines != 0: failShader("Close swapchain pipelines before the window")
   w.device.requireIdleRecording()
@@ -113,6 +120,7 @@ proc close*(w: GpuWindow) =
   w.p = nil
   w.device.releaseGpuChild()
 proc resize*(w: GpuWindow, width,height: int) =
+  ## request new window dimensions
   if w == nil or w.p == nil or width <= 0 or height <= 0: failShader("Invalid window resize")
   ok(resizeRaw(w.p,width.cint,height.cint),"Resize GPU window")
 
@@ -121,6 +129,7 @@ proc graphicsPipeline*(d: GpuDevice, vertexCode, fragmentCode: string,
                        vertexUniforms = 0, fragmentUniforms = 0,
                        window: GpuWindow = nil,
                        vertexEntry = "main", fragmentEntry = "main"): GraphicsPipeline =
+  ## combine compiled shader stages with their resource layout
   d.requireIdleRecording()
   if not d.supports(spirv): failShader("Graphics pipelines currently require SPIR-V")
   if samplers notin 0..8 or vertexBuffers notin 0..8 or vertexUniforms notin 0..4 or fragmentUniforms notin 0..4:
@@ -145,9 +154,11 @@ proc loadGraphicsPipeline*(d: GpuDevice, vertexPath, fragmentPath: string,
                            samplers = 0, vertexBuffers = 0,
                            vertexUniforms = 0, fragmentUniforms = 0,
                            window: GpuWindow = nil): GraphicsPipeline =
+  ## read both shader stages from disk and build a pipeline
   d.graphicsPipeline(readFile(vertexPath),readFile(fragmentPath),samplers,vertexBuffers,
                      vertexUniforms,fragmentUniforms,window)
 proc close*(p: GraphicsPipeline) =
+  ## release this resource when finished with it
   if p == nil or p.p == nil: return
   p.device.requireIdleRecording()
   releasePipeline(p.device.nativeDeviceHandle(),p.p)
@@ -156,6 +167,7 @@ proc close*(p: GraphicsPipeline) =
   p.device.releaseGpuChild()
 
 proc uniformData*[T](value: T): UniformData =
+  ## pack a parameter block for a graphics stage
   when not supportsCopyMem(T): {.error: "Uniforms must be plain copyable data".}
   if sizeof(T) <= 0 or sizeof(T) > 256 or sizeof(T) mod 16 != 0:
     failShader("Uniform data must be 16-byte padded and at most 256 bytes")
@@ -169,6 +181,7 @@ proc renderPass*(batch: Batch, pipeline: GraphicsPipeline, target: RenderTarget,
                  fragmentParams: openArray[UniformData] = [],
                  clear = true, color = [0'f32,0,0,1],
                  clip = [0,0,0,0]) =
+  ## record a draw into the target using the supplied bindings
   let d = batch.deviceOf()
   target.valid(d)
   if pipeline == nil or pipeline.p == nil or pipeline.device != d or pipeline.window != nil:
@@ -202,11 +215,13 @@ proc renderPass*(batch: Batch, pipeline: GraphicsPipeline, target: RenderTarget,
                clip[0].cint,clip[1].cint,clip[2].cint,clip[3].cint),"Record render pass")
 
 proc clearTarget*(batch: Batch, target: RenderTarget, color: array[4,float32]) =
+  ## record a solid background for the target
   target.valid(batch.deviceOf())
   ok(renderRaw(batch.nativeBatchHandle(),nil,target.p,nil,0,nil,nil,0,0,0,
                color[0],color[1],color[2],color[3],true,0,0,0,0),"Clear render target")
 
 proc present*(window: GpuWindow, pipeline: GraphicsPipeline, source: RenderTarget, sample: Sampler) =
+  ## display a source image through the window pipeline
   if window == nil or window.p == nil: failShader("GPU window is closed")
   let d = window.device
   d.requireIdleRecording()
@@ -218,7 +233,7 @@ proc present*(window: GpuWindow, pipeline: GraphicsPipeline, source: RenderTarge
   ok(presentRaw(d.nativeDeviceHandle(),window.p,pipeline.p,source.p,sample.p),"Present GPU window")
 
 proc readPixels*(target: RenderTarget): seq[uint8] =
-  ## Explicit synchronous RGBA8 readback in top-to-bottom row order.
+  ## explicit synchronous RGBA8 readback in top-to-bottom row order.
   if target == nil or target.p == nil: failShader("Render target is closed")
   let d = target.device
   d.requireIdleRecording()
@@ -247,6 +262,7 @@ proc readPixels*(target: RenderTarget): seq[uint8] =
   finally: unmapRaw(dev,transfer)
 
 proc initEffects*(d: GpuDevice): Effects =
+  ## build reusable resources for fullscreen effects
   let pipe = d.graphicsPipeline(fullscreenCode,effectsCode,samplers=1,fragmentUniforms=1)
   try:
     let s = d.sampler()
@@ -255,11 +271,13 @@ proc initEffects*(d: GpuDevice): Effects =
     pipe.close()
     raise
 proc close*(effects: Effects) =
+  ## release this resource when finished with it
   if effects == nil: return
   effects.pipeline.close()
   effects.sampler.close()
 proc effect*(batch: Batch, effects: Effects, source,target: RenderTarget, kind: Effect,
              strength = 1'f32, time = 0'f32, tintColor = [1'f32,1,1]): void =
+  ## record a filter from one image into a separate target
   if effects == nil: failShader("Effects are closed")
   let params = if kind == tint:
     [kind.ord.float32,tintColor[0],tintColor[1],tintColor[2]]
@@ -268,11 +286,12 @@ proc effect*(batch: Batch, effects: Effects, source,target: RenderTarget, kind: 
   batch.renderPass(effects.pipeline,target,[source],effects.sampler,[],3,
                    fragmentParams=[uniformData(params)])
 proc presentationPipeline*(d: GpuDevice, w: GpuWindow): GraphicsPipeline =
+  ## build a pipeline matching the window pixel format
   d.graphicsPipeline(fullscreenCode,effectsCode,samplers=1,fragmentUniforms=1,window=w)
 
 import ./camera
 proc cameraUniform*(camera: Camera, width,height: int): UniformData =
-  ## Map world coordinates to GPU clip coordinates for a top-left-origin viewport.
+  ## map world coordinates to GPU clip coordinates for a top-left-origin viewport.
   if width <= 0 or height <= 0: failShader("Invalid camera viewport")
   discard camera.worldToScreen(camera.position)
   let x = 2'f32*camera.zoom/width.float32
@@ -285,7 +304,7 @@ proc uploadTransfer(d: pointer, size: uint32, download: bool): pointer
   {.importc:"fg_transfer", header:"gpu_bridge.h".}
 
 proc uploadPixels*(target: RenderTarget, rgba: openArray[uint8]) =
-  ## Upload tightly packed, top-to-bottom RGBA8 pixels and wait for completion.
+  ## upload tightly packed, top-to-bottom RGBA8 pixels and wait for completion.
   if target == nil or target.p == nil: failShader("Render target is closed")
   let d = target.device
   d.requireIdleRecording()

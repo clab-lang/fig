@@ -1,4 +1,5 @@
 #version 450
+// expand each particle position into two triangles
 layout(set=0,binding=0,std430) readonly buffer Positions { vec2 pos[]; };
 layout(location=0) out vec2 local;
 void main() {

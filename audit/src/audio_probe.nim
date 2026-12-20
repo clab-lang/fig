@@ -1,3 +1,5 @@
+## run the audio probe diagnostic for the original performance audit
+
 import std/[os,json]
 import fig
 proc audioDriver(): cstring {.importc:"SDL_GetCurrentAudioDriver",header:"<SDL3/SDL.h>".}

@@ -1,3 +1,5 @@
+## run simulation steps without opening a window
+
 import fig
 
 var distance = 0.0

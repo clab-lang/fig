@@ -1,4 +1,5 @@
 #version 450
+// cover the viewport with a single oversized triangle
 layout(location=0) out vec2 uv;
 void main() {
   vec2 p=vec2((gl_VertexIndex<<1)&2,gl_VertexIndex&2);

@@ -1,4 +1,5 @@
 #version 450
+// read particle positions directly from compute and map each corner through the camera
 layout(set=0,binding=0,std430) readonly buffer Positions { vec4 state[]; };
 layout(set=1,binding=0,std140) uniform View { vec4 transform; };
 layout(location=0) out vec2 local;

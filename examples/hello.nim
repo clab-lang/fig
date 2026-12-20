@@ -1,3 +1,5 @@
+## present a frame in a window
+
 import fig
 import support
 initialize()

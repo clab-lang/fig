@@ -1,3 +1,5 @@
+## check timing
+
 import std/[unittest, math]
 import fig
 initialize(headless=true)

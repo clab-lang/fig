@@ -1,3 +1,5 @@
+## check gpu rendering
+
 import std/[unittest, math]
 import fig/gpu
 import fig/shaders
