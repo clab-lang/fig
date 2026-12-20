@@ -118,7 +118,7 @@ proc beginUi(ui: Ui, window: Window, input: var Input) =
   if ui.filtered.mousePressed(Left.ord): ui.focus = 0
   ui.order.setLen(0)
   ui.layouts.setLen(0)
-  let sz = window.size()
+  let sz = window.logicalSize()
   let bounds = rect(0, 0, sz.w, sz.h)
   ui.layouts.add Layout(area: bounds, clip: bounds, id: Hash(1))
   if ui.filtered.pressed(keyTab) and ui.previous.len > 0:

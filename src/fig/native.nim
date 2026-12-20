@@ -1,4 +1,7 @@
 ## private SDL3 bindings. public modules own the native handles.
+{.push warning[UnusedImport]: off.}
+import ./dependencies
+{.pop.}
 {.passC: "-DSDL_MAIN_HANDLED".}
 {.passL: "-lSDL3".}
 const sdl* = "<SDL3/SDL.h>"

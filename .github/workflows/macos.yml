@@ -1,0 +1,15 @@
+name: macOS native smoke tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: brew install nim sdl3 sdl3_ttf
+      - run: mkdir -p .build
+      - run: nim c --path:src -o:.build/dpi -r tests/dpi.nim
+      - run: nim c --path:src -o:.build/simple -r tests/simple_api.nim

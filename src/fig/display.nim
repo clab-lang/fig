@@ -78,6 +78,15 @@ proc setLogicalSize*(w: Window,x,y: int) =
   ## draw in a fixed coordinate system as the window changes size
   if x < 0 or y < 0 or (x == 0) != (y == 0): raise newException(FigError,"Use positive dimensions or (0, 0)")
   check(native.logical(w.rendererPtr(),x.cint,y.cint),"Set logical size")
+proc logicalSizeRaw(r: pointer,x,y: ptr cint): bool {.importc:"fig_logical_size",header:bridge.}
+proc logicalSize*(w: Window): tuple[w,h: int] =
+  ## read the drawing size, or the window size when logical presentation is off
+  var x,y: cint
+  check(logicalSizeRaw(w.rendererPtr(),addr x,addr y),"Get logical size")
+  if x == 0 or y == 0:
+    check(native.windowSize(w.windowPtr(),addr x,addr y),"Get window size")
+  (x.int,y.int)
+
 proc size*(w: Window): tuple[w,h: int] =
   ## read width and height
   var x,y: cint

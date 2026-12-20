@@ -55,6 +55,12 @@ static inline bool fig_texture_draw(void *r,void *t,const FigRect *src,float x,f
   SDL_FRect a,b={x,y,w,h}; if(src) { a.x=src->x; a.y=src->y; a.w=src->w; a.h=src->h; }
   return SDL_RenderTextureRotated(r,t,src?&a:NULL,&b,angle,NULL,(SDL_FlipMode)flip);
 }
+static inline bool fig_logical_size(void *r,int *w,int *h) {
+ SDL_RendererLogicalPresentation mode;
+ if (!SDL_GetRenderLogicalPresentation(r,w,h,&mode)) return false;
+ if (mode == SDL_LOGICAL_PRESENTATION_DISABLED) { *w=0; *h=0; }
+ return true;
+}
 static inline bool fig_logical(void *r,int w,int h) {
   return SDL_SetRenderLogicalPresentation(r,w,h,w&&h?SDL_LOGICAL_PRESENTATION_LETTERBOX:SDL_LOGICAL_PRESENTATION_DISABLED);
 }
@@ -73,6 +79,19 @@ typedef struct {
 static inline int fig_event(int wait,FigEvent *out) {
  SDL_Event e;
  if(!(wait<0?SDL_WaitEvent(&e):wait>0?SDL_WaitEventTimeout(&e,wait):SDL_PollEvent(&e))) return 0;
+ /* convert only events for renderers that opted into logical coordinates */
+ if(e.type == SDL_EVENT_MOUSE_MOTION || e.type == SDL_EVENT_MOUSE_BUTTON_DOWN ||
+    e.type == SDL_EVENT_MOUSE_BUTTON_UP) {
+   SDL_WindowID id = e.type == SDL_EVENT_MOUSE_MOTION ? e.motion.windowID : e.button.windowID;
+   SDL_Window *window = SDL_GetWindowFromID(id);
+   SDL_Renderer *renderer = window ? SDL_GetRenderer(window) : NULL;
+   int w = 0, h = 0;
+   SDL_RendererLogicalPresentation mode = SDL_LOGICAL_PRESENTATION_DISABLED;
+   if(renderer && SDL_GetRenderLogicalPresentation(renderer,&w,&h,&mode) &&
+      mode != SDL_LOGICAL_PRESENTATION_DISABLED) {
+     if(!SDL_ConvertEventToRenderCoordinates(renderer,&e)) return 0;
+   }
+ }
  SDL_zero(*out);
  out->time=e.common.timestamp;
  switch(e.type) {

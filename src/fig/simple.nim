@@ -32,6 +32,7 @@ type
     camera: Camera
     clock: FrameClock
     running: bool
+    logicalWidth, logicalHeight: int
     delta: float64
     images: Table[string, FigImage]
     sounds: Table[string, FigSound]
@@ -90,6 +91,13 @@ proc close*(font: FigFont) =
     font.font = nil
 
 proc beginSimpleFrame(ctx: var SimpleContext) =
+  # keep drawing units equal to window points on retina and after resizing
+  let size = ctx.window.size()
+  if size.w > 0 and size.h > 0 and
+      (size.w != ctx.logicalWidth or size.h != ctx.logicalHeight):
+    ctx.window.setLogicalSize(size.w, size.h)
+    ctx.logicalWidth = size.w
+    ctx.logicalHeight = size.h
   ctx.delta = ctx.clock.tick()
   ctx.input.beginFrame()
   ctx.mouse.delta = vec2(0, 0)
@@ -149,12 +157,16 @@ template gameWithBackend*(openWindow, finishBackend: untyped, fpsLimit: float, b
         var defaultControls: Ui
       figCtx.running = true
       try:
+        let initialSize = figCtx.window.size()
+        figCtx.window.setLogicalSize(initialSize.w, initialSize.h)
+        figCtx.logicalWidth = initialSize.w
+        figCtx.logicalHeight = initialSize.h
         while figCtx.running:
           beginSimpleFrame(figCtx)
           if not figCtx.running: break
           let dt {.inject.} = figCtx.delta
           let fps {.inject.} = figCtx.clock.fps
-          let figSize = figCtx.window.size()
+          let figSize = (w: figCtx.logicalWidth, h: figCtx.logicalHeight)
           let width {.inject.} = figSize.w
           let height {.inject.} = figSize.h
           let mouse {.inject.} = figCtx.mouse
