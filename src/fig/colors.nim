@@ -11,4 +11,4 @@ const
   Transparent* = Color(r:0,g:0,b:0,a:0)
 
 func rect*(x,y,w,h: int): Rect = Rect(x:x.cint,y:y.cint,w:w.cint,h:h.cint)
-func point*(x,y: SomeNumber): Point = Point(x:x.cfloat,y:y.cfloat)
+func point*(x,y: SomeNumber): Point {.inline.} = Point(x:x.cfloat,y:y.cfloat)

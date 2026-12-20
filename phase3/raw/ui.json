@@ -3,126 +3,126 @@
     "repeat": 0,
     "widgets": 10,
     "graphPoints": 0,
-    "secondsPerFrame": 0.0001661280000000015
+    "secondsPerFrame": 0.00015675599999999957
   },
   {
     "repeat": 0,
     "widgets": 100,
     "graphPoints": 0,
-    "secondsPerFrame": 0.0005267680000000024
+    "secondsPerFrame": 0.0004738981999999947
   },
   {
     "repeat": 0,
     "widgets": 1000,
     "graphPoints": 0,
-    "secondsPerFrame": 0.0041020782
+    "secondsPerFrame": 0.0038124322000000015
   },
   {
     "repeat": 0,
     "widgets": 10000,
     "graphPoints": 0,
-    "secondsPerFrame": 0.03746927679999999
+    "secondsPerFrame": 0.037173286800000004
   },
   {
     "repeat": 0,
     "widgets": 0,
     "graphPoints": 1000,
-    "secondsPerFrame": 0.00017337799999999625
+    "secondsPerFrame": 0.00017676800000000214
   },
   {
     "repeat": 0,
     "widgets": 0,
     "graphPoints": 100000,
-    "secondsPerFrame": 0.00045481800000000126
+    "secondsPerFrame": 0.0004504940000000041
   },
   {
     "repeat": 0,
     "widgets": 0,
     "graphPoints": 1000000,
-    "secondsPerFrame": 0.0028921719999999984
+    "secondsPerFrame": 0.0027752702000000016
   },
   {
     "repeat": 1,
     "widgets": 0,
     "graphPoints": 1000000,
-    "secondsPerFrame": 0.0030040260000000012
+    "secondsPerFrame": 0.002780170200000001
   },
   {
     "repeat": 1,
     "widgets": 0,
     "graphPoints": 100000,
-    "secondsPerFrame": 0.0004475179999999995
+    "secondsPerFrame": 0.0004311599999999971
   },
   {
     "repeat": 1,
     "widgets": 0,
     "graphPoints": 1000,
-    "secondsPerFrame": 0.00017557400000000334
+    "secondsPerFrame": 0.00018994399999999745
   },
   {
     "repeat": 1,
     "widgets": 10000,
     "graphPoints": 0,
-    "secondsPerFrame": 0.038576511000000015
+    "secondsPerFrame": 0.0370404628
   },
   {
     "repeat": 1,
     "widgets": 1000,
     "graphPoints": 0,
-    "secondsPerFrame": 0.003841182000000004
+    "secondsPerFrame": 0.003893666200000001
   },
   {
     "repeat": 1,
     "widgets": 100,
     "graphPoints": 0,
-    "secondsPerFrame": 0.0004936339999999956
+    "secondsPerFrame": 0.0004804339999999963
   },
   {
     "repeat": 1,
     "widgets": 10,
     "graphPoints": 0,
-    "secondsPerFrame": 0.00016109400000000051
+    "secondsPerFrame": 0.00016806200000000216
   },
   {
     "repeat": 2,
     "widgets": 10,
     "graphPoints": 0,
-    "secondsPerFrame": 0.00015735600000000015
+    "secondsPerFrame": 0.0001587719999999987
   },
   {
     "repeat": 2,
     "widgets": 100,
     "graphPoints": 0,
-    "secondsPerFrame": 0.0004795059999999962
+    "secondsPerFrame": 0.00047906400000000127
   },
   {
     "repeat": 2,
     "widgets": 1000,
     "graphPoints": 0,
-    "secondsPerFrame": 0.003863380199999994
+    "secondsPerFrame": 0.00389319219999999
   },
   {
     "repeat": 2,
     "widgets": 10000,
     "graphPoints": 0,
-    "secondsPerFrame": 0.036941661
+    "secondsPerFrame": 0.0547539592
   },
   {
     "repeat": 2,
     "widgets": 0,
     "graphPoints": 1000,
-    "secondsPerFrame": 0.0001770219999999989
+    "secondsPerFrame": 0.00017374799999999023
   },
   {
     "repeat": 2,
     "widgets": 0,
     "graphPoints": 100000,
-    "secondsPerFrame": 0.00044336199999999717
+    "secondsPerFrame": 0.00043547600000000685
   },
   {
     "repeat": 2,
     "widgets": 0,
     "graphPoints": 1000000,
-    "secondsPerFrame": 0.0029209160000000013
+    "secondsPerFrame": 0.0027890160000000027
   }
 ]

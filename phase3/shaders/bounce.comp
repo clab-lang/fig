@@ -1,0 +1,14 @@
+#version 450
+layout(local_size_x=64) in;
+layout(set=0,binding=0,std430) readonly buffer A { vec4 state[]; };
+layout(set=1,binding=0,std430) writeonly buffer B { vec4 nextState[]; };
+layout(set=2,binding=0,std140) uniform Params { vec4 params; };
+void main() {
+  uint i=gl_GlobalInvocationID.x;
+  if(i>=nextState.length()) return;
+  vec4 s=state[i];
+  s.xy+=s.zw*params.x;
+  if(s.x<0 || s.x>params.y) { s.x=clamp(s.x,0,params.y); s.z=-s.z; }
+  if(s.y<0 || s.y>params.z) { s.y=clamp(s.y,0,params.z); s.w=-s.w; }
+  nextState[i]=s;
+}

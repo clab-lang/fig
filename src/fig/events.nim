@@ -32,6 +32,7 @@ type
   Input* = object
     held, pressed, released: array[512,bool]
     mouseHeld, mousePressed, mouseReleased: array[8,bool]
+    mouseWindow, keyboardWindow: uint32
     mouse*: Point
     wheel*: Point
     text*: string
@@ -177,6 +178,7 @@ proc update*(i: var Input,e: Event) =
   case e.kind
   of quit, windowClose: i.quitRequested = true
   of keyDown, keyUp:
+    i.keyboardWindow = e.window
     if e.code in 0..<512:
       if e.kind == keyDown:
         if not i.held[e.code] and not e.repeated: i.pressed[e.code] = true
@@ -185,14 +187,22 @@ proc update*(i: var Input,e: Event) =
         i.held[e.code] = false
         i.released[e.code] = true
   of mouseDown, mouseUp:
+    i.mouseWindow = e.window
     i.mouse = e.position
     if e.code in 0..<8:
       i.mouseHeld[e.code] = e.kind == mouseDown
       if e.kind == mouseDown: i.mousePressed[e.code] = true
       else: i.mouseReleased[e.code] = true
-  of mouseMove: i.mouse = e.position
-  of mouseWheel: i.wheel.x += e.motion.x; i.wheel.y += e.motion.y
-  of textInput: i.text.add e.text
+  of mouseMove:
+    i.mouseWindow = e.window
+    i.mouse = e.position
+  of mouseWheel:
+    i.mouseWindow = e.window
+    i.wheel.x += e.motion.x
+    i.wheel.y += e.motion.y
+  of textInput:
+    i.keyboardWindow = e.window
+    i.text.add e.text
   of focusLost:
     for k in 0..<512:
       if i.held[k]: i.released[k] = true
@@ -229,3 +239,18 @@ proc button*(e: Event): GamepadButton =
   if e.kind notin {gamepadDown,gamepadUp} or e.code notin 0..25:
     raise newException(FigError,"Event is not a gamepad button")
   GamepadButton(e.code)
+
+proc forWindow*(i: Input, windowId: uint32): Input =
+  ## Filter state for an optional UI window. Event window zero is global.
+  result = i
+  if i.mouseWindow != 0 and i.mouseWindow != windowId:
+    result.mouse = point(-1,-1)
+    result.wheel = point(0,0)
+    result.mouseHeld = default(typeof(result.mouseHeld))
+    result.mousePressed = default(typeof(result.mousePressed))
+    result.mouseReleased = default(typeof(result.mouseReleased))
+  if i.keyboardWindow != 0 and i.keyboardWindow != windowId:
+    result.held = default(typeof(result.held))
+    result.pressed = default(typeof(result.pressed))
+    result.released = default(typeof(result.released))
+    result.text = ""

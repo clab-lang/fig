@@ -181,3 +181,23 @@ suite "GPU compute on SDL":
     f.close()
     check b.read() == @[1'f32,2,3,4]
     k.close(); b.close(); a.close(); d.close()
+
+  test "three dimensional dispatch with partial groups":
+    let d = initGpu()
+    defer: d.close()
+    check "vulkan" in gpuDrivers()
+    check supportsDriver("vulkan")
+    let k = d.kernel("volume",0,1,[2,2,2],1)
+    defer: k.close()
+    let output = buffer[uint32](d,5*3*4)
+    defer: output.close()
+    let batch = d.beginBatch()
+    try:
+      batch.pushUniform(0,[5'u32,3,4,0])
+      batch.dispatch(k,newSeq[GpuBuffer](),[output],[3,2,2])
+      let fence = batch.submit()
+      try: fence.wait()
+      finally: fence.close()
+    finally: batch.close()
+    let values = output.read()
+    for i,v in values: check v == i.uint32

@@ -18,7 +18,7 @@ for note in cache.glob("*.gcno"):
             num=l["line_number"];rows[num]=rows.get(num,0)+l["count"]
 result={name:{"mapped_lines":len(lines),"covered_lines":sum(v>0 for v in lines.values()),
               "lines":lines} for name,lines in sorted(mapped.items())}
-(root/"phase2/raw/coverage.json").write_text(json.dumps(result,indent=2)+"\n")
+(pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else root/"phase2/raw/coverage.json").write_text(json.dumps(result,indent=2)+"\n")
 for name,r in result.items():print(name,r["covered_lines"],"/",r["mapped_lines"])
 for label,subset in [("NIM",[v for k,v in result.items() if k.endswith(".nim")]),
                      ("C/H",[v for k,v in result.items() if k.endswith((".c",".h"))])]:

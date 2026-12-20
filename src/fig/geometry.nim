@@ -1,11 +1,11 @@
 import std/math
 import ./colors
 type Vec2* = Point
-func vec2*(x,y: SomeNumber): Vec2 = point(x,y)
-func `+`*(a,b: Vec2): Vec2 = vec2(a.x+b.x,a.y+b.y)
-func `-`*(a,b: Vec2): Vec2 = vec2(a.x-b.x,a.y-b.y)
-func `*`*(a: Vec2,k: SomeNumber): Vec2 = vec2(a.x*k.cfloat,a.y*k.cfloat)
-func `/`*(a: Vec2,k: SomeNumber): Vec2 = vec2(a.x/k.cfloat,a.y/k.cfloat)
+func vec2*(x,y: SomeNumber): Vec2 {.inline.} = point(x,y)
+func `+`*(a,b: Vec2): Vec2 {.inline.} = vec2(a.x+b.x,a.y+b.y)
+func `-`*(a,b: Vec2): Vec2 {.inline.} = vec2(a.x-b.x,a.y-b.y)
+func `*`*(a: Vec2,k: SomeNumber): Vec2 {.inline.} = vec2(a.x*k.cfloat,a.y*k.cfloat)
+func `/`*(a: Vec2,k: SomeNumber): Vec2 {.inline.} = vec2(a.x/k.cfloat,a.y/k.cfloat)
 func dot*(a,b: Vec2): float32 = a.x*b.x+a.y*b.y
 func length*(a: Vec2): float32 = sqrt(a.dot(a))
 func distance*(a,b: Vec2): float32 = (a-b).length
@@ -28,7 +28,7 @@ func intersection*(a,b: Rect): Rect =
 func circlesOverlap*(a: Vec2,ar: float32,b: Vec2,br: float32): bool =
   ar >= 0 and br >= 0 and (a-b).dot(a-b) <= (ar+br)*(ar+br)
 
-proc `+=`*(a: var Vec2, b: Vec2) = a = a+b
-proc `-=`*(a: var Vec2, b: Vec2) = a = a-b
-proc `*=`*(a: var Vec2, k: SomeNumber) = a = a*k
-proc `/=`*(a: var Vec2, k: SomeNumber) = a = a/k
+proc `+=`*(a: var Vec2, b: Vec2) {.inline.} = a = a+b
+proc `-=`*(a: var Vec2, b: Vec2) {.inline.} = a = a-b
+proc `*=`*(a: var Vec2, k: SomeNumber) {.inline.} = a = a*k
+proc `/=`*(a: var Vec2, k: SomeNumber) {.inline.} = a = a/k

@@ -16,7 +16,7 @@ game(800, 600, "Hello"):
   circle(400, 300, 20, Red)
 ```
 
-Close the window or press the window close button to exit. Fig manages the loop and its resources. To run without installing, use `nim c -d:release --path:src -r hello.nim` from this repository.
+Close the window to exit. Fig manages the loop and its resources. To run without installing, use `nim c -d:release --path:src -r hello.nim` from this repository.
 
 ## Move something
 
@@ -35,6 +35,8 @@ game(800, 600, "Move with WASD"):
 
 ## Explore
 
+- [Complete beginner guide](BEGINNER_GUIDE.md) covers Simple and Core calls with examples.
+
 - [Simple API guide](docs/simple.md) covers drawing, input, math, assets, simulations, cameras and ownership.
 - [Cheatsheet](CHEATSHEET.md) lists common operations.
 - [Twelve runnable examples](examples/simple/) cover windows through headless simulation.
@@ -49,3 +51,14 @@ bash scripts/test.sh
 ```
 
 The test script uses SDL dummy drivers by default. See [Phase II reproduction](phase2/README.md) for benchmarks, example checks and sanitizer runs. Fig is MIT licensed. See [third-party licenses](THIRD_PARTY.md) for SDL, image codecs and the bundled Noto Sans font.
+
+## Optional Phase III modules
+
+- [UI](docs/ui.md) adds immediate-mode controls, layout and graphs.
+- [GPU compute](docs/gpu.md) adds explicit buffers, dispatch and readback.
+- [Shaders](docs/shaders.md) adds GPU render targets, effects and custom pipelines.
+- [Architecture](docs/gpu_architecture.md) and [shader toolchain](docs/shader_toolchain.md) explain backend and shader requirements.
+
+Run the integrated showcase from the repository root with `nim c --path:src -r examples/phase3/particle_showcase.nim`. It opens a control window and a separate GPU output window. Vulkan with SPIR-V is the tested path. Use `-d:smokeTest` and `SDL_VIDEODRIVER=offscreen` for a headless Linux smoke test.
+
+See [Phase III results](PHASE_III_REPORT.md) and [reproduction instructions](phase3/README.md).

@@ -11,6 +11,7 @@ env=os.environ.copy();env.update(SDL_VIDEODRIVER="dummy",SDL_AUDIODRIVER="dummy"
 if asan: env["ASAN_OPTIONS"]="detect_leaks=1:halt_on_error=1"
 results=[]
 for test in sorted((root/"tests").glob("*.nim")):
+    if test.stem.endswith("_phase3"): continue
     name=test.stem
     cmd=["nim","c","--path:src",f"--nimcache:{outdir/name/'cache'}",f"--out:{outdir/name/'runner'}"]
     cmd+=["-d:useMalloc","--passC:-fsanitize=address","--passL:-fsanitize=address"] if asan else ["-d:release"]

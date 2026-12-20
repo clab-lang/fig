@@ -107,7 +107,11 @@ proc clearTextCache(ctx: var SimpleContext) =
   ctx.texts.clear()
 
 proc closeSimple(ctx: var SimpleContext) =
-  for cleanup in ctx.cleanup: cleanup()
+  var cleanupError: ref CatchableError
+  for cleanup in ctx.cleanup:
+    try: cleanup()
+    except CatchableError as e:
+      if cleanupError == nil: cleanupError = e
   ctx.cleanup.setLen(0)
   ctx.clearTextCache()
   for voice in ctx.voices: voice.close()
@@ -119,6 +123,7 @@ proc closeSimple(ctx: var SimpleContext) =
   ctx.sounds.clear()
   ctx.fonts.clear()
   if ctx.window != nil: ctx.window.close()
+  if cleanupError != nil: raise cleanupError
 
 template gameWithFps*(windowWidth, windowHeight: int, title: string, fpsLimit: float, body: untyped) =
   ## Zero FPS means unlimited. Context names exist only inside the body.

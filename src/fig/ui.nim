@@ -17,6 +17,7 @@ type
     theme*: Theme
     window: Window
     input: ptr Input
+    filtered: Input
     font: Font
     texts: Table[string, Texture]
     layouts: seq[Layout]
@@ -97,27 +98,28 @@ proc beginUi(ui: Ui, window: Window, input: var Input) =
     ui.font = loadFontData(uiFontData, ui.theme.fontSize.float)
     ui.loadedFontSize = ui.theme.fontSize
   ui.window = window
-  ui.input = addr input
+  ui.filtered = input.forWindow(window.id())
+  ui.input = addr ui.filtered
   ui.inFrame = true
   ui.hot = 0
   ui.mouseUsed = false
   ui.keyboardUsed = false
   ui.counts.clear()
-  if input.mousePressed(Left.ord): ui.focus = 0
+  if ui.filtered.mousePressed(Left.ord): ui.focus = 0
   ui.order.setLen(0)
   ui.layouts.setLen(0)
   let sz = window.size()
   let bounds = rect(0, 0, sz.w, sz.h)
   ui.layouts.add Layout(area: bounds, clip: bounds, id: Hash(1))
-  if input.pressed(keyTab) and ui.previous.len > 0:
+  if ui.filtered.pressed(keyTab) and ui.previous.len > 0:
     var idx = ui.previous.find(ui.focus)
-    if input.held(keyLeftShift) or input.held(keyRightShift):
+    if ui.filtered.held(keyLeftShift) or ui.filtered.held(keyRightShift):
       idx = if idx <= 0: ui.previous.high else: idx-1
     else:
       idx = (idx+1) mod ui.previous.len
     ui.focus = ui.previous[idx]
     ui.keyboardUsed = true
-  if input.pressed(keyEscape):
+  if ui.filtered.pressed(keyEscape):
     ui.opened = 0
     ui.focus = 0
 
@@ -145,6 +147,7 @@ template uiFrame*(context: Ui, window: Window, input: var Input, body: untyped) 
   ## The context is closed automatically when the owning game exits.
   block:
     let uiOwner = context
+    if uiOwner == nil: raise newException(ValueError, "UI context is nil")
     if uiOwner.window == nil:
       onGameClose(proc() = uiOwner.close())
     beginUi(uiOwner, window, input)

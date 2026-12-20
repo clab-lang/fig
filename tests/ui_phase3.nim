@@ -114,3 +114,28 @@ suite "optional UI":
         check state.keyboardCaptured()
         stopGame()
       inc frame
+
+  test "other windows do not activate controls":
+    var state = initUi()
+    var frame = 0
+    var activated = false
+    gameWithFps(160,120,"Window filtering",0):
+      input.update(Event(kind: (if frame == 0: mouseDown else: mouseUp),
+                         window: window.id()+1,code:1,position:vec2(30,30)))
+      uiFrame(state,window,input):
+        at(rect(10,10,100,40))
+        if button("Button"): activated = true
+      inc frame
+      if frame == 2:
+        check not activated
+        check not state.mouseCaptured()
+        stopGame()
+
+  test "cleanup continues when a callback fails":
+    var cleaned = false
+    expect ValueError:
+      gameWithFps(100,100,"Cleanup callbacks",0):
+        onGameClose(proc() = raise newException(ValueError,"callback"))
+        onGameClose(proc() = cleaned = true)
+        stopGame()
+    check cleaned

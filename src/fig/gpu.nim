@@ -384,3 +384,40 @@ proc upload*(batch: Batch, transfer: TransferBuffer, dst: GpuBuffer,
   dst.region(offset,bytes)
   if bytes > transfer.bytes: problem("Transfer upload out of bounds")
   ok(uploadRaw(batch.p,transfer.p,dst.p,offset.uint32,bytes.uint32),"Record upload")
+
+proc nativeDeviceHandle*(d: GpuDevice): pointer =
+  ## Borrowed native SDL_GPUDevice pointer for extensions.
+  d.valid()
+  d.p
+proc nativeBatchHandle*(b: Batch): pointer =
+  b.valid()
+  b.p
+proc deviceOf*(b: Batch): GpuDevice =
+  b.valid()
+  b.device
+proc nativeBufferHandle*(b: GpuBuffer, d: GpuDevice): pointer =
+  b.checkBuffer(d)
+  b.p
+proc retainGpuChild*(d: GpuDevice) =
+  ## Extension resource tracking. Pair with releaseGpuChild.
+  d.idleRecording()
+  inc d.resources
+proc releaseGpuChild*(d: GpuDevice) =
+  d.idleRecording()
+  if d.resources <= 0: problem("GPU resource accounting underflow")
+  dec d.resources
+proc requireIdleRecording*(d: GpuDevice) = d.idleRecording()
+
+proc driverCount(): cint {.importc:"SDL_GetNumGPUDrivers", header:"<SDL3/SDL_gpu.h>".}
+proc driverAt(i: cint): cstring {.importc:"SDL_GetGPUDriver", header:"<SDL3/SDL_gpu.h>".}
+proc supportsDriverRaw(format: uint32, driver: cstring): bool {.importc:"fg_supports_driver", header:hdr.}
+
+proc gpuDrivers*(): seq[string] =
+  ## Names of backends compiled into SDL, not a list of physical adapters.
+  for i in 0..<driverCount().int:
+    let name = driverAt(i.cint)
+    if name != nil: result.add $name
+
+proc supportsDriver*(driver: string, format = spirv): bool =
+  ## Probe runtime support. This temporarily initializes SDL video.
+  supportsDriverRaw(fmt(format),if driver.len == 0: nil else: driver.cstring)

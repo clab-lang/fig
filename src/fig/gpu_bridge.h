@@ -68,6 +68,12 @@ static inline bool fg_copy(void *cmd,void *src,void *dst,unsigned so,unsigned of
 static inline bool fg_wait(void *d,void *f) {
   SDL_GPUFence *fence=f; return SDL_WaitForGPUFences(d,true,&fence,1);
 }
+static inline bool fg_supports_driver(unsigned format, const char *name) {
+  if (!SDL_InitSubSystem(SDL_INIT_VIDEO)) return false;
+  bool supported=SDL_GPUSupportsShaderFormats(format,name);
+  SDL_QuitSubSystem(SDL_INIT_VIDEO);
+  return supported;
+}
 static inline const char *fg_device_name(void *d) {
 #if SDL_VERSION_ATLEAST(3,4,0)
   SDL_PropertiesID p=SDL_GetGPUDeviceProperties(d);

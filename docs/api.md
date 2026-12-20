@@ -61,3 +61,10 @@ Import fig for the public API. All resource creation requires initialize first. 
 ## Fig Simple
 
 The original Core API above remains available. The new managed `game` block adds target-free drawing, contextual input, cached assets, text, camera scopes and debugging. See [the Simple guide](simple.md) and [the cheatsheet](../CHEATSHEET.md). Use `simulate` for unpaced fixed-step work, or `initSimulation` for a controllable simulation clock. The Core `loadFontData` copies font bytes into an owned stream, and `Texture.size()` returns pixel dimensions.
+
+## Optional modules
+
+- [UI](ui.md) provides immediate-mode widgets, layouts and graphs.
+- [GPU](gpu.md) provides devices, typed buffers, compute pipelines, batches, fences and readback.
+- [Shaders](shaders.md) provides render targets, samplers, graphics pipelines, effects and GPU windows.
+- [Shader toolchain](shader_toolchain.md) documents SPIR-V compilation and binding layouts.

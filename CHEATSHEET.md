@@ -33,3 +33,19 @@ simulate(hz=60, steps=10000):
 ```
 
 Resources from `image`, `sound`, `font` and `defaultFont` live until game exit. Close early if needed. Keep persistent state outside the game block. See [the full guide](docs/simple.md).
+
+## Optional Phase III
+
+| Task | Call |
+| --- | --- |
+| UI context | `var controls = initUi()` after importing `fig/ui` |
+| UI frame | `uiFrame(controls,window,input):` |
+| Controls | `button("Reset")`, `slider("Speed",speed,0,10)`, `checkbox("Pause",paused)` |
+| Graph | `plot("Population",history)` |
+| GPU device | `let device = initGpu()` after importing `fig/gpu` |
+| Buffer | `device.buffer([1'f32,2,3])` |
+| Dispatch | `kernel.dispatch([inputBuffer],[outputBuffer],[1,1,1])` |
+| Download | `outputBuffer.read()` |
+| Effect | `batch.effect(effects,source,target,vignette,0.8'f32)` after importing `fig/shaders` |
+
+Close GPU children before their device. See [GPU](docs/gpu.md), [UI](docs/ui.md) and [shaders](docs/shaders.md).
