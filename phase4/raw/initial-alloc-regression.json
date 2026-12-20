@@ -1,0 +1,134 @@
+[
+  {
+    "mode": "empty",
+    "version": "before",
+    "calls": 240,
+    "bytes": 9600
+  },
+  {
+    "mode": "empty",
+    "version": "after",
+    "calls": 240,
+    "bytes": 9600
+  },
+  {
+    "mode": "rect",
+    "version": "before",
+    "calls": 668,
+    "bytes": 40352
+  },
+  {
+    "mode": "rect",
+    "version": "after",
+    "calls": 668,
+    "bytes": 40352
+  },
+  {
+    "mode": "circle",
+    "version": "before",
+    "calls": 660,
+    "bytes": 38880
+  },
+  {
+    "mode": "circle",
+    "version": "after",
+    "calls": 660,
+    "bytes": 38880
+  },
+  {
+    "mode": "batch",
+    "version": "before",
+    "calls": 2108,
+    "bytes": 8680352
+  },
+  {
+    "mode": "batch",
+    "version": "after",
+    "calls": 2108,
+    "bytes": 8680352
+  },
+  {
+    "mode": "texture",
+    "version": "before",
+    "calls": 614,
+    "bytes": 30416
+  },
+  {
+    "mode": "texture",
+    "version": "after",
+    "calls": 614,
+    "bytes": 30416
+  },
+  {
+    "mode": "input",
+    "version": "before",
+    "calls": 240,
+    "bytes": 9600
+  },
+  {
+    "mode": "input",
+    "version": "after",
+    "calls": 240,
+    "bytes": 9600
+  },
+  {
+    "mode": "fixed",
+    "version": "before",
+    "calls": 600,
+    "bytes": 27840
+  },
+  {
+    "mode": "fixed",
+    "version": "after",
+    "calls": 600,
+    "bytes": 27840
+  },
+  {
+    "mode": "headless",
+    "version": "before",
+    "calls": 0,
+    "bytes": 0
+  },
+  {
+    "mode": "headless",
+    "version": "after",
+    "calls": 0,
+    "bytes": 0
+  },
+  {
+    "mode": "text",
+    "version": "before",
+    "calls": 608,
+    "bytes": 29312
+  },
+  {
+    "mode": "text",
+    "version": "after",
+    "calls": 608,
+    "bytes": 29312
+  },
+  {
+    "mode": "cache",
+    "version": "before",
+    "calls": 240,
+    "bytes": 9600
+  },
+  {
+    "mode": "cache",
+    "version": "after",
+    "calls": 240,
+    "bytes": 9600
+  },
+  {
+    "mode": "load",
+    "version": "before",
+    "calls": 8160,
+    "bytes": 3199440
+  },
+  {
+    "mode": "load",
+    "version": "after",
+    "calls": 8160,
+    "bytes": 3199440
+  }
+]

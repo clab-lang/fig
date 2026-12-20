@@ -41,7 +41,7 @@ proc advance*(s: var Simulation): bool {.discardable.} =
   ## advance one tick when running.
   if s.paused: false else: s.step()
 
-proc advance*(s: var Simulation, elapsed: float64): int =
+proc advance*(s: var Simulation, elapsed: float64): int {.inline.} =
   ## return the number of fixed steps to execute after elapsed real time.
   if s.paused: return 0
   result = s.fixed.advance(elapsed)

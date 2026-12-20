@@ -345,9 +345,7 @@ template withClip*(area: Rect, body: untyped) =
       figCtx.clip = figOldClip
       figCtx.clipping = figHadClip
 
-proc simpleImage(ctx: var SimpleContext, path: string): FigImage =
-  let cached = ctx.images.getOrDefault(path)
-  if cached != nil and cached.texture != nil: return cached
+proc loadGameImage(ctx: var SimpleContext, path: string): FigImage =
   let surface = loadImage(path)
   try:
     let dimensions = surface.size()
@@ -356,6 +354,12 @@ proc simpleImage(ctx: var SimpleContext, path: string): FigImage =
     ctx.images[path] = result
   finally:
     surface.close()
+
+proc simpleImage(ctx: var SimpleContext, path: string): FigImage {.inline.} =
+  # keep the cache hit small and leave file work outside the frame loop
+  let cached = ctx.images.getOrDefault(path)
+  if cached != nil and cached.texture != nil: return cached
+  loadGameImage(ctx,path)
 
 proc simpleSound(ctx: var SimpleContext, path: string): FigSound =
   let cached = ctx.sounds.getOrDefault(path)
