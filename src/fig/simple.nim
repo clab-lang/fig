@@ -41,6 +41,7 @@ type
     voices: seq[Voice]
     clip: Rect
     clipping: bool
+    cleanup: seq[proc() {.closure.}]
 
 const
   WASD* = Bindings(left: keyA, right: keyD, up: keyW, down: keyS)
@@ -106,6 +107,8 @@ proc clearTextCache(ctx: var SimpleContext) =
   ctx.texts.clear()
 
 proc closeSimple(ctx: var SimpleContext) =
+  for cleanup in ctx.cleanup: cleanup()
+  ctx.cleanup.setLen(0)
   ctx.clearTextCache()
   for voice in ctx.voices: voice.close()
   for image in ctx.images.values: image.close()
@@ -465,3 +468,8 @@ template draw*(texture: Texture, position: Vec2, scale = 1.0, rotation = 0.0,
                tint = White, opacity = 255'u8) =
   mixin figCtx
   simpleDrawTexture(figCtx,texture,position,scale,rotation,tint,opacity)
+
+template onGameClose*(callback: untyped) =
+  ## Register an owning application's cleanup before the window closes.
+  mixin figCtx
+  figCtx.cleanup.add(callback)

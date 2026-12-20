@@ -33,6 +33,8 @@ type
     held, pressed, released: array[512,bool]
     mouseHeld, mousePressed, mouseReleased: array[8,bool]
     mouse*: Point
+    wheel*: Point
+    text*: string
     quitRequested*: bool
   EventType* = distinct uint32
   Gamepad* = ref object
@@ -165,6 +167,8 @@ proc waitEvent*(e: var Event,timeoutMs = -1): bool =
   if timeoutMs == 0: return pollEvent(e)
   nextEvent(e,timeoutMs.cint)
 proc beginFrame*(i: var Input) =
+  i.wheel = Point()
+  i.text.setLen(0)
   i.pressed = default(typeof(i.pressed))
   i.released = default(typeof(i.released))
   i.mousePressed = default(typeof(i.mousePressed))
@@ -187,6 +191,8 @@ proc update*(i: var Input,e: Event) =
       if e.kind == mouseDown: i.mousePressed[e.code] = true
       else: i.mouseReleased[e.code] = true
   of mouseMove: i.mouse = e.position
+  of mouseWheel: i.wheel.x += e.motion.x; i.wheel.y += e.motion.y
+  of textInput: i.text.add e.text
   of focusLost:
     for k in 0..<512:
       if i.held[k]: i.released[k] = true
