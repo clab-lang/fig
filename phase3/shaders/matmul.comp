@@ -1,0 +1,13 @@
+#version 450
+layout(local_size_x=8,local_size_y=8) in;
+layout(set=0,binding=0,std430) readonly buffer A { float a[]; };
+layout(set=0,binding=1,std430) readonly buffer B { float b[]; };
+layout(set=1,binding=0,std430) writeonly buffer C { float c[]; };
+layout(set=2,binding=0,std140) uniform Params { uvec4 dims; };
+void main() {
+  uint x=gl_GlobalInvocationID.x, y=gl_GlobalInvocationID.y;
+  if(x>=dims.y || y>=dims.x) return;
+  float sum=0;
+  for(uint k=0;k<dims.z;k++) sum+=a[y*dims.z+k]*b[k*dims.y+x];
+  c[y*dims.y+x]=sum;
+}
