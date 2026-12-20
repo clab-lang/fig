@@ -68,3 +68,10 @@ The original Core API above remains available. The new managed `game` block adds
 - [GPU](gpu.md) provides devices, typed buffers, compute pipelines, batches, fences and readback.
 - [Shaders](shaders.md) provides render targets, samplers, graphics pipelines, effects and GPU windows.
 - [Shader toolchain](shader_toolchain.md) documents SPIR-V compilation and binding layouts.
+
+## Managed rendering and cleanup
+
+- Direct widgets inside `game` use [automatic frames](ui.md#automatic-frames). Explicit contexts are still supported.
+- `withGpuResource(name, expression)` closes the result on block exit. `withGpu(device)` owns the device. See [GPU ownership](gpu.md).
+- `gpuGame(w, h, title)` provides `gpuDevice` and the normal frame names. `window.drawTarget(target, x, y, w, h)` uses screen coordinates on the same device. Requires SDL 3.4. [Example](lessons.md#10-use-a-shader).
+- `onGameClose(callback)` runs before window destruction. Register persistent objects immediately after creation. In an ordinary top-level game, keep captured resources outside the per-frame block so their lifetime covers cleanup.

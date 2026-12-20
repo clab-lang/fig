@@ -18,7 +18,7 @@ The test runner uses dummy video for CPU/UI tests and offscreen video for GPU te
 nim c -d:release --path:src -r examples/phase3/particle_showcase.nim
 ~~~
 
-The showcase opens separate control and GPU windows. Arrow keys pan the camera when UI keyboard focus is clear. Escape or closing either window exits. Run examples from the repository root so shader paths resolve.
+The showcase now opens one SDL 3.4 GPU window. Arrow keys pan the camera when UI keyboard focus is clear. Escape or closing the window exits. Run examples from the repository root so shader paths resolve.
 
 ## Shaders
 

@@ -2,6 +2,8 @@
 
 A little library for big ideas. Fig is a native 2D development library for Nim, built on SDL3. Make a window, draw, handle input and run simulations with a small high-level API. The original explicit API remains available for fine control.
 
+[Installation](docs/installation.md) · [Ten runnable lessons](docs/lessons.md) · [Troubleshooting](docs/troubleshooting.md)
+
 ## Quick start
 
 Install Nim 2, a C compiler, SDL3 and SDL3_ttf development libraries. On Linux, check them with `pkg-config --modversion sdl3 sdl3-ttf`. Linux is verified. Windows and macOS still need platform verification.
@@ -59,6 +61,6 @@ The test script uses SDL dummy drivers by default. See [Phase II reproduction](p
 - [Shaders](docs/shaders.md) adds GPU render targets, effects and custom pipelines.
 - [Architecture](docs/gpu_architecture.md) and [shader toolchain](docs/shader_toolchain.md) explain backend and shader requirements.
 
-Run the integrated showcase from the repository root with `nim c --path:src -r examples/phase3/particle_showcase.nim`. It opens a control window and a separate GPU output window. Vulkan with SPIR-V is the tested path. Use `-d:smokeTest` and `SDL_VIDEODRIVER=offscreen` for a headless Linux smoke test.
+Run the integrated showcase from the repository root with `nim c --path:src -r examples/phase3/particle_showcase.nim`. It uses SDL 3.4 or later to draw controls and particles in one window. Vulkan with SPIR-V is the tested path. Use `-d:smokeTest` and `SDL_VIDEODRIVER=offscreen` for a headless Linux smoke test.
 
 See [Phase III results](PHASE_III_REPORT.md) and [reproduction instructions](phase3/README.md).

@@ -47,3 +47,7 @@ Shader creation requires explicit counts and local workgroup dimensions. Shader-
 ## Errors and performance
 
 Uploads and synchronous reads include queue synchronization. Reuse buffers and pipelines for repeated work. Small transfers can dominate execution time. Keep intermediate data on the GPU and use batches for dependent passes. See [GPU benchmarks](../GPU_BENCHMARKS.md) for measured crossover behavior. The tested backend is Vulkan on Linux. Metal and D3D12 shader formats and execution remain unverified.
+
+## Scoped cleanup
+
+Use `withGpuResource(name, createExpression)` inside `withGpu(device)` to close the new resource even on an exception. Nest scopes so the most recent resource closes first. A submitted batch is consumed. A fence is a completion signal, and closing it releases that signal without waiting. [Lesson 9](lessons.md#9-compute-on-the-gpu) shows how to read a result before leaving the scopes.

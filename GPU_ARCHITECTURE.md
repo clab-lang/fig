@@ -17,3 +17,9 @@ A shared SDL renderer/GPU texture shortcut was rejected because SDL does not pro
 ## Sources
 
 The installed SDL_gpu.h documents the exact API, binding layouts, pass order, cycling and synchronization for the tested SDL version. See also [SDL GPU documentation](https://wiki.libsdl.org/SDL3/CategoryGPU). Hardware selection, native display presentation and other operating systems require separate verification.
+
+## Phase IV revision
+
+The earlier finding about interoperability was too broad. SDL 3.4 provides a supported path via `SDL_CreateGPURenderer` and `SDL_PROP_TEXTURE_CREATE_GPU_TEXTURE_POINTER`. The Simple renderer still owns presentation. Fig checks the renderer device before wrapping a GPU image. The native texture remains owned by the render target. The wrapper is destroyed first. No second swapchain claim or pixel download is needed.
+
+The independent `gpuWindow` path still owns a swapchain directly. Arbitrary existing SDL renderers cannot import Fig targets through this API. The unified path handles post-processing on explicit offscreen targets. It does not automatically capture a completed Simple frame. See [current architecture](docs/gpu_architecture.md).

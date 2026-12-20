@@ -49,3 +49,11 @@ Resources from `image`, `sound`, `font` and `defaultFont` live until game exit. 
 | Effect | `batch.effect(effects,source,target,vignette,0.8'f32)` after importing `fig/shaders` |
 
 Close GPU children before their device. See [GPU](docs/gpu.md), [UI](docs/ui.md) and [shaders](docs/shaders.md).
+
+## Short forms
+
+- Import `fig/ui` and use `slider("Speed", speed, 0, 10)` directly inside `game`.
+- Use `withGpuResource(values, device.buffer(data)):` for cleanup at block exit.
+- Import `fig` and `fig/[gpu, shaders]` for `gpuGame(800, 600, "Demo"):`. Submit the pass before `window.drawTarget(scene, 0, 0, width.float, height.float)`.
+
+[Try the ten lessons](docs/lessons.md).

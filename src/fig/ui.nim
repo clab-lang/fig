@@ -61,7 +61,7 @@ proc clipboardSet(s: cstring): bool {.importc: "SDL_SetClipboardText", header: "
 proc sdlFree(p: pointer) {.importc: "SDL_free", header: "<SDL3/SDL.h>".}
 
 proc close*(ui: Ui) =
-  ## release this resource when finished with it
+  ## stop text entry and mouse capture before releasing the font and cached labels
   if ui == nil: return
   if ui.textStarted and ui.window != nil:
     ui.window.stopTextInput()

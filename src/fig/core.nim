@@ -61,7 +61,7 @@ type Handle* = object
   kind*: cint
 
 proc close*(h: var Handle) =
-  ## release this resource when finished with it
+  ## destroy the native object once and remove it from the live count
   if h.p != nil:
     destroy(h.kind, h.p)
     h.p = nil

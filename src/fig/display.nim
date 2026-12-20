@@ -14,7 +14,7 @@ type
   Texture* = ref TextureObj
 
 proc close*(t: var TextureObj) =
-  ## release this resource when finished with it
+  ## drop the texture and update its window’s live texture count
   if t.h.p != nil:
     t.h.close()
     if t.owner != nil: dec t.owner.textures
@@ -29,7 +29,7 @@ proc `=destroy`(t: TextureObj) =
   # the handle is moved out by explicit close in normal use.
 
 proc close*(t: Texture) =
-  ## release this resource when finished with it
+  ## free this texture before closing the window that created it
   if t != nil: close(t[])
 
 proc setMode*(w,h: int, title: string, resizable = true, hidden = false,
@@ -43,7 +43,7 @@ proc setMode*(w,h: int, title: string, resizable = true, hidden = false,
   result.ren = own(native.renderer(result.win.p),2,"Create renderer")
 
 proc close*(w: Window) =
-  ## release this resource when finished with it
+  ## close the renderer before its window after all textures are gone
   if w == nil: return
   if w.textures != 0: raise newException(FigError, "Close textures before their window")
   w.ren.close()
@@ -111,7 +111,7 @@ proc newSurface*(w,h: int): Surface =
   new(result)
   result.h = own(native.surface(w.cint,h.cint),3,"Create surface")
 proc close*(s: Surface) =
-  ## release this resource when finished with it
+  ## free the pixel storage after all pixel views have ended
   if s == nil: return
   if s.locks != 0: raise newException(FigError,"Cannot close a locked surface")
   s.h.close()

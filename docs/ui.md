@@ -1,6 +1,6 @@
 # Fig UI
 
-Import `fig/ui` alongside `fig`. Create a context once and call `uiFrame` inside the game. The context belongs to one window and closes when the game exits. Use the main thread.
+Import `fig/ui` alongside `fig`. For explicit control, create a context once and call `uiFrame` inside the game. The context belongs to one window and closes when the game exits. Use the main thread.
 
 ```nim
 import fig
@@ -77,3 +77,7 @@ Use `darkTheme()` or `lightTheme()` with `initUi`. Change `controls.theme` field
 Invalid slider ranges, invalid numeric ranges and unbalanced frames raise `ValueError`. SDL failures generally raise `FigError`. A context cannot move to another window until closed. Large widget counts incur draw calls and text formatting. Graphs scan input for bounds and draw at most one sample per horizontal pixel. Nonfinite values are ignored, and constant series are centered. Histograms use bounded bin counts.
 
 See [UI benchmarks](../UI_BENCHMARKS.md) and the [showcase](../examples/phase3/ui_showcase.nim).
+
+## Automatic frames
+
+For a single set of controls, import both modules and call widgets directly in `game` or `gpuGame`. The first widget starts the frame. Fig releases the default context on exit. Keep your variables outside the loop. Check [lesson 7](lessons.md#7-build-a-control) for a runnable slider. Choose explicit frames when you need themes, mouse capture or keyboard capture. Avoid mixing default and explicit controls on the same input.

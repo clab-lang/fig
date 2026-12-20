@@ -86,7 +86,7 @@ proc size*(t: RenderTarget): tuple[w,h: int] =
   if t == nil or t.p == nil: failShader("Render target is closed")
   (t.w,t.h)
 proc close*(t: RenderTarget) =
-  ## release this resource when finished with it
+  ## destroy the renderer view before freeing its underlying image
   if t == nil or t.p == nil: return
   t.device.requireIdleRecording()
   if t.view != nil:
@@ -102,7 +102,7 @@ proc sampler*(d: GpuDevice, linear = true): Sampler =
   d.retainGpuChild()
   Sampler(p:p,device:d)
 proc close*(s: Sampler) =
-  ## release this resource when finished with it
+  ## release the sampling rules after recording the last draw
   if s == nil or s.p == nil: return
   s.device.requireIdleRecording()
   releaseSampler(s.device.nativeDeviceHandle(),s.p)
@@ -116,7 +116,7 @@ proc gpuWindow*(d: GpuDevice, width,height: int, title: string): GpuWindow =
   d.retainGpuChild()
   GpuWindow(p:p,device:d)
 proc close*(w: GpuWindow) =
-  ## release this resource when finished with it
+  ## release the swapchain after closing pipelines tied to this window
   if w == nil or w.p == nil: return
   if w.pipelines != 0: failShader("Close swapchain pipelines before the window")
   w.device.requireIdleRecording()
@@ -162,7 +162,7 @@ proc loadGraphicsPipeline*(d: GpuDevice, vertexPath, fragmentPath: string,
   d.graphicsPipeline(readFile(vertexPath),readFile(fragmentPath),samplers,vertexBuffers,
                      vertexUniforms,fragmentUniforms,window)
 proc close*(p: GraphicsPipeline) =
-  ## release this resource when finished with it
+  ## release compiled stages and unlink the pipeline from its window
   if p == nil or p.p == nil: return
   p.device.requireIdleRecording()
   releasePipeline(p.device.nativeDeviceHandle(),p.p)
@@ -275,7 +275,7 @@ proc initEffects*(d: GpuDevice): Effects =
     pipe.close()
     raise
 proc close*(effects: Effects) =
-  ## release this resource when finished with it
+  ## release the shared fullscreen pipeline and its sampler
   if effects == nil: return
   effects.pipeline.close()
   effects.sampler.close()

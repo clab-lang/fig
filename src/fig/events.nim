@@ -123,7 +123,7 @@ proc freeRaw(p: pointer) {.importc: "fig_free", header: bridge.}
 proc padRaw(id: uint32): pointer {.importc: "fig_pad", header: bridge.}
 proc padClose(p: pointer) {.importc: "fig_pad_close", header: bridge.}
 proc close*(p: Gamepad) =
-  ## release this resource when finished with it
+  ## release the controller handle when the game stops using it
   if p != nil and p.p != nil:
     padClose(p.p)
     p.p = nil

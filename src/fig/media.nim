@@ -27,13 +27,13 @@ proc measureRaw(f: pointer,text: cstring,w,h: ptr cint): bool {.importc: "fig_me
 proc textRaw(f: pointer,text: cstring,r,g,b,a: uint8): pointer {.importc: "fig_text", cdecl.}
 
 proc close*(s: Sound) =
-  ## release this resource when finished with it
+  ## release the source audio while existing voices keep their own copies
   if s != nil: s.h.close()
 proc close*(v: Voice) =
-  ## release this resource when finished with it
+  ## end playback and free the voice stream
   if v != nil: v.h.close()
 proc close*(f: Font) =
-  ## release this resource when finished with it
+  ## release the font after rendering the last text surface
   if f != nil: f.h.close()
 proc loadSound*(path: string): Sound =
   ## load audio for repeated playback
@@ -91,7 +91,7 @@ proc play*(m: var Mixer,s: Sound,loops = 0,volume = 1.0): Voice =
   result = s.play(loops,volume)
   m.voices.add result
 proc close*(m: var Mixer) =
-  ## release this resource when finished with it
+  ## close all remaining voices and empty the channel list
   for v in m.voices: v.close()
   m.voices.setLen(0)
 proc loadFont*(path: string,size: float): Font =

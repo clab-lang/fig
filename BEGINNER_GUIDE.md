@@ -2,6 +2,8 @@
 
 Fig is a native 2D library for Nim. Use it to draw windows, handle input, play audio, display text, and run simulations. This guide covers the managed **Simple** API and the explicit **Core** API exported by `import fig`. Start with Simple and use Core when you need control over individual resources or the main loop.
 
+[Installation](docs/installation.md) · [Ten runnable lessons](docs/lessons.md) · [Troubleshooting](docs/troubleshooting.md)
+
 ## 1. Install and run
 
 You need Nim 2, Nimble, a C compiler, SDL3 and SDL3_ttf development libraries. Linux has been verified. Windows and macOS still need platform verification.
@@ -387,7 +389,7 @@ This example writes `pixel.png` in the current directory. `newSurface(w,h)` and 
 
 `crop(surface, rect)`, `scaled(surface, w, h, smooth=false)`, `flipped(surface, horizontal=false, vertical=false)`, and `rotated(surface, degrees)` return new surfaces. `saveImage(surface, path, format=png, quality=90)` supports `png`, `jpeg`, and `bmp`. `blit(src, dst, x, y)` copies a surface, with an overload `blit(src, dst, area, x, y)`.
 
-`newTexture(window, surface)` creates a texture owned by that window. `size(texture)`, `setColor(texture, color)`, `setAlpha(texture, alpha)`, `belongsTo(texture, window)`, and `blit(texture, x, y, w, h, angle=0.0, flip=0)` are available. Simple can also `draw(texture, position, scale=..., rotation=..., tint=..., opacity=...)` inside a game. Close textures before closing their window.
+`newTexture(window, surface)` creates a texture owned by that window. `size(texture)`, `setColor(texture, color)`, `setAlpha(texture, alpha)`, and `blit(texture, x, y, w, h, angle=0.0, flip=0)` are available. Simple can also `draw(texture, position, scale=..., rotation=..., tint=..., opacity=...)` inside a game. Close textures before closing their window.
 
 ### Events and text entry
 
@@ -487,9 +489,9 @@ Import these modules only when needed. Ordinary Fig programs do not initialize a
 
 ### UI
 
-Create a context once and draw controls inside a game. Values remain in your application.
+For one slider, call `slider("Speed", speed, 0, 10)` directly in the game loop. Fig starts the frame for you. See [lesson 7](docs/lessons.md#7-build-a-control). Create an explicit context as shown below when you want to change the theme or check input capture.
 
-`~nim
+~~~nim
 import fig
 import fig/ui
 
@@ -501,7 +503,7 @@ game(640,480,"Controls"):
     panel("Settings",rect(10,10,250,180)):
       discard slider("Speed",speed,0,10)
       if button("Reset"): speed = 1
-`~
+~~~
 
 The UI includes buttons, checkboxes, radio buttons, sliders, numeric and text inputs, dropdowns, color pickers, graphs and layouts. Use `mouseCaptured()` and `keyboardCaptured()` on the context to avoid conflicting application input. See [UI guide](docs/ui.md) for focus, styling and cleanup.
 
@@ -509,7 +511,7 @@ The UI includes buttons, checkboxes, radio buttons, sliders, numeric and text in
 
 GPU programs require a supported device and compiled shader. SDL initializes video even when no window is created. Close every child resource before closing its device.
 
-`~nim
+~~~nim
 import fig/gpu
 
 proc main() =
@@ -526,10 +528,10 @@ proc main() =
   add.dispatch([a,b],[c],[groupsFor(3,64),1,1])
   echo c.read()
 main()
-`~
+~~~
 
 Dispatch submits work. Reading waits for completion. Use batches and fences to control synchronization, or readback tickets for asynchronous downloads. Run from the repository root. See [GPU guide](docs/gpu.md) for layouts, transfers and errors.
 
 ### Shaders
 
-The [shader guide](docs/shaders.md) covers offscreen targets, built-in effects, custom SPIR-V pipelines, cameras and GPU windows. The [showcase](examples/phase3/particle_showcase.nim) uses a Fig control window and a separate GPU output window. Compute results feed the GPU rendering pass directly. See [toolchain](docs/shader_toolchain.md) for rebuilding shaders and [architecture](docs/gpu_architecture.md) for limitations.
+The [shader guide](docs/shaders.md) covers offscreen targets, built-in effects, custom SPIR-V pipelines, cameras and GPU windows. The [showcase](examples/phase3/particle_showcase.nim) uses one GPU-backed window for both controls and particles. Compute results feed the GPU rendering pass directly. See [toolchain](docs/shader_toolchain.md) for rebuilding shaders and [architecture](docs/gpu_architecture.md) for limitations.

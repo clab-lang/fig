@@ -8,7 +8,7 @@ The compute path supports reusable buffers, explicit binding counts and multiple
 
 Use [GPU compute](gpu.md) for a runnable vector example and [programmable rendering](shaders.md) for a render example. Use the offscreen SDL video driver for headless Linux tests when supported. SDL still initializes its video subsystem.
 
-The GPU extension is opt-in. Normal Fig applications do not create a GPU device. Rendering parity is intentionally limited to explicit GPU passes. Existing Simple drawing and UI use the SDL renderer. The showcase uses two windows to keep ownership clear. See [regression measurements](../PHASE_III_REGRESSION.md) for unactivated API performance.
+The GPU extension is opt-in. Normal Fig applications do not create a GPU device. In a `gpuGame`, SDL 3.4 creates a GPU renderer on Fig’s device. This renderer alone presents the window. Fig wraps a submitted render target with the SDL GPU texture property and reuses that view until target close. Simple shapes, images, camera transforms, text, clipping and UI work through the same renderer. Render your effect before drawing the controls to keep the controls sharp. See [regression measurements](../PHASE_III_REGRESSION.md) for unactivated API performance.
 
 ## Minimal device probe
 

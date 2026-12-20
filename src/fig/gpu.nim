@@ -107,7 +107,7 @@ proc waitIdle*(d: GpuDevice) =
   d.idleRecording()
   ok(idleRaw(d.p), "Wait for GPU")
 proc close*(d: GpuDevice) =
-  ## release this resource when finished with it
+  ## close the device after all children and active batches are gone
   if d == nil or d.p == nil: return
   if d.resources != 0: problem("Close GPU resources before the device")
   if d.recording: problem("Cancel the active GPU batch before closing the device")
@@ -132,7 +132,7 @@ proc byteSize*(b: GpuBuffer): int =
   if b == nil or b.p == nil: problem("GPU buffer is closed")
   b.bytes
 proc close*(b: GpuBuffer) =
-  ## release this resource when finished with it
+  ## release storage after recording ends and before closing its device
   if b == nil or b.p == nil: return
   b.device.idleRecording()
   releaseBuffer(b.device.p,b.p)
@@ -146,7 +146,7 @@ proc transferBuffer*(d: GpuDevice, bytes: int): TransferBuffer =
   inc d.resources
   TransferBuffer(p:p,device:d,bytes:bytes)
 proc close*(t: TransferBuffer) =
-  ## release this resource when finished with it
+  ## release staging memory after recording the last copy
   if t == nil or t.p == nil: return
   t.device.idleRecording()
   releaseTransfer(t.device.p,t.p)
@@ -187,7 +187,7 @@ proc loadComputeShader*(d: GpuDevice, path: string, readOnly, readWrite: int,
   ## read a compiled kernel from disk and create its pipeline
   d.computeShader(readFile(path),readOnly,readWrite,local,uniforms,entry,format)
 proc close*(k: Kernel) =
-  ## release this resource when finished with it
+  ## release the compute pipeline outside an active recording
   if k == nil or k.p == nil: return
   k.device.idleRecording()
   releaseKernel(k.device.p,k.p)
@@ -203,7 +203,7 @@ proc beginBatch*(d: GpuDevice): Batch =
 proc valid(b: Batch) =
   if b == nil or b.p == nil: problem("GPU batch is closed")
 proc close*(b: Batch) =
-  ## release this resource when finished with it
+  ## cancel an unsubmitted batch and allow a new recording
   if b == nil or b.p == nil: return
   let p = b.p
   b.p = nil
@@ -355,7 +355,7 @@ proc read*[T](r: Readback[T]): seq[T] =
     copyMem(addr result[0],p,r.count*sizeof(T))
   finally: unmapRaw(t.device.p,t.p)
 proc close*[T](r: Readback[T]) =
-  ## release this resource when finished with it
+  ## wait for any outstanding download before releasing the staging buffer
   if r == nil: return
   if r.fence != nil and r.fence.p != nil:
     # the device must finish writing before the host touches staging memory

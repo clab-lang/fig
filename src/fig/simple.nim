@@ -74,17 +74,17 @@ proc movement*(input: Input, bindings: Bindings, normalize = true): Vec2 =
   if normalize: v.normalized else: v
 
 proc close*(image: FigImage) =
-  ## release this resource when finished with it
+  ## drop the cached texture so the next lookup reloads the image
   if image != nil and image.texture != nil:
     image.texture.close()
     image.texture = nil
 proc close*(sound: FigSound) =
-  ## release this resource when finished with it
+  ## release the cached audio so the next lookup reloads the file
   if sound != nil and sound.sound != nil:
     sound.sound.close()
     sound.sound = nil
 proc close*(font: FigFont) =
-  ## release this resource when finished with it
+  ## close the cached font so the next lookup opens it again
   if font != nil and font.font != nil:
     font.font.close()
     font.font = nil
