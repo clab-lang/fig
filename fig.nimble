@@ -1,4 +1,4 @@
-version = "0.3.0"
+version = "0.4.0"
 author = "Fig contributors"
 description = "A little library for big ideas. Native 2D development for Nim."
 license = "MIT"

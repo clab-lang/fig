@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 tmp="$(mktemp -d "${TMPDIR:-/tmp}/fig-phase3-install-XXXXXX")"
 trap 'rm -rf "$tmp"' EXIT
 nimble --nimbleDir:"$tmp/nimble" --offline install -y
-pkg="$(find "$tmp/nimble/pkgs2" -maxdepth 1 -type d -name 'fig-0.3.0-*' | head -1)"
+pkg="$(find "$tmp/nimble/pkgs2" -maxdepth 1 -type d -name 'fig-*' | head -1)"
 test -f "$pkg/fig/shader_assets/fullscreen.vert.spv"
 test -f "$pkg/fig/shader_assets/effects.frag.spv"
 test -f "$pkg/fig/gpu_bridge.h"
