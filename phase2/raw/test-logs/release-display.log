@@ -1,0 +1,7 @@
+
+[Suite] display
+  [OK] surface pixels, clipping and blit
+  [OK] surface alpha blending
+  [OK] renderer readback
+  [OK] window texture ownership
+  [OK] automatic texture cleanup

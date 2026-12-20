@@ -147,3 +147,12 @@ proc videoDriver*(): string =
 proc rendererName*(w: Window): string =
   let p = getRendererName(w.rendererPtr())
   if p == nil: "" else: $p
+
+proc textureSizeRaw(t: pointer, w, h: ptr cfloat): bool
+  {.importc: "SDL_GetTextureSize", header: "<SDL3/SDL.h>".}
+proc size*(t: Texture): tuple[w,h: int] =
+  ## Return the texture's pixel dimensions.
+  if t == nil: raise newException(FigError, "Texture is nil")
+  var w,h: cfloat
+  check(textureSizeRaw(t.h.checked(), addr w, addr h), "Get texture size")
+  (w.int,h.int)

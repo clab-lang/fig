@@ -1,0 +1,310 @@
+[
+  {
+    "mode": "empty",
+    "core": {
+      "n": 1,
+      "mean_ms": 0.007159166666666679,
+      "min_run_ms": 0.006742749999999927,
+      "max_run_ms": 0.007211083333333312,
+      "startup_ms": 123.73525299999999,
+      "peak_kib": 71428,
+      "allocation_calls": 240,
+      "requested_bytes": 9600,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "simple": {
+      "n": 1,
+      "mean_ms": 0.007371916666666645,
+      "min_run_ms": 0.006823666666666677,
+      "max_run_ms": 0.008318166666666562,
+      "startup_ms": 119.79176299999999,
+      "peak_kib": 71572,
+      "allocation_calls": 240,
+      "requested_bytes": 9600,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "overhead_pct": 2.9717145850303606
+  },
+  {
+    "mode": "rect",
+    "core": {
+      "n": 1000,
+      "mean_ms": 0.5685267583333333,
+      "min_run_ms": 0.5663817666666668,
+      "max_run_ms": 0.5705306,
+      "startup_ms": 127.11562299999999,
+      "peak_kib": 80044,
+      "allocation_calls": 668,
+      "requested_bytes": 40352,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "simple": {
+      "n": 1000,
+      "mean_ms": 0.5824661,
+      "min_run_ms": 0.5755299250000001,
+      "max_run_ms": 0.58778135,
+      "startup_ms": 125.54399299999999,
+      "peak_kib": 80212,
+      "allocation_calls": 668,
+      "requested_bytes": 40352,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "overhead_pct": 2.4518356369945593
+  },
+  {
+    "mode": "circle",
+    "core": {
+      "n": 100,
+      "mean_ms": 0.49942809166666674,
+      "min_run_ms": 0.498587175,
+      "max_run_ms": 0.5007672583333334,
+      "startup_ms": 125.59800299999999,
+      "peak_kib": 80372,
+      "allocation_calls": 660,
+      "requested_bytes": 38880,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "simple": {
+      "n": 100,
+      "mean_ms": 0.5025612583333334,
+      "min_run_ms": 0.500195925,
+      "max_run_ms": 0.5528909333333334,
+      "startup_ms": 129.137323,
+      "peak_kib": 80404,
+      "allocation_calls": 660,
+      "requested_bytes": 38880,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "overhead_pct": 0.6273509077574735
+  },
+  {
+    "mode": "batch",
+    "core": {
+      "n": 1000,
+      "mean_ms": 0.5058863416666666,
+      "min_run_ms": 0.5032329249999999,
+      "max_run_ms": 0.5074730916666665,
+      "startup_ms": 125.34240299999999,
+      "peak_kib": 80412,
+      "allocation_calls": 2108,
+      "requested_bytes": 8680352,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "simple": {
+      "n": 1000,
+      "mean_ms": 0.5048110916666665,
+      "min_run_ms": 0.5026352583333333,
+      "max_run_ms": 0.5079905916666666,
+      "startup_ms": 131.640934,
+      "peak_kib": 80124,
+      "allocation_calls": 2108,
+      "requested_bytes": 8680352,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "overhead_pct": -0.21254774273161692
+  },
+  {
+    "mode": "texture",
+    "core": {
+      "n": 100,
+      "mean_ms": 0.16148674999999987,
+      "min_run_ms": 0.15851984166666672,
+      "max_run_ms": 0.166826925,
+      "startup_ms": 132.71971299999998,
+      "peak_kib": 81168,
+      "allocation_calls": 614,
+      "requested_bytes": 30416,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "simple": {
+      "n": 100,
+      "mean_ms": 0.1653676666666666,
+      "min_run_ms": 0.1612698416666667,
+      "max_run_ms": 0.16566108333333335,
+      "startup_ms": 129.81633300000001,
+      "peak_kib": 81024,
+      "allocation_calls": 614,
+      "requested_bytes": 30416,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "overhead_pct": 2.403241545617041
+  },
+  {
+    "mode": "input",
+    "core": {
+      "n": 1000,
+      "mean_ms": 0.0575153416666666,
+      "min_run_ms": 0.0516256666666666,
+      "max_run_ms": 0.05946199999999994,
+      "startup_ms": 126.686513,
+      "peak_kib": 71284,
+      "allocation_calls": 240,
+      "requested_bytes": 9600,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "simple": {
+      "n": 1000,
+      "mean_ms": 0.058929749999999996,
+      "min_run_ms": 0.05644016666666677,
+      "max_run_ms": 0.06383974999999986,
+      "startup_ms": 129.209533,
+      "peak_kib": 71476,
+      "allocation_calls": 240,
+      "requested_bytes": 9600,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "overhead_pct": 2.459184440789164
+  },
+  {
+    "mode": "fixed",
+    "core": {
+      "n": 1000,
+      "mean_ms": 0.05289066666666666,
+      "min_run_ms": 0.052527675,
+      "max_run_ms": 0.05422766666666676,
+      "startup_ms": 124.40607299999999,
+      "peak_kib": 71420,
+      "allocation_calls": 600,
+      "requested_bytes": 27840,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "simple": {
+      "n": 1000,
+      "mean_ms": 0.054693083333333274,
+      "min_run_ms": 0.052246333333333166,
+      "max_run_ms": 0.056753749999999964,
+      "startup_ms": 123.652463,
+      "peak_kib": 71700,
+      "allocation_calls": 600,
+      "requested_bytes": 27840,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "overhead_pct": 3.4078161238276783
+  },
+  {
+    "mode": "headless",
+    "core": {
+      "n": 1000,
+      "mean_ms": 0.0038549470000000022,
+      "min_run_ms": 0.00379326666666667,
+      "max_run_ms": 0.003963030000000002,
+      "startup_ms": 100.82290300000001,
+      "peak_kib": 13596,
+      "allocation_calls": 0,
+      "requested_bytes": 0,
+      "backend": "headless",
+      "gpu": "headless"
+    },
+    "simple": {
+      "n": 1000,
+      "mean_ms": 0.0038104103333333333,
+      "min_run_ms": 0.0037915299999999965,
+      "max_run_ms": 0.003825983333333338,
+      "startup_ms": 101.765282,
+      "peak_kib": 13596,
+      "allocation_calls": 0,
+      "requested_bytes": 0,
+      "backend": "headless",
+      "gpu": "headless"
+    },
+    "overhead_pct": -1.1553120358507862
+  },
+  {
+    "mode": "text",
+    "core": {
+      "n": 50,
+      "mean_ms": 0.10463758333333327,
+      "min_run_ms": 0.10338325833333338,
+      "max_run_ms": 0.10528800833333347,
+      "startup_ms": 132.521693,
+      "peak_kib": 83708,
+      "allocation_calls": 608,
+      "requested_bytes": 29312,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "simple": {
+      "n": 50,
+      "mean_ms": 0.10672209166666669,
+      "min_run_ms": 0.10649934166666666,
+      "max_run_ms": 0.10864249999999996,
+      "startup_ms": 128.87863299999998,
+      "peak_kib": 83980,
+      "allocation_calls": 608,
+      "requested_bytes": 29312,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "overhead_pct": 1.9921220147955943
+  },
+  {
+    "mode": "cache",
+    "core": {
+      "n": 1000,
+      "mean_ms": 0.018397333333333363,
+      "min_run_ms": 0.01828150000000005,
+      "max_run_ms": 0.01879016666666659,
+      "startup_ms": 119.352713,
+      "peak_kib": 72704,
+      "allocation_calls": 240,
+      "requested_bytes": 9600,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "simple": {
+      "n": 1000,
+      "mean_ms": 0.018926916666666776,
+      "min_run_ms": 0.018814833333333225,
+      "max_run_ms": 0.022956083333333308,
+      "startup_ms": 127.893173,
+      "peak_kib": 72536,
+      "allocation_calls": 240,
+      "requested_bytes": 9600,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "overhead_pct": 2.8785874764462926
+  },
+  {
+    "mode": "load",
+    "core": {
+      "n": 1,
+      "mean_ms": 0.06599916666666673,
+      "min_run_ms": 0.06448341666666658,
+      "max_run_ms": 0.07039917499999983,
+      "startup_ms": 129.410413,
+      "peak_kib": 72520,
+      "allocation_calls": 8040,
+      "requested_bytes": 3193680,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "simple": {
+      "n": 1,
+      "mean_ms": 0.06637109166666652,
+      "min_run_ms": 0.0638755833333333,
+      "max_run_ms": 0.06995725000000011,
+      "startup_ms": 121.184123,
+      "peak_kib": 72496,
+      "allocation_calls": 8160,
+      "requested_bytes": 3199440,
+      "backend": "opengl",
+      "gpu": "AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 7.3.8-1-cachyos)"
+    },
+    "overhead_pct": 0.5635298425481938
+  }
+]

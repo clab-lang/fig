@@ -14,3 +14,6 @@ import fig/sprites
 export sprites
 import fig/media
 export media
+
+import fig/[camera, simplemath, simulate, simple]
+export camera, simplemath, simulate, simple

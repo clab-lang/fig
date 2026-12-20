@@ -114,3 +114,16 @@ void fig_media_destroy(int kind,void *p) {
  }
  if(kind==7) { TTF_CloseFont(p); TTF_Quit(); }
 }
+
+/* Copy font data into an SDL-owned stream so its lifetime follows the font. */
+void *fig_font_data(const char *data, size_t len, float size) {
+ if(!TTF_Init()) return NULL;
+ SDL_IOStream *io=SDL_IOFromDynamicMem();
+ if(!io) { TTF_Quit(); return NULL; }
+ if(SDL_WriteIO(io,data,len)!=len || SDL_SeekIO(io,0,SDL_IO_SEEK_SET)<0) {
+   SDL_CloseIO(io); TTF_Quit(); return NULL;
+ }
+ TTF_Font *font=TTF_OpenFontIO(io,true,size);
+ if(!font) TTF_Quit();
+ return font;
+}

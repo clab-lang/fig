@@ -57,3 +57,7 @@ Import fig for the public API. All resource creation requires initialize first. 
 - initMixer, Mixer.play, update and close
 - MusicPlayer.playMusic, pause, resume, setVolume and stop
 - loadFont, Font.measure, renderText, window.drawText with left, center or right alignment
+
+## Fig Simple
+
+The original Core API above remains available. The new managed `game` block adds target-free drawing, contextual input, cached assets, text, camera scopes and debugging. See [the Simple guide](simple.md) and [the cheatsheet](../CHEATSHEET.md). Use `simulate` for unpaced fixed-step work, or `initSimulation` for a controllable simulation clock. The Core `loadFontData` copies font bytes into an owned stream, and `Texture.size()` returns pixel dimensions.

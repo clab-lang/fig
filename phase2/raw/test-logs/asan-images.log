@@ -1,0 +1,6 @@
+
+[Suite] images
+  [OK] round trips
+  [OK] transforms and bulk pixels
+  [OK] locked surfaces reject unsafe operations
+  [OK] missing image

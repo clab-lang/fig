@@ -1,0 +1,4 @@
+
+[Suite] SDL input cycles
+  [OK] keyboard press repeat release and chord
+  [OK] mouse buttons and focus release

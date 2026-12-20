@@ -1,69 +1,51 @@
 # Fig
 
-A little library for big ideas. Fig is a native 2D library for Nim with SDL3 windows, drawing, input, images, timing, optional sprites, audio and text.
+A little library for big ideas. Fig is a native 2D development library for Nim, built on SDL3. Make a window, draw, handle input and run simulations with a small high-level API. The original explicit API remains available for fine control.
 
-## Requirements
+## Quick start
 
-Use Nim 2, a C compiler, SDL3 development headers and libraries, and SDL3_ttf development headers and libraries. Fig links to SDL3 and SDL3_ttf. Linux is the verified development platform. Windows and macOS builds require matching native libraries and compiler search paths and remain unverified.
+Install Nim 2, a C compiler, SDL3 and SDL3_ttf development libraries. On Linux, check them with `pkg-config --modversion sdl3 sdl3-ttf`. Linux is verified. Windows and macOS still need platform verification.
 
-Install the SDL development packages using your platform's normal package manager or official releases. Make sure the compiler can find SDL3/SDL.h and SDL3_ttf/SDL_ttf.h and the linker can find SDL3 and SDL3_ttf. On Linux, pkg-config --modversion sdl3 sdl3-ttf can confirm their presence.
-
-## Install locally
-
-From the repository root, run
-
-```sh
-nimble install
-```
-
-Then compile an application with `nim c -d:release -r app.nim`. For development without installation, use `nim c --path:src -r examples/hello.nim`.
-
-## Five-minute quickstart
+From this repository, run `nimble install`. Save this as `hello.nim` and run `nim c -d:release -r hello.nim`.
 
 ```nim
 import fig
 
-initialize()
-let screen = setMode(800, 600, "Hello, Fig!")
-try:
-  var input: Input
-  var event: Event
-  var clock = initClock(60)
-  while not input.quitRequested:
-    discard clock.tick()
-    input.beginFrame()
-    while pollEvent(event): input.update(event)
-    if input.pressed(keyEscape): break
-    screen.fill(Black)
-    draw.circle(screen, Green, vec2(400, 300), 30, true)
-    screen.flip()
-finally:
-  screen.close()
-  shutdown()
+game(800, 600, "Hello"):
+  background Black
+  circle(400, 300, 20, Red)
 ```
 
-Fig leaves the application loop in your hands. Close owned resources before shutdown. Textures must close before their window. See [ownership and display](docs/display.md).
+Close the window or press the window close button to exit. Fig manages the loop and its resources. To run without installing, use `nim c -d:release --path:src -r hello.nim` from this repository.
 
-## Learn
+## Move something
 
-- [Beginner tutorials](docs/tutorials.md)
-- [Public API guide](docs/api.md)
-- [Events](docs/events.md), [drawing](docs/geometry.md), [images](docs/images.md)
-- [Timing](docs/timing.md), [sprites](docs/sprites.md), [audio and fonts](docs/media.md)
-- [Performance](docs/performance.md) and [Pygame migration](docs/migration.md)
-- [Troubleshooting](docs/troubleshooting.md)
-- [Verification](docs/verification.md) and [release report](OVERNIGHT_REPORT.md)
+State declared outside the game block persists between frames. Time is in seconds.
 
-## Examples and tests
+```nim
+import fig
 
-Examples live in examples/. Interactive examples accept `--frames:N` for a finite smoke run. The moving-object example also accepts `--objects:N`.
+var position = vec2(100, 100)
+game(800, 600, "Move with WASD"):
+  position += movement(WASD) * 200 * dt
+  background Black
+  circle(position, 20, Green)
+  if pressed(keyEscape): stopGame()
+```
+
+## Explore
+
+- [Simple API guide](docs/simple.md) covers drawing, input, math, assets, simulations, cameras and ownership.
+- [Cheatsheet](CHEATSHEET.md) lists common operations.
+- [Twelve runnable examples](examples/simple/) cover windows through headless simulation.
+- [Core API](docs/api.md) and [display](docs/display.md), [events](docs/events.md), [images](docs/images.md), [timing](docs/timing.md), [sprites](docs/sprites.md) and [media](docs/media.md) document the explicit API.
+- [Simplicity report](SIMPLICITY_REPORT.md) and [performance comparison](PERFORMANCE_COMPARISON.md) contain measured results and limitations.
+- [Original engineering audit](audit/FINAL_REPORT.md) records the earlier core validation.
+
+## Tests
 
 ```sh
-nim c -d:release -r --path:src examples/keyboard.nim
 bash scripts/test.sh
-bash scripts/benchmark.sh
 ```
 
-The test script uses SDL dummy video and audio by default. Set SDL_VIDEODRIVER or SDL_AUDIODRIVER to override them. Dummy execution cannot verify physical display or audio quality.
-
-Original Fig code is MIT licensed. See [third-party licenses](THIRD_PARTY.md).
+The test script uses SDL dummy drivers by default. See [Phase II reproduction](phase2/README.md) for benchmarks, example checks and sanitizer runs. Fig is MIT licensed. See [third-party licenses](THIRD_PARTY.md) for SDL, image codecs and the bundled Noto Sans font.

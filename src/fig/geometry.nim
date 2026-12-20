@@ -27,3 +27,8 @@ func intersection*(a,b: Rect): Rect =
   rect(x,y,max(0,min(a.x+a.w,b.x+b.w)-x),max(0,min(a.y+a.h,b.y+b.h)-y))
 func circlesOverlap*(a: Vec2,ar: float32,b: Vec2,br: float32): bool =
   ar >= 0 and br >= 0 and (a-b).dot(a-b) <= (ar+br)*(ar+br)
+
+proc `+=`*(a: var Vec2, b: Vec2) = a = a+b
+proc `-=`*(a: var Vec2, b: Vec2) = a = a-b
+proc `*=`*(a: var Vec2, k: SomeNumber) = a = a*k
+proc `/=`*(a: var Vec2, k: SomeNumber) = a = a/k

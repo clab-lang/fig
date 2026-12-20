@@ -1,0 +1,5 @@
+    Prompt: No local packages.json found, download it from internet? -> [forced yes]
+Downloading Official package list
+    Success Package list downloaded.
+      Info: using /usr/bin/nim for compilation
+Installed Fig Simple passed

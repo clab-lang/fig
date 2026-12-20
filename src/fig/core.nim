@@ -6,6 +6,8 @@ var active = false
 var headlessMode = false
 var resources = 0
 
+proc isInitialized*(): bool = active
+
 proc fail*(operation: string) {.noreturn.} =
   raise newException(FigError, operation & ": " & $sdlError())
 

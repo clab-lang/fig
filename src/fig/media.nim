@@ -113,3 +113,13 @@ proc stop*(p: var MusicPlayer) =
   if p.current != nil:
     p.current.close()
     p.current = nil
+
+proc fontDataRaw(data: pointer, length: csize_t, size: cfloat): pointer
+  {.importc: "fig_font_data", cdecl.}
+proc loadFontData*(data: string, size: float): Font =
+  ## Copy font bytes into an owned SDL stream. The input may be released afterward.
+  requireInit()
+  if data.len == 0 or not (size > 0) or classify(size) in {fcNan, fcInf, fcNegInf}:
+    raise newException(FigError, "Font data and a finite positive size are required")
+  new(result)
+  result.h = own(fontDataRaw(unsafeAddr data[0], data.len.csize_t, size.cfloat), 7, "Open font data")

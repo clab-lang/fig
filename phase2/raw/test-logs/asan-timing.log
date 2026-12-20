@@ -1,0 +1,6 @@
+
+[Suite] timing
+  [OK] fixed step is deterministic
+  [OK] timers
+  [OK] frame limiter
+  [OK] headless windows rejected

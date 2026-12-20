@@ -1,0 +1,41 @@
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+...................................................................................................................................................
+/tmp/fig-phase2-f58ol4/nimble/pkgs2/fig-0.2.0-e3bc48603efbc38d18bbad50fee53bf581cea67f/fig/simple.nim(136, 15) Hint: 'dt' is declared but not used [XDeclaredButNotUsed]
+/tmp/fig-phase2-f58ol4/nimble/pkgs2/fig-0.2.0-e3bc48603efbc38d18bbad50fee53bf581cea67f/fig/simple.nim(137, 15) Hint: 'fps' is declared but not used [XDeclaredButNotUsed]
+/tmp/fig-phase2-f58ol4/nimble/pkgs2/fig-0.2.0-e3bc48603efbc38d18bbad50fee53bf581cea67f/fig/simple.nim(139, 15) Hint: 'width' is declared but not used [XDeclaredButNotUsed]
+/tmp/fig-phase2-f58ol4/nimble/pkgs2/fig-0.2.0-e3bc48603efbc38d18bbad50fee53bf581cea67f/fig/simple.nim(140, 15) Hint: 'height' is declared but not used [XDeclaredButNotUsed]
+/tmp/fig-phase2-f58ol4/nimble/pkgs2/fig-0.2.0-e3bc48603efbc38d18bbad50fee53bf581cea67f/fig/simple.nim(141, 15) Hint: 'mouse' is declared but not used [XDeclaredButNotUsed]
+/tmp/fig-phase2-f58ol4/nimble/pkgs2/fig-0.2.0-e3bc48603efbc38d18bbad50fee53bf581cea67f/fig/simple.nim(142, 15) Hint: 'window' is declared but not used [XDeclaredButNotUsed]
+/tmp/fig-phase2-f58ol4/nimble/pkgs2/fig-0.2.0-e3bc48603efbc38d18bbad50fee53bf581cea67f/fig/simple.nim(143, 15) Hint: 'renderer' is declared but not used [XDeclaredButNotUsed]
+/tmp/fig-phase2-f58ol4/nimble/pkgs2/fig-0.2.0-e3bc48603efbc38d18bbad50fee53bf581cea67f/fig/simple.nim(144, 20) Hint: 'input' is declared but not used [XDeclaredButNotUsed]
+Hint: codegen mm: orc; threads: on; opt: speed; options: -d:release
+65332 lines; 0.519s; 91.152MiB peakmem; proj: /tmp/fig-phase2-f58ol4/smoke.nim; out: /home/calebw/.cache/nim/smoke_r [SuccessX]
+CC: image_bridge
+CC: media_bridge
+CC: system/exceptions.nim
+CC: std/private/digitsutils.nim
+CC: std/assertions.nim
+CC: system/dollars.nim
+CC: system.nim
+CC: math.nim
+CC: times.nim
+CC: std/envvars.nim
+CC: std/cmdline.nim
+CC: fig/core.nim
+CC: fig/colors.nim
+CC: fig/display.nim
+CC: fig/events.nim
+CC: fig/geometry.nim
+CC: fig/timing.nim
+CC: hashes.nim
+CC: tables.nim
+CC: fig/media.nim
+CC: fig/camera.nim
+CC: random.nim
+CC: fig/simple.nim
+CC: smoke.nim
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: speed; options: -d:release
+11062 lines; 3.856s; 16.258MiB peakmem; proj: /tmp/fig-phase2-f58ol4/smoke.nim; out: /tmp/fig-phase2-f58ol4/smoke [SuccessX]
+Hint: /tmp/fig-phase2-f58ol4/smoke [Exec]
