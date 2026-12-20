@@ -1,0 +1,9 @@
+.build/
+nimcache/
+*.exe
+*.dll
+*.so
+*.dylib
+/tools/live_check
+/tools/live_probe
+/tools/input_check

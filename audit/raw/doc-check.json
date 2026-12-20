@@ -1,0 +1,226 @@
+[
+  {
+    "sample": "README.md block 1",
+    "compile_code": 0,
+    "compile_s": 3.8069588229991496,
+    "run_code": null,
+    "run_s": 0,
+    "interactive": true
+  },
+  {
+    "sample": "OVERNIGHT_REPORT.md block 1",
+    "compile_code": 0,
+    "compile_s": 3.761948650004342,
+    "run_code": null,
+    "run_s": 0,
+    "interactive": true
+  },
+  {
+    "sample": "PDF guide01.nim",
+    "compile_code": 0,
+    "compile_s": 0.7564496239938308,
+    "run_code": null,
+    "run_s": 0,
+    "interactive": true
+  },
+  {
+    "sample": "PDF guide02.nim",
+    "compile_code": 0,
+    "compile_s": 0.69466421600373,
+    "run_code": 0,
+    "run_s": 0.09969275300682057,
+    "interactive": false
+  },
+  {
+    "sample": "PDF guide03.nim",
+    "compile_code": 0,
+    "compile_s": 0.7988399550085887,
+    "run_code": 0,
+    "run_s": 0.0931475959951058,
+    "interactive": false
+  },
+  {
+    "sample": "PDF guide04.nim",
+    "compile_code": 0,
+    "compile_s": 0.679094689010526,
+    "run_code": 0,
+    "run_s": 3.0973623040044913,
+    "interactive": false
+  },
+  {
+    "sample": "PDF guide05.nim",
+    "compile_code": 0,
+    "compile_s": 0.769252427999163,
+    "run_code": 0,
+    "run_s": 0.09409461599716451,
+    "interactive": false
+  },
+  {
+    "sample": "PDF guide06.nim",
+    "compile_code": 0,
+    "compile_s": 0.6671174009970855,
+    "run_code": 0,
+    "run_s": 0.09030433799489401,
+    "interactive": false
+  },
+  {
+    "sample": "PDF guide07.nim",
+    "compile_code": 0,
+    "compile_s": 0.6917850019963225,
+    "run_code": 0,
+    "run_s": 0.09145699998771306,
+    "interactive": false
+  },
+  {
+    "sample": "PDF guide08.nim",
+    "compile_code": 0,
+    "compile_s": 0.666029611005797,
+    "run_code": 0,
+    "run_s": 0.5054051780025475,
+    "interactive": false
+  },
+  {
+    "sample": "PDF guide09.nim",
+    "compile_code": 0,
+    "compile_s": 0.70126688000164,
+    "run_code": 0,
+    "run_s": 0.09729922900442034,
+    "interactive": false
+  },
+  {
+    "sample": "PDF guide10.nim",
+    "compile_code": 0,
+    "compile_s": 0.7055160239979159,
+    "run_code": 0,
+    "run_s": 0.0905349800013937,
+    "interactive": false
+  },
+  {
+    "sample": "example audio_playground.nim",
+    "compile_code": 0,
+    "compile_s": 0.6717622309952276,
+    "run_code": 0,
+    "run_s": 0.20407700499345083,
+    "interactive": false
+  },
+  {
+    "sample": "example bouncing_balls.nim",
+    "compile_code": 0,
+    "compile_s": 0.6760120340040885,
+    "run_code": 0,
+    "run_s": 0.1418658929906087,
+    "interactive": false
+  },
+  {
+    "sample": "example drawing.nim",
+    "compile_code": 0,
+    "compile_s": 0.6850120869930834,
+    "run_code": 0,
+    "run_s": 0.09504370599461254,
+    "interactive": false
+  },
+  {
+    "sample": "example foundation.nim",
+    "compile_code": 0,
+    "compile_s": 0.6637251310021384,
+    "run_code": 0,
+    "run_s": 0.10188430600101128,
+    "interactive": false
+  },
+  {
+    "sample": "example hello.nim",
+    "compile_code": 0,
+    "compile_s": 0.6847210449923296,
+    "run_code": 0,
+    "run_s": 0.09250687100575306,
+    "interactive": false
+  },
+  {
+    "sample": "example input.nim",
+    "compile_code": 0,
+    "compile_s": 0.6758164149941877,
+    "run_code": 0,
+    "run_s": 0.09166027199535165,
+    "interactive": false
+  },
+  {
+    "sample": "example keyboard.nim",
+    "compile_code": 0,
+    "compile_s": 0.6718580950109754,
+    "run_code": 0,
+    "run_s": 0.14030314699630253,
+    "interactive": false
+  },
+  {
+    "sample": "example particles.nim",
+    "compile_code": 0,
+    "compile_s": 0.6836413359997096,
+    "run_code": 0,
+    "run_s": 0.14076761199976318,
+    "interactive": false
+  },
+  {
+    "sample": "example sprite_game.nim",
+    "compile_code": 0,
+    "compile_s": 0.6835373950016219,
+    "run_code": 0,
+    "run_s": 0.14041274900955614,
+    "interactive": false
+  },
+  {
+    "sample": "example stress.nim",
+    "compile_code": 0,
+    "compile_s": 0.6854507550015114,
+    "run_code": 0,
+    "run_s": 0.1470565869967686,
+    "interactive": false
+  },
+  {
+    "sample": "example text.nim",
+    "compile_code": 0,
+    "compile_s": 0.6806043560063699,
+    "run_code": 0,
+    "run_s": 0.1487327540089609,
+    "interactive": false
+  },
+  {
+    "sample": "example timing.nim",
+    "compile_code": 0,
+    "compile_s": 0.665112239003065,
+    "run_code": 0,
+    "run_s": 0.17344619600044098,
+    "interactive": false
+  },
+  {
+    "sample": "example transforms.nim",
+    "compile_code": 0,
+    "compile_s": 0.6727473969949642,
+    "run_code": 0,
+    "run_s": 0.0939840670034755,
+    "interactive": false
+  },
+  {
+    "sample": "tool input_check.nim",
+    "compile_code": 0,
+    "compile_s": 0.682090332993539,
+    "run_code": null,
+    "run_s": 0,
+    "interactive": true
+  },
+  {
+    "sample": "tool live_check.nim",
+    "compile_code": 0,
+    "compile_s": 0.6905312099988805,
+    "run_code": null,
+    "run_s": 0,
+    "interactive": true
+  },
+  {
+    "sample": "tool live_probe.nim",
+    "compile_code": 0,
+    "compile_s": 0.6775285480107414,
+    "run_code": null,
+    "run_s": 0,
+    "interactive": true
+  }
+]

@@ -1,0 +1,8 @@
+
+[Suite] audit resources
+  [OK] repeated initialization and shutdown
+  [OK] closed resources reject access and close is idempotent
+  [OK] large textures and owner mismatch
+  [OK] malformed image and missing assets
+  [OK] cleanup through an exception
+  [OK] group membership after removing dead sprites

@@ -1,0 +1,128 @@
+[
+  {
+    "repeat": 0,
+    "widgets": 10,
+    "graphPoints": 0,
+    "secondsPerFrame": 0.00015675599999999957
+  },
+  {
+    "repeat": 0,
+    "widgets": 100,
+    "graphPoints": 0,
+    "secondsPerFrame": 0.0004738981999999947
+  },
+  {
+    "repeat": 0,
+    "widgets": 1000,
+    "graphPoints": 0,
+    "secondsPerFrame": 0.0038124322000000015
+  },
+  {
+    "repeat": 0,
+    "widgets": 10000,
+    "graphPoints": 0,
+    "secondsPerFrame": 0.037173286800000004
+  },
+  {
+    "repeat": 0,
+    "widgets": 0,
+    "graphPoints": 1000,
+    "secondsPerFrame": 0.00017676800000000214
+  },
+  {
+    "repeat": 0,
+    "widgets": 0,
+    "graphPoints": 100000,
+    "secondsPerFrame": 0.0004504940000000041
+  },
+  {
+    "repeat": 0,
+    "widgets": 0,
+    "graphPoints": 1000000,
+    "secondsPerFrame": 0.0027752702000000016
+  },
+  {
+    "repeat": 1,
+    "widgets": 0,
+    "graphPoints": 1000000,
+    "secondsPerFrame": 0.002780170200000001
+  },
+  {
+    "repeat": 1,
+    "widgets": 0,
+    "graphPoints": 100000,
+    "secondsPerFrame": 0.0004311599999999971
+  },
+  {
+    "repeat": 1,
+    "widgets": 0,
+    "graphPoints": 1000,
+    "secondsPerFrame": 0.00018994399999999745
+  },
+  {
+    "repeat": 1,
+    "widgets": 10000,
+    "graphPoints": 0,
+    "secondsPerFrame": 0.0370404628
+  },
+  {
+    "repeat": 1,
+    "widgets": 1000,
+    "graphPoints": 0,
+    "secondsPerFrame": 0.003893666200000001
+  },
+  {
+    "repeat": 1,
+    "widgets": 100,
+    "graphPoints": 0,
+    "secondsPerFrame": 0.0004804339999999963
+  },
+  {
+    "repeat": 1,
+    "widgets": 10,
+    "graphPoints": 0,
+    "secondsPerFrame": 0.00016806200000000216
+  },
+  {
+    "repeat": 2,
+    "widgets": 10,
+    "graphPoints": 0,
+    "secondsPerFrame": 0.0001587719999999987
+  },
+  {
+    "repeat": 2,
+    "widgets": 100,
+    "graphPoints": 0,
+    "secondsPerFrame": 0.00047906400000000127
+  },
+  {
+    "repeat": 2,
+    "widgets": 1000,
+    "graphPoints": 0,
+    "secondsPerFrame": 0.00389319219999999
+  },
+  {
+    "repeat": 2,
+    "widgets": 10000,
+    "graphPoints": 0,
+    "secondsPerFrame": 0.0547539592
+  },
+  {
+    "repeat": 2,
+    "widgets": 0,
+    "graphPoints": 1000,
+    "secondsPerFrame": 0.00017374799999999023
+  },
+  {
+    "repeat": 2,
+    "widgets": 0,
+    "graphPoints": 100000,
+    "secondsPerFrame": 0.00043547600000000685
+  },
+  {
+    "repeat": 2,
+    "widgets": 0,
+    "graphPoints": 1000000,
+    "secondsPerFrame": 0.0027890160000000027
+  }
+]

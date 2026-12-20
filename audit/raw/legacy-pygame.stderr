@@ -1,0 +1,2 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected ~/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/work/pygame-env, got ../../work/pygame-env
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected ~/Documents/Codex/2026-12-19/files-pasted-by-the-user-fig/work/pygame-env, got ../../work/pygame-env

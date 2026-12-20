@@ -1,0 +1,38 @@
+[
+  {
+    "example": "compute_examples.nim",
+    "compile": 0,
+    "run": 0,
+    "error": ""
+  },
+  {
+    "example": "custom_shader.nim",
+    "compile": 0,
+    "run": 0,
+    "error": ""
+  },
+  {
+    "example": "effect_demo.nim",
+    "compile": 0,
+    "run": 0,
+    "error": ""
+  },
+  {
+    "example": "particle_showcase.nim",
+    "compile": 0,
+    "run": 0,
+    "error": ""
+  },
+  {
+    "example": "ui_showcase.nim",
+    "compile": 0,
+    "run": 0,
+    "error": ""
+  },
+  {
+    "example": "vector_add.nim",
+    "compile": 0,
+    "run": 0,
+    "error": ""
+  }
+]

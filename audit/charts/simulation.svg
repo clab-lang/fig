@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="sans-serif" fill="#17263a">
+<text x="30" y="32" font-size="22" font-weight="bold">Simulation tick time</text>
+<path d="M92.0 62 V430" stroke="#e0e7eb"/>
+<text x="92.0" y="450" text-anchor="middle" font-size="12">100</text>
+<path d="M278.0 62 V430" stroke="#e0e7eb"/>
+<text x="278.0" y="450" text-anchor="middle" font-size="12">1000</text>
+<path d="M464.0 62 V430" stroke="#e0e7eb"/>
+<text x="464.0" y="450" text-anchor="middle" font-size="12">10000</text>
+<path d="M650.0 62 V430" stroke="#e0e7eb"/>
+<text x="650.0" y="450" text-anchor="middle" font-size="12">100000</text>
+<path d="M92 430.0 H650" stroke="#e0e7eb"/>
+<text x="82" y="434.0" text-anchor="end" font-size="12">0.01</text>
+<path d="M92 356.4 H650" stroke="#e0e7eb"/>
+<text x="82" y="360.4" text-anchor="end" font-size="12">0.1</text>
+<path d="M92 282.8 H650" stroke="#e0e7eb"/>
+<text x="82" y="286.8" text-anchor="end" font-size="12">1</text>
+<path d="M92 209.2 H650" stroke="#e0e7eb"/>
+<text x="82" y="213.2" text-anchor="end" font-size="12">10</text>
+<path d="M92 135.6 H650" stroke="#e0e7eb"/>
+<text x="82" y="139.6" text-anchor="end" font-size="12">100</text>
+<path d="M92 62.0 H650" stroke="#e0e7eb"/>
+<text x="82" y="66.0" text-anchor="end" font-size="12">1000</text>
+<path d="M92 192.9 H650" stroke="#a33" stroke-dasharray="6 4"/>
+<polyline points="92.0,410.3 278.0,329.0 464.0,247.0 650.0,132.9" fill="none" stroke="#007e87" stroke-width="2.5"/>
+<circle cx="92.0" cy="410.3" r="3.5" fill="#007e87"/>
+<circle cx="278.0" cy="329.0" r="3.5" fill="#007e87"/>
+<circle cx="464.0" cy="247.0" r="3.5" fill="#007e87"/>
+<circle cx="650.0" cy="132.9" r="3.5" fill="#007e87"/>
+<text x="665" y="80" font-size="12" fill="#007e87">headless</text>
+<polyline points="92.0,349.9 278.0,292.4 464.0,217.1 650.0,122.7" fill="none" stroke="#e36d36" stroke-width="2.5"/>
+<circle cx="92.0" cy="349.9" r="3.5" fill="#e36d36"/>
+<circle cx="278.0" cy="292.4" r="3.5" fill="#e36d36"/>
+<circle cx="464.0" cy="217.1" r="3.5" fill="#e36d36"/>
+<circle cx="650.0" cy="122.7" r="3.5" fill="#e36d36"/>
+<text x="665" y="102" font-size="12" fill="#e36d36">rendered</text>
+<text x="371.0" y="482" text-anchor="middle" font-size="14">Agents (log scale)</text>
+<text transform="translate(22 250) rotate(-90)" text-anchor="middle" font-size="14">Mean tick ms (log scale)</text>
+</g></svg>

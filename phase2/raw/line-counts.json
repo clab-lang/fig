@@ -1,0 +1,82 @@
+{
+  "library_nim_files": 16,
+  "library_nim_lines": 1743,
+  "test_files": 13,
+  "test_lines": 710,
+  "simple_example_files": 12,
+  "simple_example_lines": 92,
+  "boilerplate": [
+    {
+      "example": "camera",
+      "simple": 11,
+      "core": 30,
+      "pygame": 26
+    },
+    {
+      "example": "collision",
+      "simple": 9,
+      "core": 24,
+      "pygame": 23
+    },
+    {
+      "example": "fixed",
+      "simple": 9,
+      "core": 22,
+      "pygame": 24
+    },
+    {
+      "example": "headless",
+      "simple": 5,
+      "core": 10,
+      "pygame": 4
+    },
+    {
+      "example": "image",
+      "simple": 7,
+      "core": 21,
+      "pygame": 18
+    },
+    {
+      "example": "mouse",
+      "simple": 4,
+      "core": 17,
+      "pygame": 16
+    },
+    {
+      "example": "movement",
+      "simple": 6,
+      "core": 21,
+      "pygame": 20
+    },
+    {
+      "example": "shape",
+      "simple": 4,
+      "core": 17,
+      "pygame": 16
+    },
+    {
+      "example": "sound",
+      "simple": 9,
+      "core": 24,
+      "pygame": 21
+    },
+    {
+      "example": "text",
+      "simple": 4,
+      "core": 19,
+      "pygame": 18
+    },
+    {
+      "example": "thousand",
+      "simple": 9,
+      "core": 22,
+      "pygame": 19
+    },
+    {
+      "example": "window",
+      "simple": 3,
+      "core": 16,
+      "pygame": 15
+    }
+  ]
+}

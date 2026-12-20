@@ -1,0 +1,4 @@
+
+[Suite] resource stress
+  [OK] repeated windows and textures
+  [OK] shutdown rejects live resources

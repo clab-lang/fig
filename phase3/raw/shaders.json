@@ -1,0 +1,650 @@
+[
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "identity",
+    "seconds": 4.704259990830906e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "grayscale",
+    "seconds": 4.4908600102644414e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "tint",
+    "seconds": 4.6008398931007834e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "pixelate",
+    "seconds": 4.4806399091612545e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "wave",
+    "seconds": 4.630859912140295e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "blur",
+    "seconds": 4.935060060233809e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "glow",
+    "seconds": 4.966039923601784e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "vignette",
+    "seconds": 4.6050600212765856e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "noise",
+    "seconds": 5.64065994694829e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "identity",
+    "seconds": 5.4266599181573835e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "grayscale",
+    "seconds": 5.350860083126463e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "tint",
+    "seconds": 5.298260075505823e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "pixelate",
+    "seconds": 5.3046600805828346e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "wave",
+    "seconds": 5.668279991368763e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "blur",
+    "seconds": 6.859679851913824e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "glow",
+    "seconds": 7.153680053306744e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "vignette",
+    "seconds": 5.336060057743452e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "noise",
+    "seconds": 5.468460076372139e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "identity",
+    "seconds": 8.023080008570104e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "grayscale",
+    "seconds": 7.996680069481954e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "tint",
+    "seconds": 8.50590004120022e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "pixelate",
+    "seconds": 7.68887999583967e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "wave",
+    "seconds": 7.926100079203025e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "blur",
+    "seconds": 0.000148141600220697,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "glow",
+    "seconds": 0.000145969599543605,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "vignette",
+    "seconds": 8.505900113959796e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "noise",
+    "seconds": 8.737699972698465e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 0
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "identity",
+    "seconds": 7.949499922688119e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "grayscale",
+    "seconds": 7.97528016846627e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "tint",
+    "seconds": 7.860300029278733e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "pixelate",
+    "seconds": 7.491500073228963e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "wave",
+    "seconds": 7.784280096529983e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "blur",
+    "seconds": 0.00014637360000051557,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "glow",
+    "seconds": 0.00014612759987358003,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "vignette",
+    "seconds": 8.293900027638302e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "noise",
+    "seconds": 8.657899888930842e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "identity",
+    "seconds": 5.283059945213608e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "grayscale",
+    "seconds": 4.8868598969420415e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "tint",
+    "seconds": 0.00028817719939979727,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "pixelate",
+    "seconds": 5.2868601051159204e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "wave",
+    "seconds": 5.267859960440546e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "blur",
+    "seconds": 6.922880056663417e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "glow",
+    "seconds": 6.618480110773817e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "vignette",
+    "seconds": 5.2840600983472544e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "noise",
+    "seconds": 5.47547999303788e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "identity",
+    "seconds": 0.0002742311997280922,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "grayscale",
+    "seconds": 4.917660044156946e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "tint",
+    "seconds": 4.430659973877482e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "pixelate",
+    "seconds": 4.594260026351549e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "wave",
+    "seconds": 4.466239915927872e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "blur",
+    "seconds": 4.9214399041375145e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "glow",
+    "seconds": 4.940460057696327e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "vignette",
+    "seconds": 4.579459928208962e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "noise",
+    "seconds": 4.551260062726215e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 1
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "identity",
+    "seconds": 4.743239915114827e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "grayscale",
+    "seconds": 4.572859907057136e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "tint",
+    "seconds": 4.482860094867647e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "pixelate",
+    "seconds": 4.47665988758672e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "wave",
+    "seconds": 4.455859962035902e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "blur",
+    "seconds": 4.828439996344969e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "glow",
+    "seconds": 4.928859925712459e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "vignette",
+    "seconds": 4.564459886751138e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 320,
+    "height": 240,
+    "effect": "noise",
+    "seconds": 4.5322600635699926e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "identity",
+    "seconds": 5.466679940582253e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "grayscale",
+    "seconds": 5.289860055199824e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "tint",
+    "seconds": 5.456660001073033e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "pixelate",
+    "seconds": 5.1686599908862264e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "wave",
+    "seconds": 5.251859984127805e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "blur",
+    "seconds": 6.965079955989495e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "glow",
+    "seconds": 6.81208010064438e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "vignette",
+    "seconds": 5.403260074672289e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "effect": "noise",
+    "seconds": 5.3674600349040705e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "identity",
+    "seconds": 7.960099974297918e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "grayscale",
+    "seconds": 7.880479970481246e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "tint",
+    "seconds": 7.833699928596615e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "pixelate",
+    "seconds": 7.527080088038929e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "wave",
+    "seconds": 7.754679973004386e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "blur",
+    "seconds": 0.00015202780050458387,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "glow",
+    "seconds": 0.00015144179997150786,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "vignette",
+    "seconds": 8.211499953176826e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "effect": "noise",
+    "seconds": 8.38209998619277e-05,
+    "device": "AMD Radeon RX 9060 (RADV GFX1200)",
+    "repeat": 2
+  }
+]

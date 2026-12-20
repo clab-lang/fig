@@ -1,0 +1,110 @@
+[
+  {
+    "test_program": "audit_geometry",
+    "exit_code": 0,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 1.2816430749953724,
+    "run_s": 0.008189432992367074
+  },
+  {
+    "test_program": "audit_resources",
+    "exit_code": 0,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 1.3458555880060885,
+    "run_s": 13.015243619985995
+  },
+  {
+    "test_program": "display",
+    "exit_code": 0,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 1.364405168002122,
+    "run_s": 0.14610721200006083
+  },
+  {
+    "test_program": "events",
+    "exit_code": 0,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 1.2817558709939476,
+    "run_s": 0.1470076620025793
+  },
+  {
+    "test_program": "foundation",
+    "exit_code": 0,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 1.2553347439970821,
+    "run_s": 0.2699421509896638
+  },
+  {
+    "test_program": "geometry",
+    "exit_code": 0,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 1.3980260950047523,
+    "run_s": 0.14385920099448413
+  },
+  {
+    "test_program": "images",
+    "exit_code": 0,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 1.3148673029936617,
+    "run_s": 0.14721687500423286
+  },
+  {
+    "test_program": "input_cycles",
+    "exit_code": 0,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 1.2693207319971407,
+    "run_s": 0.14635862699651625
+  },
+  {
+    "test_program": "media",
+    "exit_code": 0,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 1.277840290000313,
+    "run_s": 0.3092923419899307
+  },
+  {
+    "test_program": "sprites",
+    "exit_code": 0,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 1.2843305080023129,
+    "run_s": 0.1400460139993811
+  },
+  {
+    "test_program": "stress",
+    "exit_code": 0,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 1.2280417989968555,
+    "run_s": 0.16063941200263798
+  },
+  {
+    "test_program": "timing",
+    "exit_code": 0,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 1.2859082580107497,
+    "run_s": 0.15472339300322346
+  }
+]

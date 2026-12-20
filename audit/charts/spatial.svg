@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="sans-serif" fill="#17263a">
+<text x="30" y="32" font-size="22" font-weight="bold">Spatial query latency</text>
+<path d="M92.0 62 V430" stroke="#e0e7eb"/>
+<text x="92.0" y="450" text-anchor="middle" font-size="12">100</text>
+<path d="M231.5 62 V430" stroke="#e0e7eb"/>
+<text x="231.5" y="450" text-anchor="middle" font-size="12">1000</text>
+<path d="M371.0 62 V430" stroke="#e0e7eb"/>
+<text x="371.0" y="450" text-anchor="middle" font-size="12">10000</text>
+<path d="M510.5 62 V430" stroke="#e0e7eb"/>
+<text x="510.5" y="450" text-anchor="middle" font-size="12">100000</text>
+<path d="M650.0 62 V430" stroke="#e0e7eb"/>
+<text x="650.0" y="450" text-anchor="middle" font-size="12">1e+06</text>
+<path d="M92 430.0 H650" stroke="#e0e7eb"/>
+<text x="82" y="434.0" text-anchor="end" font-size="12">0.01</text>
+<path d="M92 356.4 H650" stroke="#e0e7eb"/>
+<text x="82" y="360.4" text-anchor="end" font-size="12">0.1</text>
+<path d="M92 282.8 H650" stroke="#e0e7eb"/>
+<text x="82" y="286.8" text-anchor="end" font-size="12">1</text>
+<path d="M92 209.2 H650" stroke="#e0e7eb"/>
+<text x="82" y="213.2" text-anchor="end" font-size="12">10</text>
+<path d="M92 135.6 H650" stroke="#e0e7eb"/>
+<text x="82" y="139.6" text-anchor="end" font-size="12">100</text>
+<path d="M92 62.0 H650" stroke="#e0e7eb"/>
+<text x="82" y="66.0" text-anchor="end" font-size="12">1000</text>
+<polyline points="92.0,334.7 231.5,337.0 371.0,321.5 510.5,271.5 650.0,204.4" fill="none" stroke="#007e87" stroke-width="2.5"/>
+<circle cx="92.0" cy="334.7" r="3.5" fill="#007e87"/>
+<circle cx="231.5" cy="337.0" r="3.5" fill="#007e87"/>
+<circle cx="371.0" cy="321.5" r="3.5" fill="#007e87"/>
+<circle cx="510.5" cy="271.5" r="3.5" fill="#007e87"/>
+<circle cx="650.0" cy="204.4" r="3.5" fill="#007e87"/>
+<text x="665" y="80" font-size="12" fill="#007e87">uniform / 16</text>
+<polyline points="92.0,360.8 231.5,352.4 371.0,325.3 510.5,252.0 650.0,160.8" fill="none" stroke="#e36d36" stroke-width="2.5"/>
+<circle cx="92.0" cy="360.8" r="3.5" fill="#e36d36"/>
+<circle cx="231.5" cy="352.4" r="3.5" fill="#e36d36"/>
+<circle cx="371.0" cy="325.3" r="3.5" fill="#e36d36"/>
+<circle cx="510.5" cy="252.0" r="3.5" fill="#e36d36"/>
+<circle cx="650.0" cy="160.8" r="3.5" fill="#e36d36"/>
+<text x="665" y="102" font-size="12" fill="#e36d36">uniform / 64</text>
+<polyline points="92.0,360.4 231.5,335.0 371.0,272.8 510.5,180.2 650.0,100.8" fill="none" stroke="#526bc4" stroke-width="2.5"/>
+<circle cx="92.0" cy="360.4" r="3.5" fill="#526bc4"/>
+<circle cx="231.5" cy="335.0" r="3.5" fill="#526bc4"/>
+<circle cx="371.0" cy="272.8" r="3.5" fill="#526bc4"/>
+<circle cx="510.5" cy="180.2" r="3.5" fill="#526bc4"/>
+<circle cx="650.0" cy="100.8" r="3.5" fill="#526bc4"/>
+<text x="665" y="124" font-size="12" fill="#526bc4">uniform / 256</text>
+<polyline points="92.0,338.7 231.5,318.8 371.0,270.4 510.5,185.1 650.0,101.5" fill="none" stroke="#a33a8a" stroke-width="2.5"/>
+<circle cx="92.0" cy="338.7" r="3.5" fill="#a33a8a"/>
+<circle cx="231.5" cy="318.8" r="3.5" fill="#a33a8a"/>
+<circle cx="371.0" cy="270.4" r="3.5" fill="#a33a8a"/>
+<circle cx="510.5" cy="185.1" r="3.5" fill="#a33a8a"/>
+<circle cx="650.0" cy="101.5" r="3.5" fill="#a33a8a"/>
+<text x="665" y="146" font-size="12" fill="#a33a8a">clustered / 16</text>
+<polyline points="92.0,358.1 231.5,328.6 371.0,257.7 510.5,181.3 650.0,91.5" fill="none" stroke="#49843c" stroke-width="2.5"/>
+<circle cx="92.0" cy="358.1" r="3.5" fill="#49843c"/>
+<circle cx="231.5" cy="328.6" r="3.5" fill="#49843c"/>
+<circle cx="371.0" cy="257.7" r="3.5" fill="#49843c"/>
+<circle cx="510.5" cy="181.3" r="3.5" fill="#49843c"/>
+<circle cx="650.0" cy="91.5" r="3.5" fill="#49843c"/>
+<text x="665" y="168" font-size="12" fill="#49843c">clustered / 64</text>
+<polyline points="92.0,358.7 231.5,319.1 371.0,250.4 510.5,171.4 650.0,83.0" fill="none" stroke="#b09500" stroke-width="2.5"/>
+<circle cx="92.0" cy="358.7" r="3.5" fill="#b09500"/>
+<circle cx="231.5" cy="319.1" r="3.5" fill="#b09500"/>
+<circle cx="371.0" cy="250.4" r="3.5" fill="#b09500"/>
+<circle cx="510.5" cy="171.4" r="3.5" fill="#b09500"/>
+<circle cx="650.0" cy="83.0" r="3.5" fill="#b09500"/>
+<text x="665" y="190" font-size="12" fill="#b09500">clustered / 256</text>
+<text x="371.0" y="482" text-anchor="middle" font-size="14">Sprites (log scale)</text>
+<text transform="translate(22 250) rotate(-90)" text-anchor="middle" font-size="14">Query microseconds (log scale)</text>
+</g></svg>

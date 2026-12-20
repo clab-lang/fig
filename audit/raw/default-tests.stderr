@@ -1,0 +1,127 @@
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file 'config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79111 lines; 0.470s; 89.73MiB peakmem; proj: tests/audit_geometry.nim; out: ~/.cache/nim/audit_geometry_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.610s; 24.809MiB peakmem; proj: tests/audit_geometry.nim; out: .build/audit_geometry [SuccessX]
+Hint: .build/audit_geometry [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file 'config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79182 lines; 0.492s; 89.73MiB peakmem; proj: tests/audit_resources.nim; out: ~/.cache/nim/audit_resources_d [SuccessX]
+CC: fig/sprites.nim
+CC: audit_resources.nim
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.746s; 24.809MiB peakmem; proj: tests/audit_resources.nim; out: .build/audit_resources [SuccessX]
+Hint: .build/audit_resources [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file 'config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79161 lines; 0.483s; 89.758MiB peakmem; proj: tests/display.nim; out: ~/.cache/nim/display_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.624s; 24.82MiB peakmem; proj: tests/display.nim; out: .build/display [SuccessX]
+Hint: .build/display [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file 'config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79134 lines; 0.475s; 89.758MiB peakmem; proj: tests/events.nim; out: ~/.cache/nim/events_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.615s; 24.82MiB peakmem; proj: tests/events.nim; out: .build/events [SuccessX]
+Hint: .build/events [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file 'config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79111 lines; 0.470s; 89.754MiB peakmem; proj: tests/foundation.nim; out: ~/.cache/nim/foundation_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.611s; 24.82MiB peakmem; proj: tests/foundation.nim; out: .build/foundation [SuccessX]
+Hint: .build/foundation [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file 'config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79131 lines; 0.502s; 89.758MiB peakmem; proj: tests/geometry.nim; out: ~/.cache/nim/geometry_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.643s; 24.82MiB peakmem; proj: tests/geometry.nim; out: .build/geometry [SuccessX]
+Hint: .build/geometry [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file 'config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79147 lines; 0.487s; 89.762MiB peakmem; proj: tests/images.nim; out: ~/.cache/nim/images_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.633s; 24.82MiB peakmem; proj: tests/images.nim; out: .build/images [SuccessX]
+Hint: .build/images [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file 'config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79147 lines; 0.481s; 89.758MiB peakmem; proj: tests/input_cycles.nim; out: ~/.cache/nim/input_cycles_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.621s; 24.82MiB peakmem; proj: tests/input_cycles.nim; out: .build/input_cycles [SuccessX]
+Hint: .build/input_cycles [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file 'config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79156 lines; 0.475s; 89.758MiB peakmem; proj: tests/media.nim; out: ~/.cache/nim/media_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.615s; 24.82MiB peakmem; proj: tests/media.nim; out: .build/media [SuccessX]
+Hint: .build/media [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file 'config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79130 lines; 0.475s; 89.758MiB peakmem; proj: tests/sprites.nim; out: ~/.cache/nim/sprites_d [SuccessX]
+CC: fig/colors.nim
+CC: fig/geometry.nim
+CC: tables.nim
+CC: fig/sprites.nim
+CC: sprites.nim
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.693s; 24.82MiB peakmem; proj: tests/sprites.nim; out: .build/sprites [SuccessX]
+Hint: .build/sprites [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file 'config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79119 lines; 0.476s; 89.75MiB peakmem; proj: tests/stress.nim; out: ~/.cache/nim/stress_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.618s; 24.82MiB peakmem; proj: tests/stress.nim; out: .build/stress [SuccessX]
+Hint: .build/stress [Exec]
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file 'config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79128 lines; 0.480s; 89.758MiB peakmem; proj: tests/timing.nim; out: ~/.cache/nim/timing_d [SuccessX]
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.621s; 24.82MiB peakmem; proj: tests/timing.nim; out: .build/timing [SuccessX]
+Hint: .build/timing [Exec]

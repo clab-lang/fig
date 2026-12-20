@@ -1,0 +1,5 @@
+implementation,objects,median_ms,checksum
+pygame,100,0.053180,255
+pygame,1000,0.361594,255
+pygame,10000,3.343075,255
+pygame,100000,31.780404,255

@@ -1,0 +1,15 @@
+name: Linux CPU and UI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - run: pacman -Syu --noconfirm --needed git nim nimble sdl3 sdl3_ttf
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/test.sh
+      - run: bash phase4/install.sh

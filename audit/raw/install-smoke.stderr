@@ -1,0 +1,23 @@
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+..........................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: speed; options: -d:release
+63326 lines; 0.419s; 73.438MiB peakmem; proj: /tmp/fig-install-EUWxXu/smoke.nim; out: ~/.cache/nim/smoke_r [SuccessX]
+CC: image_bridge
+CC: media_bridge
+CC: system/exceptions.nim
+CC: std/private/digitsutils.nim
+CC: std/assertions.nim
+CC: system/dollars.nim
+CC: system.nim
+CC: times.nim
+CC: std/envvars.nim
+CC: std/cmdline.nim
+CC: fig/core.nim
+CC: fig/colors.nim
+CC: fig/display.nim
+CC: smoke.nim
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: speed; options: -d:release
+11062 lines; 3.357s; 16.258MiB peakmem; proj: /tmp/fig-install-EUWxXu/smoke.nim; out: /tmp/fig-install-EUWxXu/smoke [SuccessX]
+Hint: /tmp/fig-install-EUWxXu/smoke [Exec]

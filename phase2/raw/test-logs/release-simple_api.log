@@ -1,0 +1,15 @@
+
+[Suite] Fig Simple
+  [OK] camera conversion and validation
+  [OK] seeded math and mapping
+  [OK] unpaced simulation and pause
+  [OK] managed input, drawing and cleanup
+  [OK] managed assets and text cache
+  [OK] exception and nested ownership
+  [OK] font data is copied and malformed fonts fail
+  [OK] managed sound and borrowed texture
+  [OK] managed resources close when the frame raises
+  [OK] default game exposes contextual names
+  [OK] debug tools and clipping
+  [OK] mouse transitions and camera coordinates
+  [OK] camera and clip rendering readback

@@ -1,0 +1,6 @@
+
+[Suite] events
+  [OK] custom events
+  [OK] key transitions and focus loss
+  [OK] typed gamepad events
+  [OK] gamepad discovery

@@ -1,0 +1,11 @@
+#version 450
+// advance positions by velocity times elapsed seconds
+layout(local_size_x=64) in;
+layout(set=0,binding=0,std430) readonly buffer P { vec2 pos[]; };
+layout(set=0,binding=1,std430) readonly buffer V { vec2 vel[]; };
+layout(set=1,binding=0,std430) writeonly buffer O { vec2 nextPos[]; };
+layout(set=2,binding=0,std140) uniform Params { vec4 params; };
+void main() {
+  uint i=gl_GlobalInvocationID.x;
+  if(i<nextPos.length()) nextPos[i]=pos[i]+vel[i]*params.x;
+}

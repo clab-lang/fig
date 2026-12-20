@@ -1,0 +1,38 @@
+Linux calebpc 7.3.8-1-cachyos #1 SMP PREEMPT_DYNAMIC Sun, 06 Dec 2026 16:10:49 +0000 x86_64 GNU/Linux
+NAME="CachyOS Linux"
+PRETTY_NAME="CachyOS"
+ID=cachyos
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;23;147;209"
+HOME_URL="https://cachyos.org/"
+DOCUMENTATION_URL="https://wiki.cachyos.org/"
+SUPPORT_URL="https://discuss.cachyos.org/"
+BUG_REPORT_URL="https://github.com/cachyos"
+PRIVACY_POLICY_URL="https://terms.archlinux.org/docs/privacy-policy/"
+LOGO=cachyos
+Architecture:                            x86_64
+CPU(s):                                  16
+On-line CPU(s) list:                     0-15
+Model name:                              AMD Ryzen 7 8700F 8-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+CPU(s) scaling MHz:                      90%
+NUMA node0 CPU(s):                       0-15
+Nim Compiler Version 2.4.2 [Linux: amd64]
+Compiled at 2026-11-12
+Copyright (c) 2006-2026 by Andreas Rumpf
+
+git hash: b27dcb4f70883978e984e427cc24b64eeb7c875f
+active boot switches: -d:release
+nimble v0.26.2 compiled at 2026-11-12 21:26:48
+git hash: 5798d2385808f6593afe77e4c36250c6ec63e53c
+gcc (GCC) 16.2.1 20261122
+3.4.22
+3.2.2
+2b98a98e58bf65b9242b01fe7236a5c567a45678
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libSDL3.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libSDL3_ttf.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]

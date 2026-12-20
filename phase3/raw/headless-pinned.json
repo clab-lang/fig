@@ -1,0 +1,194 @@
+[
+  {
+    "version": "before",
+    "repeat": 0,
+    "cpu": 0,
+    "meanMs": 0.0038853470999999995,
+    "cpuSeconds": 0.11634762,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 0,
+    "cpu": 0,
+    "meanMs": 0.0008455523333333335,
+    "cpuSeconds": 0.02532021000000001,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 1,
+    "cpu": 0,
+    "meanMs": 0.0008451713333333333,
+    "cpuSeconds": 0.02531174,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 1,
+    "cpu": 0,
+    "meanMs": 0.0038606531,
+    "cpuSeconds": 0.11558748899999999,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 2,
+    "cpu": 0,
+    "meanMs": 0.0038468514,
+    "cpuSeconds": 0.11521912999999999,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 2,
+    "cpu": 0,
+    "meanMs": 0.0008451087,
+    "cpuSeconds": 0.025319109999999992,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 3,
+    "cpu": 0,
+    "meanMs": 0.0008453333666666664,
+    "cpuSeconds": 0.025327840000000004,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 3,
+    "cpu": 0,
+    "meanMs": 0.003849203766666667,
+    "cpuSeconds": 0.11528407,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 4,
+    "cpu": 0,
+    "meanMs": 0.0038528014,
+    "cpuSeconds": 0.115369069,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 4,
+    "cpu": 0,
+    "meanMs": 0.0008453723666666667,
+    "cpuSeconds": 0.02532273,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 5,
+    "cpu": 0,
+    "meanMs": 0.0008450400000000001,
+    "cpuSeconds": 0.025313139999999998,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 5,
+    "cpu": 0,
+    "meanMs": 0.0038405300666666665,
+    "cpuSeconds": 0.11502554000000001,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 6,
+    "cpu": 0,
+    "meanMs": 0.0038488801,
+    "cpuSeconds": 0.11525018000000001,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 6,
+    "cpu": 0,
+    "meanMs": 0.0008448286666666666,
+    "cpuSeconds": 0.025310299999999994,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 7,
+    "cpu": 0,
+    "meanMs": 0.0008461663666666665,
+    "cpuSeconds": 0.02531079900000001,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 7,
+    "cpu": 0,
+    "meanMs": 0.0038413264333333336,
+    "cpuSeconds": 0.11506358,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 8,
+    "cpu": 0,
+    "meanMs": 0.0038506360666666667,
+    "cpuSeconds": 0.11534161,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 8,
+    "cpu": 0,
+    "meanMs": 0.0008452143666666666,
+    "cpuSeconds": 0.025320750000000003,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 9,
+    "cpu": 0,
+    "meanMs": 0.0008446387,
+    "cpuSeconds": 0.02530151,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 9,
+    "cpu": 0,
+    "meanMs": 0.0038427174,
+    "cpuSeconds": 0.11505197000000002,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 10,
+    "cpu": 0,
+    "meanMs": 0.003842393433333334,
+    "cpuSeconds": 0.11508885999999999,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 10,
+    "cpu": 0,
+    "meanMs": 0.0008444686666666673,
+    "cpuSeconds": 0.02528835,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 11,
+    "cpu": 0,
+    "meanMs": 0.0008463720333333331,
+    "cpuSeconds": 0.025340390000000004,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 11,
+    "cpu": 0,
+    "meanMs": 0.0038622067666666668,
+    "cpuSeconds": 0.11564500000000001,
+    "checksum": 8138708886206
+  }
+]

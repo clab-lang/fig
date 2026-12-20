@@ -1,0 +1,17 @@
+Hint: used config file '/etc/nim/nim.cfg' [Conf]
+Hint: used config file '/etc/nim/config.nims' [Conf]
+Hint: used config file 'config.nims' [Conf]
+..................................................................................................................................................
+Hint: codegen mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+79111 lines; 0.478s; 89.73MiB peakmem; proj: tests/audit_geometry.nim; out: ~/.cache/nim/audit_geometry_d [SuccessX]
+CC: fig/geometry.nim
+CC: fig/sprites.nim
+CC: audit_geometry.nim
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+21722 lines; 0.705s; 24.809MiB peakmem; proj: tests/audit_geometry.nim; out: .build/audit-geometry [SuccessX]
+Hint: .build/audit-geometry [Exec]
+
+[Suite] fractional sprite geometry
+  [OK] bounds enclose fractional extents
+  [OK] sprite collision uses fractional positions

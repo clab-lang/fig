@@ -1,0 +1,119 @@
+[
+  {
+    "test_program": "audit_geometry",
+    "exit_code": 0,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 0.8365592520003702,
+    "run_s": 0.008267101000456023
+  },
+  {
+    "test_program": "audit_resources",
+    "exit_code": 0,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 0.8758125539989123,
+    "run_s": 14.738713474000178
+  },
+  {
+    "test_program": "display",
+    "exit_code": 0,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 0.8792199250001431,
+    "run_s": 0.15972215000147116
+  },
+  {
+    "test_program": "events",
+    "exit_code": 0,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 0.8645176230002107,
+    "run_s": 0.1545469630000298
+  },
+  {
+    "test_program": "foundation",
+    "exit_code": 0,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 0.8812997589993756,
+    "run_s": 0.3087454409997008
+  },
+  {
+    "test_program": "geometry",
+    "exit_code": 0,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 0.8828125260006345,
+    "run_s": 0.17175248200146598
+  },
+  {
+    "test_program": "images",
+    "exit_code": 0,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 0.8680084120005631,
+    "run_s": 0.16166277200136392
+  },
+  {
+    "test_program": "input_cycles",
+    "exit_code": 0,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 0.8827432549987861,
+    "run_s": 0.16102688399951148
+  },
+  {
+    "test_program": "media",
+    "exit_code": 0,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 0.8633327719999215,
+    "run_s": 0.33230226100022264
+  },
+  {
+    "test_program": "simple_api",
+    "exit_code": 0,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 2.271055441000499,
+    "run_s": 2.0332670219995634
+  },
+  {
+    "test_program": "sprites",
+    "exit_code": 0,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 0.8904688410002564,
+    "run_s": 0.1717710730008548
+  },
+  {
+    "test_program": "stress",
+    "exit_code": 0,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 0.9150816519995715,
+    "run_s": 0.17349964200002432
+  },
+  {
+    "test_program": "timing",
+    "exit_code": 0,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "compile_s": 0.8904195810009696,
+    "run_s": 0.16826120400037325
+  }
+]

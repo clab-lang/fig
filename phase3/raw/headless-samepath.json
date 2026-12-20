@@ -1,0 +1,122 @@
+[
+  {
+    "version": "before",
+    "repeat": 0,
+    "meanMs": 0.0038552997666666663,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 0,
+    "meanMs": 0.0040453687666666665,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 1,
+    "meanMs": 0.004040709433333334,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 1,
+    "meanMs": 0.0038454010999999996,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 2,
+    "meanMs": 0.003849818766666667,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 2,
+    "meanMs": 0.0040358861,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 3,
+    "meanMs": 0.004034890100000001,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 3,
+    "meanMs": 0.0038469704333333335,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 4,
+    "meanMs": 0.003848828733333333,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 4,
+    "meanMs": 0.0040305221,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 5,
+    "meanMs": 0.0040268261,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 5,
+    "meanMs": 0.0038372053999999995,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 6,
+    "meanMs": 0.0038367034333333335,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 6,
+    "meanMs": 0.004026923766666667,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 7,
+    "meanMs": 0.004024705766666667,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 7,
+    "meanMs": 0.0038347467333333333,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 8,
+    "meanMs": 0.003836069766666667,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 8,
+    "meanMs": 0.004028520733333333,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "after",
+    "repeat": 9,
+    "meanMs": 0.004029726433333334,
+    "checksum": 8138708886206
+  },
+  {
+    "version": "before",
+    "repeat": 9,
+    "meanMs": 0.0038349214000000004,
+    "checksum": 8138708886206
+  }
+]
