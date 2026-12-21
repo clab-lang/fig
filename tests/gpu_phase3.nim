@@ -233,3 +233,17 @@ suite "GPU compute on SDL":
               if iteration mod 50 == 0:
                 withGpuResource(ticket, output.readAsync()):
                   check ticket.read() == @[0'f32,2,0,4]
+
+  test "readback observes repeated submissions and keeps its snapshot":
+    withGpu(device):
+      withGpuResource(kernel, device.kernel("relu",1,1)):
+        withGpuResource(source, device.buffer([-1'f32,2,-3,4])):
+          withGpuResource(output, buffer[float32](device,4)):
+            for iteration in 1..100:
+              kernel.dispatch([source],[output],[1,1,1])
+              if iteration mod 20 == 0:
+                withGpuResource(ticket, output.readAsync()):
+                  source.upload([5'f32,-6,7,-8])
+                  kernel.dispatch([source],[output],[1,1,1])
+                  check ticket.read() == @[0'f32,2,0,4]
+                  source.upload([-1'f32,2,-3,4])

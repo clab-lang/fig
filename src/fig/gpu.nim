@@ -12,6 +12,7 @@ type
     p: pointer
     resources: int
     recording: bool
+    submitted: bool
   GpuBuffer* = ref object of RootObj
     p: pointer
     device: GpuDevice
@@ -106,6 +107,7 @@ proc waitIdle*(d: GpuDevice) =
   ## block until all submitted work finishes
   d.idleRecording()
   ok(idleRaw(d.p), "Wait for GPU")
+  d.submitted = false
 proc close*(d: GpuDevice) =
   ## close the device after all children and active batches are gone
   if d == nil or d.p == nil: return
@@ -216,6 +218,7 @@ proc submit*(b: Batch): Fence =
   b.p = nil
   b.device.recording = false
   let f = checked(submitRaw(p),"Submit GPU batch")
+  b.device.submitted = true
   inc b.device.resources
   Fence(p:f,device:b.device)
 proc wait*(f: Fence) =
@@ -268,10 +271,17 @@ proc dispatch*(b: Batch, k: Kernel, readOnly, readWrite: openArray[GpuBuffer],
     for j in 0..<i:
       if readWrite[j] == buf: problem("Duplicate read-write buffer")
     rw[i] = buf.p
+  when defined(windows):
+    # Separate Vulkan submissions may overlap writes on Windows software drivers.
+    # Keep passes in a batch asynchronous, but finish earlier submissions first.
+    if b.device.submitted and b.device.backend() == "vulkan":
+      ok(idleRaw(b.device.p), "Wait for prior Vulkan submissions")
+      b.device.submitted = false
   ok(dispatchRaw(b.p,k.p,addr ro[0],readOnly.len.uint32,addr rw[0],readWrite.len.uint32,
                  groups[0].uint32,groups[1].uint32,groups[2].uint32),"Record compute pass")
 proc dispatch*(k: Kernel, readOnly, readWrite: openArray[GpuBuffer], groups: array[3,int]) =
-  ## submit without waiting, then use a read or an explicit fence to check completion
+  ## submit work, then use a read or fence to check completion. Windows Vulkan
+  ## may wait for earlier submissions before recording this dispatch.
   if k == nil: problem("Invalid compute pipeline")
   let batch = k.device.beginBatch()
   try:
@@ -318,6 +328,7 @@ proc buffer*[T](d: GpuDevice, data: openArray[T]): Buffer[T] =
 
 proc readAsync*[T](b: Buffer[T], offset = 0, count = -1): Readback[T] =
   ## queue a download and keep the ticket until the results are ready
+  ## Windows Vulkan may wait for prior submissions before queueing the copy.
   if b == nil or b.p == nil: problem("GPU buffer is closed")
   if offset < 0 or offset >= b.count: problem("Readback offset out of bounds")
   let n = if count == -1: b.count-offset else: count
@@ -326,6 +337,11 @@ proc readAsync*[T](b: Buffer[T], offset = 0, count = -1): Readback[T] =
   let off = offset*sizeof(T)
   if off mod 4 != 0: problem("Readback offset must be 4-byte aligned")
   b.device.idleRecording()
+  when defined(windows):
+    # Windows Vulkan can overlap writes from earlier submissions with the copy.
+    # SDL guarantees submission start order, so finish those writes before download.
+    if b.device.submitted and b.device.backend() == "vulkan":
+      b.device.waitIdle()
   let p = checked(transferRaw(b.device.p,bytes,true),"Create download transfer")
   inc b.device.resources
   let t = TransferBuffer(p:p,device:b.device,bytes:bytes.int)
@@ -385,7 +401,8 @@ proc dispatch*[A: GpuBuffer, B: GpuBuffer](batch: Batch, k: Kernel,
   batch.dispatch(k, ro.toOpenArray(0,readOnly.len-1), rw.toOpenArray(0,readWrite.len-1), groups)
 proc dispatch*[A: GpuBuffer, B: GpuBuffer](k: Kernel,
     readOnly: openArray[A], readWrite: openArray[B], groups: array[3,int]) =
-  ## submit without waiting, then use a read or an explicit fence to check completion
+  ## submit work, then use a read or fence to check completion. Windows Vulkan
+  ## may wait for earlier submissions before recording this dispatch.
   if k == nil: problem("Invalid compute pipeline")
   let batch = k.device.beginBatch()
   try:
