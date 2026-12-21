@@ -6,7 +6,7 @@ A little library for big ideas. Fig is a native 2D development library for Nim, 
 
 ## Quick start
 
-Install Nim 2, a C compiler, SDL3 and SDL3_ttf development libraries. On Linux, check them with `pkg-config --modversion sdl3 sdl3-ttf`. Linux is verified. Windows and macOS still need platform verification.
+Install Nim 2, a C compiler, SDL3 and SDL3_ttf development libraries. On Linux, check them with `pkg-config --modversion sdl3 sdl3-ttf`. Linux and Windows VM testing are documented in the [Windows report](WINDOWS_COMPATIBILITY.md). See the [macOS notes](MACOS_COMPATIBILITY.md) for native verification scope.
 
 From this repository, run `nimble install`. Save this as `hello.nim` and run `nim c -d:release -r hello.nim`.
 

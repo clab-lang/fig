@@ -10,6 +10,6 @@ See [SDL logical presentation](https://wiki.libsdl.org/SDL3/SDL_SetRenderLogical
 
 Linux passed 85 tests with GPU tests enabled. The three new logical presentation tests also passed with AddressSanitizer and leak detection using SDL's dummy video driver. Offscreen OpenGL reported 384 bytes of leaks in unknown native modules during a separate sanitizer run. A resized offscreen OpenGL readback did not match the expected texture position. The deterministic pixel tests use SDL's software renderer.
 
-The macOS dependency branch passed Nim checks with simulated Homebrew discovery on Linux. Native macOS compilation, Retina rendering, physical input, Metal and Windows remain unverified. The macOS workflow is configured for native smoke tests and has not run on a hosted runner.
+The macOS dependency branch passed Nim checks with simulated Homebrew discovery on Linux. The automated runs above did not cover native macOS compilation, Retina rendering, physical input or Metal. The user reported running Eden successfully on Apple Silicon after the compatibility changes. Windows VM results are in [the Windows report](WINDOWS_COMPATIBILITY.md). The macOS workflow is configured for native smoke tests and has not run on a hosted runner.
 
 On an Apple Silicon Mac, run `nim c --path:src -r tests/dpi.nim` and `nim c --path:src -r tests/simple_api.nim` from the checkout. Then verify a visible game on Retina and external displays, including resizing, text, textures and UI dragging.

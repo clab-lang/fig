@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1 · local release candidate
+
+- Discover SDL3 and SDL3_ttf automatically on macOS and align logical drawing with pointer coordinates on HiDPI displays.
+- Synchronize Windows Vulkan compute submissions and readbacks to prevent incorrect results under repeated workloads.
+- Add Windows display, lifecycle and SDL handle diagnostics. Document the SDL 3.4.22 hotplug event leak.
+- Verify native Windows installation, virtual audio, software Vulkan, display scaling and examples.
+- Make compute example cleanup safe if a later allocation or shader load fails.
+
 ## 0.4.0 · local candidate
 
 - Use controls directly inside a game or keep an explicit UI context.

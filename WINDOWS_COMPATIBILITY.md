@@ -1,5 +1,20 @@
 # Windows compatibility verification
 
+## Fig 0.4.1 final rerun
+
+| Check | Result |
+| --- | --- |
+| Windows 11 VM full suite, software Vulkan, Windows video and WASAPI | PASS, 88 checks |
+| Linux full suite, GPU enabled | PASS, 87 checks |
+| Clean local 0.4.1 installation | PASS | Fresh Windows source directory and isolated Nimble home installed 0.4.1; a separate consumer compiled and ran. Linux isolated installation also succeeded. |
+| Strict Windows handle regression, stock SDL 3.4.22 | FAIL, 50 additional handles over 50 cycles |
+| Strict Windows handle regression, isolated corrected SDL | PASS, zero growth |
+| Physical GPU performance | UNVERIFIED |
+| Physical audio output | UNVERIFIED |
+| Alternate physical display resolutions | UNVERIFIED |
+
+The handle failure originates in SDL cleanup. The isolated SDL correction is described in [the diagnosis](SDL_WINDOWS_HANDLES.md) and is not bundled with Fig. The default suite excludes the opt-in strict handle test. The display scaling checks below used the virtual display.
+
 ## Scope and environment
 
 Tested the working checkout based on `ccd8064` on Windows 11 x64 in the existing QEMU/KVM VM. The guest used Nim 2.4.4, GCC and SDL3/SDL3_ttf from MSYS2 UCRT64. Windows reported Microsoft Basic Display Adapter and an emulated High Definition Audio Device.
@@ -27,7 +42,7 @@ GPU tests used Mesa 26.3.2 lavapipe through the Vulkan loader. This is CPU softw
 
 Windows Vulkan compute failed under repeated submissions. Waiting only before readback did not reliably fix it. Waiting for prior submissions before recording a new compute dispatch, and before a download, passed the stress test and the new snapshot regression. Multiple passes in a single batch can still be recorded together. This is a conservative Windows Vulkan workaround. It can reduce throughput and can make `readAsync` wait for earlier work. The exact division of responsibility between SDL, the software driver and synchronization in Fig remains unproven.
 
-The new window test checks resize/fullscreen state and logical dimensions. The Windows lifecycle test repeats initialization, window/texture creation and audio voices and prints process metrics. A raw SDL-only diagnostic reproduced a handle increase without Fig. In 100 cycles, raw SDL gamepad initialization grew from 220 to 319 handles, and Fig headless initialization showed the same change. Raw SDL events-only and zero-flag cycles remained at 143 handles. A raw video probe also grew by 99 handles. This points to SDL or its Windows dependencies. It is still an unresolved resource-growth issue for repeated in-process sessions. Separate process exits release their OS resources.
+The new window test checks resize/fullscreen state and logical dimensions. The Windows lifecycle test repeats initialization, window/texture creation and audio voices and prints process metrics. A raw SDL-only diagnostic reproduced a handle increase without Fig. In 100 cycles, raw SDL gamepad initialization grew from 220 to 319 handles, and Fig headless initialization showed the same change. Raw SDL events-only and zero-flag cycles remained at 143 handles. A raw video probe also grew by 99 handles. This points to SDL or its Windows dependencies. A subsequent standalone SDL source build isolated the missing CloseHandle in SDL 3.4.22. An isolated corrected SDL build eliminated the growth. See [the detailed diagnosis](SDL_WINDOWS_HANDLES.md). Separate process exits release their OS resources.
 
 The compute example now registers cleanup immediately after each allocation so a failed shader load does not obscure the original error with a device-close error.
 
@@ -54,6 +69,6 @@ nim c -r --path:src tools/windows_display_modes.nim
 
 The test script defaults to dummy video and audio. For native Windows display and audio testing, set `SDL_VIDEODRIVER=windows` and `SDL_AUDIODRIVER=wasapi` before running it. The GPU tests need a working Vulkan implementation and the repository's `phase3/shaders` assets. The display-mode diagnostic temporarily changes the guest display mode if an alternate is available and restores it afterward. Run it in a disposable test environment.
 
-The handle probe modes are `none`, `events`, `gamepad`, `video` and `fig`. Its metrics are observations, not a leak-free assertion. Investigate the SDL handle growth with a native Windows handle debugger and repeat on a physical GPU and audio device before a release.
+The handle probe modes are `none`, `events`, `gamepad`, `video` and `fig`. Its metrics are observations, not a leak-free assertion. The strict handle regression and source-level diagnosis are documented in [SDL_WINDOWS_HANDLES.md](SDL_WINDOWS_HANDLES.md). Physical GPU performance, physical audio output and alternate physical display resolutions remain unverified.
 
-No version change, push or publication was performed.
+This historical verification preceded the local 0.4.1 preparation. No push or publication was performed.

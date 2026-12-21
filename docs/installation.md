@@ -29,4 +29,8 @@ Install `nim`, `sdl3` and `sdl3_ttf` with Homebrew. Fig discovers their compiler
 
 Simple games use window points as drawing units. SDL scales the logical canvas to the backing pixels and converts pointer events into the same units. Resizing updates the canvas dimensions. Core applications can call `window.setLogicalSize(w,h)` for a fixed canvas, or `setLogicalSize(0,0)` to disable it. With logical presentation enabled, mouse events use logical coordinates and may fall outside the canvas in letterboxed areas. Captures contain physical pixels of the current viewport.
 
-Native macOS verification is still required. Run `nim c -r tests/dpi.nim` from the checkout, then open a Simple game on a Retina display. Check all four corners, text, texture edges, button clicks and dragging. Move the window between displays of different densities and resize it. Verify the same checks with the GPU showcase if using Metal. The automated tests use synthetic pointer events and a software renderer for pixel checks.
+Native macOS verification should be repeated on the target display. Run `nim c -r tests/dpi.nim` from the checkout, then open a Simple game on a Retina display. Check all four corners, text, texture edges, button clicks and dragging. Move the window between displays of different densities and resize it. Verify the same checks with the GPU showcase if using Metal. The automated tests use synthetic pointer events and a software renderer for pixel checks.
+
+## Windows
+
+Use matching 64-bit Nim, GCC, SDL3 and SDL3_ttf development libraries, for example from MSYS2 UCRT64. Make the UCRT64 bin directory available on PATH so Windows can find the SDL DLLs. See the [Windows verification report](../WINDOWS_COMPATIBILITY.md) for tested configurations. SDL 3.4.22 has a Windows hotplug handle leak during repeated initialization. See the [diagnosis](../SDL_WINDOWS_HANDLES.md) for details and a strict regression test.
