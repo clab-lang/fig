@@ -1,0 +1,27 @@
+name: macOS Apple Silicon
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify native architecture
+        run: |
+          uname -m
+          test "$(uname -m)" = arm64
+          test "$(sysctl -n hw.optional.arm64)" = 1
+      - name: Install dependencies
+        run: brew install nim pkgconf sdl3 sdl3_ttf
+      - name: Verify toolchain
+        run: |
+          nim --version
+          nimble --version
+          pkg-config --modversion sdl3 sdl3-ttf
+          nim --version | grep arm64
+      - run: bash scripts/test.sh
+      - run: bash scripts/examples.sh
+      - run: bash scripts/install-smoke.sh

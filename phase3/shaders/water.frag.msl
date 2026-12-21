@@ -1,0 +1,27 @@
+#include <metal_stdlib>
+#include <simd/simd.h>
+
+using namespace metal;
+
+struct Water
+{
+    float4 params;
+};
+
+struct main0_out
+{
+    float4 color [[color(0)]];
+};
+
+struct main0_in
+{
+    float2 uv [[user(locn0)]];
+};
+
+fragment main0_out main0(main0_in in [[stage_in]], constant Water& _22 [[buffer(0)]])
+{
+    main0_out out = {};
+    float wave = sin((in.uv.x * 24.0) + _22.params.x) * cos((in.uv.y * 17.0) - _22.params.x);
+    out.color = float4(0.0199999995529651641845703125, 0.25 + (wave * _22.params.y), 0.64999997615814208984375 + (wave * _22.params.y), 1.0);
+    return out;
+}

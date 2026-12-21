@@ -1,0 +1,113 @@
+#pragma clang diagnostic ignored "-Wmissing-prototypes"
+
+#include <metal_stdlib>
+#include <simd/simd.h>
+
+using namespace metal;
+
+struct Params
+{
+    float4 p;
+};
+
+struct main0_out
+{
+    float4 color [[color(0)]];
+};
+
+struct main0_in
+{
+    float2 uv [[user(locn0)]];
+};
+
+static inline __attribute__((always_inline))
+float _noise(thread const float2& v)
+{
+    return fract(sin(dot(v, float2(12.98980045318603515625, 78.233001708984375))) * 43758.546875);
+}
+
+fragment main0_out main0(main0_in in [[stage_in]], constant Params& _30 [[buffer(0)]], texture2d<float> source [[texture(0)]], sampler sourceSmplr [[sampler(0)]])
+{
+    main0_out out = {};
+    int mode = int(_30.p.x);
+    float strength = _30.p.y;
+    float time = _30.p.z;
+    float2 pos = in.uv;
+    if (mode == 3)
+    {
+        pos = (floor(in.uv / float2(fast::max(strength, 0.001000000047497451305389404296875))) * fast::max(strength, 0.001000000047497451305389404296875)) + float2(0.5 * fast::max(strength, 0.001000000047497451305389404296875));
+    }
+    if (mode == 4)
+    {
+        pos.x += (sin((in.uv.y * 20.0) + time) * strength);
+    }
+    float4 c = source.sample(sourceSmplr, pos);
+    if (mode == 1)
+    {
+        float4 _107 = c;
+        float3 _114 = float3(dot(_107.xyz, float3(0.2125999927520751953125, 0.715200006961822509765625, 0.072200000286102294921875)));
+        c.x = _114.x;
+        c.y = _114.y;
+        c.z = _114.z;
+    }
+    if (mode == 2)
+    {
+        float4 _133 = c;
+        float3 _135 = _133.xyz * float3(strength, _30.p.z, _30.p.w);
+        c.x = _135.x;
+        c.y = _135.y;
+        c.z = _135.z;
+    }
+    if ((mode == 5) || (mode == 6))
+    {
+        float2 stepSize = float2(1.0) / float2(int2(source.get_width(), source.get_height()));
+        float4 sum = float4(0.0);
+        for (int y = -1; y <= 1; y++)
+        {
+            for (int x = -1; x <= 1; x++)
+            {
+                float4 s = source.sample(sourceSmplr, (pos + ((float2(float(x), float(y)) * stepSize) * fast::max(1.0, strength))));
+                if (mode == 6)
+                {
+                    float4 _199 = s;
+                    float3 _205 = fast::max(_199.xyz - float3(0.60000002384185791015625), float3(0.0));
+                    s.x = _205.x;
+                    s.y = _205.y;
+                    s.z = _205.z;
+                }
+                sum += s;
+            }
+        }
+        if (mode == 5)
+        {
+            c = sum / float4(9.0);
+        }
+        else
+        {
+            float4 _234 = c;
+            float3 _236 = _234.xyz + ((sum.xyz / float3(9.0)) * strength);
+            c.x = _236.x;
+            c.y = _236.y;
+            c.z = _236.z;
+        }
+    }
+    if (mode == 7)
+    {
+        float4 _261 = c;
+        float3 _263 = _261.xyz * fast::clamp(1.0 - ((strength * dot(in.uv - float2(0.5), in.uv - float2(0.5))) * 2.0), 0.0, 1.0);
+        c.x = _263.x;
+        c.y = _263.y;
+        c.z = _263.z;
+    }
+    if (mode == 8)
+    {
+        float2 param = in.uv + float2(time);
+        float4 _285 = c;
+        float3 _287 = _285.xyz + float3((_noise(param) - 0.5) * strength);
+        c.x = _287.x;
+        c.y = _287.y;
+        c.z = _287.z;
+    }
+    out.color = fast::clamp(c, float4(0.0), float4(1.0));
+    return out;
+}

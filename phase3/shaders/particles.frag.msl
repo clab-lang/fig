@@ -1,0 +1,25 @@
+#include <metal_stdlib>
+#include <simd/simd.h>
+
+using namespace metal;
+
+struct main0_out
+{
+    float4 color [[color(0)]];
+};
+
+struct main0_in
+{
+    float2 local [[user(locn0)]];
+};
+
+fragment main0_out main0(main0_in in [[stage_in]])
+{
+    main0_out out = {};
+    if (dot(in.local, in.local) > 1.0)
+    {
+        discard_fragment();
+    }
+    out.color = float4(0.20000000298023223876953125, 0.699999988079071044921875, 1.0, 1.0);
+    return out;
+}

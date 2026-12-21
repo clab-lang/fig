@@ -1,0 +1,52 @@
+#include <metal_stdlib>
+#include <simd/simd.h>
+
+using namespace metal;
+
+struct Params
+{
+    uint4 dims;
+};
+
+struct A
+{
+    float a[1];
+};
+
+struct B
+{
+    float b[1];
+};
+
+struct C
+{
+    float c[1];
+};
+
+constant uint3 gl_WorkGroupSize [[maybe_unused]] = uint3(8u, 8u, 1u);
+
+kernel void main0(constant Params& _25 [[buffer(0)]], device A& _61 [[buffer(1)]], device B& _74 [[buffer(2)]], device C& _92 [[buffer(3)]], uint3 gl_GlobalInvocationID [[thread_position_in_grid]])
+{
+    uint x = gl_GlobalInvocationID.x;
+    uint y = gl_GlobalInvocationID.y;
+    bool _31 = x >= _25.dims.y;
+    bool _39;
+    if (!_31)
+    {
+        _39 = y >= _25.dims.x;
+    }
+    else
+    {
+        _39 = _31;
+    }
+    if (_39)
+    {
+        return;
+    }
+    float sum = 0.0;
+    for (uint k = 0u; k < _25.dims.z; k++)
+    {
+        sum += (_61.a[(y * _25.dims.z) + k] * _74.b[(k * _25.dims.y) + x]);
+    }
+    _92.c[(y * _25.dims.y) + x] = sum;
+}

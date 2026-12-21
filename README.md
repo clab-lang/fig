@@ -6,7 +6,7 @@ A little library for big ideas. Fig is a native 2D development library for Nim, 
 
 ## Quick start
 
-Install Nim 2, a C compiler, SDL3 and SDL3_ttf development libraries. On Linux, check them with `pkg-config --modversion sdl3 sdl3-ttf`. Linux is verified. Windows and macOS still need platform verification.
+Install Nim 2, a C compiler, SDL3 and SDL3_ttf development libraries. On Linux, check them with `pkg-config --modversion sdl3 sdl3-ttf`. See [Apple Silicon macOS setup](docs/macos.md). Windows and Intel macOS remain unverified.
 
 From this repository, run `nimble install`. Save this as `hello.nim` and run `nim c -d:release -r hello.nim`.
 
@@ -61,6 +61,6 @@ The test script uses SDL dummy drivers by default. See [Phase II reproduction](p
 - [Shaders](docs/shaders.md) adds GPU render targets, effects and custom pipelines.
 - [Architecture](docs/gpu_architecture.md) and [shader toolchain](docs/shader_toolchain.md) explain backend and shader requirements.
 
-Run the integrated showcase from the repository root with `nim c --path:src -r examples/phase3/particle_showcase.nim`. It uses SDL 3.4 or later to draw controls and particles in one window. Vulkan with SPIR-V is the tested path. Use `-d:smokeTest` and `SDL_VIDEODRIVER=offscreen` for a headless Linux smoke test.
+Run the integrated showcase from the repository root with `nim c --path:src -r examples/phase3/particle_showcase.nim`. It uses SDL 3.4 or later to draw controls and particles in one window. Linux uses Vulkan with SPIR-V; Apple Silicon uses Metal with MSL sidecars. Use `-d:smokeTest` and `SDL_VIDEODRIVER=offscreen` for a headless Linux smoke test.
 
 See [Phase III results](PHASE_III_REPORT.md) and [reproduction instructions](phase3/README.md).

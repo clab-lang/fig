@@ -22,11 +22,11 @@ proc main() =
 main()
 ```
 
-Run from the repository root with `SDL_VIDEODRIVER=offscreen nim c --path:src -r examples/phase3/vector_add.nim`. The shader binaries are included in the repository. See [shader toolchain](shader_toolchain.md) for rebuilding.
+Run from the repository root with `nim c --path:src -r examples/phase3/vector_add.nim`. Linux headless runs can use `SDL_VIDEODRIVER=offscreen`. The shader binaries are included in the repository. See [shader toolchain](shader_toolchain.md) for rebuilding.
 
 ## Devices and ownership
 
-`initGpu(driver="", format=spirv, debug=false)` chooses an available SDL backend. A driver such as `"vulkan"` requests that backend. `backend()`, `deviceName()` and `supports(format)` report the selected device. SDL does not expose portable physical-adapter selection. `gpuDrivers()` lists compiled backends, and `supportsDriver(name, format)` probes runtime support. These do not enumerate physical adapters. Device creation and invalid bindings raise `GpuError`.
+`initGpu(driver="", format=defaultGpuFormat, debug=false)` chooses an available SDL backend. A driver such as `"vulkan"` requests that backend. `backend()`, `deviceName()` and `supports(format)` report the selected device. SDL does not expose portable physical-adapter selection. `gpuDrivers()` lists compiled backends, and `supportsDriver(name, format)` probes runtime support. These do not enumerate physical adapters. Device creation and invalid bindings raise `GpuError`.
 
 Close buffers, kernels, transfers, fences and readback tickets before closing the device. Closing a device with live children raises an error. Use `defer` or `try/finally`. Close the device before shutting down a surrounding Fig session. GPU command recording is limited to one batch per device. Close or submit each batch even on exceptions.
 

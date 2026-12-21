@@ -1,0 +1,69 @@
+// fig-size-uniform 1
+#include <metal_stdlib>
+#include <simd/simd.h>
+
+using namespace metal;
+
+struct B
+{
+    float4 nextState[1];
+};
+
+struct A
+{
+    float4 state[1];
+};
+
+struct Params
+{
+    float4 params;
+};
+
+constant uint3 gl_WorkGroupSize [[maybe_unused]] = uint3(64u, 1u, 1u);
+
+kernel void main0(constant uint* spvBufferSizeConstants [[buffer(1)]], constant Params& _48 [[buffer(0)]], device A& _37 [[buffer(2)]], device B& _22 [[buffer(3)]], uint3 gl_GlobalInvocationID [[thread_position_in_grid]])
+{
+    constant uint& _22BufferSize = spvBufferSizeConstants[2];
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= uint(int((_22BufferSize - 0) / 16)))
+    {
+        return;
+    }
+    float4 s = _37.state[i];
+    float4 _44 = s;
+    float4 _53 = s;
+    float2 _55 = _53.xy + (_44.zw * _48.params.x);
+    s.x = _55.x;
+    s.y = _55.y;
+    bool _65 = s.x < 0.0;
+    bool _74;
+    if (!_65)
+    {
+        _74 = s.x > _48.params.y;
+    }
+    else
+    {
+        _74 = _65;
+    }
+    if (_74)
+    {
+        s.x = fast::clamp(s.x, 0.0, _48.params.y);
+        s.z = -s.z;
+    }
+    bool _90 = s.y < 0.0;
+    bool _99;
+    if (!_90)
+    {
+        _99 = s.y > _48.params.z;
+    }
+    else
+    {
+        _99 = _90;
+    }
+    if (_99)
+    {
+        s.y = fast::clamp(s.y, 0.0, _48.params.z);
+        s.w = -s.w;
+    }
+    _22.nextState[i] = s;
+}

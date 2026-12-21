@@ -1,0 +1,27 @@
+#include <metal_stdlib>
+#include <simd/simd.h>
+
+using namespace metal;
+
+struct Params
+{
+    uint4 dims;
+};
+
+struct Output
+{
+    uint values[1];
+};
+
+constant uint3 gl_WorkGroupSize [[maybe_unused]] = uint3(2u);
+
+kernel void main0(constant Params& _17 [[buffer(0)]], device Output& _54 [[buffer(1)]], uint3 gl_GlobalInvocationID [[thread_position_in_grid]])
+{
+    uint3 p = gl_GlobalInvocationID;
+    if (any(p >= _17.dims.xyz))
+    {
+        return;
+    }
+    uint i = (((p.z * _17.dims.y) + p.y) * _17.dims.x) + p.x;
+    _54.values[i] = i;
+}

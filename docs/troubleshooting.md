@@ -26,7 +26,7 @@ Renderer support varies. Leave VSync disabled and use a FrameClock limiter if th
 
 ## GPU creation fails
 
-Check `pkg-config --modversion sdl3`. The shared window requires SDL 3.4 or newer. Check Vulkan availability and start from the checkout when using sample shader paths. Linux headless GPU tests need `SDL_VIDEODRIVER=offscreen`. The dummy video driver cannot create this device. Fig reports failures without selecting a CPU implementation.
+Check `pkg-config --modversion sdl3`. The shared window requires SDL 3.4 or newer. On Apple Silicon, check Metal availability and the MSL sidecars. On Linux, check Vulkan availability and start from the checkout when using sample shader paths. Linux headless GPU tests need `SDL_VIDEODRIVER=offscreen`. The dummy video driver cannot create this device. Fig reports failures without selecting a CPU implementation.
 
 ## The texture belongs to another device
 

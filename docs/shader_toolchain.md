@@ -1,6 +1,6 @@
 # Shader toolchain
 
-The included GLSL sources and compiled SPIR-V fixtures live in `phase3/shaders`. Examples run from the repository root without a compiler. Linux Vulkan is the tested path.
+The included GLSL sources and compiled SPIR-V fixtures live in `phase3/shaders`. Examples run from the repository root without a compiler. Linux uses Vulkan. Apple Silicon uses the MSL sidecars described in [macOS setup](macos.md).
 
 ## Rebuild
 
@@ -22,7 +22,7 @@ For graphics SPIR-V, vertex resources use sets 0 and 1, and fragment resources u
 
 Compiler and validator errors are printed directly and cause the script to fail. Check that shader resource counts and local dimensions match the host code. Check device support and backend with `supports` and `backend`. Enable `initGpu(debug=true)` for SDL validation where available.
 
-Fig does not compile shaders at runtime or infer uniform names. SDL_shadercross can be used separately to produce other backend formats, but this project's graphics path currently accepts SPIR-V only. Compute accepts explicit SDL-supported formats when supplied by the caller.
+Fig does not compile shaders at runtime or infer uniform names. SDL_shadercross can be used separately to produce other backend formats, but the graphics API also accepts explicit MSL and other SDL-supported formats. Compute accepts explicit SDL-supported formats when supplied by the caller.
 
 ## Minimal shader check
 
@@ -42,4 +42,4 @@ proc main() =
 main()
 ~~~
 
-Close the pipeline before its device. Invalid binaries or unsupported formats raise `GpuError`. Pipeline creation is expensive, so reuse it. The bundled SPIR-V path was verified with Vulkan on Linux. Other backends require their own compatible shader binaries and validation.
+Close the pipeline before its device. Invalid binaries or unsupported formats raise `GpuError`. Pipeline creation is expensive, so reuse it. The bundled SPIR-V path was verified with Vulkan on Linux. Metal uses MSL source or metallib. Other backends require their own compatible shader binaries and validation.

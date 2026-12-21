@@ -12,10 +12,14 @@ proc near(a,b: float32): bool = abs(a-b) <= 0.0001'f32*max(1'f32,abs(b))
 
 suite "GPU compute on SDL":
   test "vectors, scaling, activation, repeated passes and asynchronous reads":
-    let d = initGpu(driver="vulkan")
+    let d = initGpu()
     defer: d.close()
-    check d.backend() == "vulkan"
-    check d.supports(spirv)
+    when defined(macosx):
+      check d.backend() == "metal"
+      check d.supports(metalSource)
+    else:
+      check d.backend() == "vulkan"
+      check d.supports(spirv)
     let add = d.kernel("add",2,1)
     defer: add.close()
     let scale = d.kernel("scale",1,1,uniforms=1)
@@ -187,8 +191,12 @@ suite "GPU compute on SDL":
   test "three dimensional dispatch with partial groups":
     let d = initGpu()
     defer: d.close()
-    check "vulkan" in gpuDrivers()
-    check supportsDriver("vulkan")
+    when defined(macosx):
+      check "metal" in gpuDrivers()
+      check supportsDriver("metal",metalSource)
+    else:
+      check "vulkan" in gpuDrivers()
+      check supportsDriver("vulkan")
     let k = d.kernel("volume",0,1,[2,2,2],1)
     defer: k.close()
     let output = buffer[uint32](d,5*3*4)

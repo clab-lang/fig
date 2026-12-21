@@ -1,4 +1,11 @@
 ## private SDL3 bindings. public modules own the native handles.
+when defined(macosx):
+  import std/strutils
+  # Homebrew's prefix is outside the default compiler search paths.
+  const sdlCFlags = staticExec("pkg-config --cflags-only-I sdl3 sdl3-ttf").strip()
+  const sdlLibFlags = staticExec("pkg-config --libs-only-L sdl3 sdl3-ttf").strip()
+  {.passC: sdlCFlags.}
+  {.passL: sdlLibFlags.}
 {.passC: "-DSDL_MAIN_HANDLED".}
 {.passL: "-lSDL3".}
 const sdl* = "<SDL3/SDL.h>"
@@ -51,6 +58,12 @@ proc vsync*(r: pointer,n: cint): bool {.importc: "SDL_SetRenderVSync", header: s
 proc windowId*(w: pointer): uint32 {.importc: "SDL_GetWindowID", header: sdl.}
 proc windowSize*(w: pointer,x,y: ptr cint): bool {.importc: "SDL_GetWindowSize", header: sdl.}
 proc pixelSize*(w: pointer,x,y: ptr cint): bool {.importc: "SDL_GetWindowSizeInPixels", header: sdl.}
+proc pixelDensity*(w: pointer): cfloat {.importc: "SDL_GetWindowPixelDensity", header: sdl.}
+proc renderScale*(r: pointer,x,y: cfloat): bool {.importc: "SDL_SetRenderScale", header: sdl.}
+proc fromWindow*(r: pointer,x,y: cfloat,rx,ry: ptr cfloat): bool
+  {.importc: "SDL_RenderCoordinatesFromWindow", header: sdl.}
+proc toWindow*(r: pointer,x,y: cfloat,rx,ry: ptr cfloat): bool
+  {.importc: "SDL_RenderCoordinatesToWindow", header: sdl.}
 proc textureAlpha*(t: pointer,a: uint8): bool {.importc: "SDL_SetTextureAlphaMod", header: sdl.}
 proc textureColor*(t: pointer,r,g,b: uint8): bool {.importc: "SDL_SetTextureColorMod", header: sdl.}
 proc renderRect*(r: pointer,a: Rect): bool {.importc: "fig_render_rect", header: bridge.}

@@ -1,0 +1,432 @@
+[
+  {
+    "layer": "",
+    "mode": "gpu_compute",
+    "n": 1000,
+    "median_ms": 0.207083,
+    "p95_ms": 0.640584,
+    "peak_kib": 64640,
+    "backend": "metal",
+    "cpu_ms_per_frame": null
+  },
+  {
+    "layer": "",
+    "mode": "gpu_compute",
+    "n": 10000,
+    "median_ms": 0.300083,
+    "p95_ms": 1.190208,
+    "peak_kib": 64656,
+    "backend": "metal",
+    "cpu_ms_per_frame": null
+  },
+  {
+    "layer": "",
+    "mode": "gpu_compute",
+    "n": 100000,
+    "median_ms": 0.315583,
+    "p95_ms": 1.383375,
+    "peak_kib": 65216,
+    "backend": "metal",
+    "cpu_ms_per_frame": null
+  },
+  {
+    "layer": "",
+    "mode": "gpu_compute",
+    "n": 1000000,
+    "median_ms": 0.789083,
+    "p95_ms": 2.724167,
+    "peak_kib": 72224,
+    "backend": "metal",
+    "cpu_ms_per_frame": null
+  },
+  {
+    "layer": "",
+    "mode": "ui",
+    "n": 10,
+    "median_ms": 1.3996250000000001,
+    "p95_ms": 16.789125,
+    "peak_kib": 93392,
+    "backend": "metal",
+    "cpu_ms_per_frame": null
+  },
+  {
+    "layer": "",
+    "mode": "ui",
+    "n": 100,
+    "median_ms": 2.118917,
+    "p95_ms": 16.028750000000002,
+    "peak_kib": 98976,
+    "backend": "metal",
+    "cpu_ms_per_frame": null
+  },
+  {
+    "layer": "",
+    "mode": "ui",
+    "n": 1000,
+    "median_ms": 20.271542,
+    "p95_ms": 22.523125,
+    "peak_kib": 142304,
+    "backend": "metal",
+    "cpu_ms_per_frame": null
+  },
+  {
+    "layer": "core",
+    "mode": "batch",
+    "n": 100,
+    "median_ms": 7.743103999999946,
+    "p95_ms": 17.36633300000001,
+    "peak_kib": 89680,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.6317833333333335
+  },
+  {
+    "layer": "core",
+    "mode": "batch",
+    "n": 1000,
+    "median_ms": 8.16620799999998,
+    "p95_ms": 17.05191700000008,
+    "peak_kib": 90640,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.7678583333333335
+  },
+  {
+    "layer": "core",
+    "mode": "batch",
+    "n": 10000,
+    "median_ms": 7.980645999999981,
+    "p95_ms": 16.511416000000057,
+    "peak_kib": 96720,
+    "backend": "metal",
+    "cpu_ms_per_frame": 1.6127916666666668
+  },
+  {
+    "layer": "core",
+    "mode": "circle",
+    "n": 100,
+    "median_ms": 8.02845850000003,
+    "p95_ms": 17.200707999999953,
+    "peak_kib": 90320,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.8520333333333333
+  },
+  {
+    "layer": "core",
+    "mode": "circle",
+    "n": 1000,
+    "median_ms": 8.307020499999984,
+    "p95_ms": 15.888915999999975,
+    "peak_kib": 95504,
+    "backend": "metal",
+    "cpu_ms_per_frame": 2.049366666666667
+  },
+  {
+    "layer": "core",
+    "mode": "circle",
+    "n": 10000,
+    "median_ms": 9.330000000000005,
+    "p95_ms": 9.854833999999979,
+    "peak_kib": 138016,
+    "backend": "metal",
+    "cpu_ms_per_frame": 9.812191666666667
+  },
+  {
+    "layer": "core",
+    "mode": "empty",
+    "n": 1000,
+    "median_ms": 8.181937499999986,
+    "p95_ms": 17.41070899999997,
+    "peak_kib": 89680,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.5687249999999998
+  },
+  {
+    "layer": "core",
+    "mode": "fixed",
+    "n": 1000,
+    "median_ms": 8.032521000000015,
+    "p95_ms": 17.316208999999972,
+    "peak_kib": 89392,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.5283166666666665
+  },
+  {
+    "layer": "core",
+    "mode": "headless",
+    "n": 100,
+    "median_ms": 0.000125000000000125,
+    "p95_ms": 0.00016699999999883475,
+    "peak_kib": 17392,
+    "backend": "headless",
+    "cpu_ms_per_frame": 0.0037083333333333413
+  },
+  {
+    "layer": "core",
+    "mode": "headless",
+    "n": 1000,
+    "median_ms": 0.001332999999999196,
+    "p95_ms": 0.0013750000000013751,
+    "peak_kib": 17344,
+    "backend": "headless",
+    "cpu_ms_per_frame": 0.004491666666666648
+  },
+  {
+    "layer": "core",
+    "mode": "headless",
+    "n": 10000,
+    "median_ms": 0.013124999999999248,
+    "p95_ms": 0.013292000000001553,
+    "peak_kib": 17584,
+    "backend": "headless",
+    "cpu_ms_per_frame": 0.01732499999999998
+  },
+  {
+    "layer": "core",
+    "mode": "rect",
+    "n": 100,
+    "median_ms": 7.6406250000000115,
+    "p95_ms": 17.270000000000007,
+    "peak_kib": 89568,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.6604083333333332
+  },
+  {
+    "layer": "core",
+    "mode": "rect",
+    "n": 1000,
+    "median_ms": 7.964104500000014,
+    "p95_ms": 16.911250000000155,
+    "peak_kib": 90864,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.9152666666666668
+  },
+  {
+    "layer": "core",
+    "mode": "rect",
+    "n": 10000,
+    "median_ms": 8.791103999999994,
+    "p95_ms": 15.612458999999967,
+    "peak_kib": 97776,
+    "backend": "metal",
+    "cpu_ms_per_frame": 2.2549
+  },
+  {
+    "layer": "core",
+    "mode": "text",
+    "n": 1000,
+    "median_ms": 6.944541499999985,
+    "p95_ms": 16.99704099999999,
+    "peak_kib": 92352,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.8761666666666668
+  },
+  {
+    "layer": "core",
+    "mode": "texture",
+    "n": 100,
+    "median_ms": 7.6621039999999745,
+    "p95_ms": 17.014042000000007,
+    "peak_kib": 90032,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.6932666666666666
+  },
+  {
+    "layer": "core",
+    "mode": "texture",
+    "n": 1000,
+    "median_ms": 8.254270499999993,
+    "p95_ms": 17.103208999999953,
+    "peak_kib": 91376,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.8124666666666669
+  },
+  {
+    "layer": "core",
+    "mode": "texture",
+    "n": 10000,
+    "median_ms": 7.27468800000003,
+    "p95_ms": 15.68995800000006,
+    "peak_kib": 98640,
+    "backend": "metal",
+    "cpu_ms_per_frame": 2.2142749999999998
+  },
+  {
+    "layer": "simple",
+    "mode": "batch",
+    "n": 100,
+    "median_ms": 4.860853999999998,
+    "p95_ms": 17.40904199999993,
+    "peak_kib": 89808,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.5845833333333332
+  },
+  {
+    "layer": "simple",
+    "mode": "batch",
+    "n": 1000,
+    "median_ms": 3.454666500000009,
+    "p95_ms": 17.261416999999945,
+    "peak_kib": 90720,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.7452083333333331
+  },
+  {
+    "layer": "simple",
+    "mode": "batch",
+    "n": 10000,
+    "median_ms": 3.4675624999999934,
+    "p95_ms": 16.748458999999993,
+    "peak_kib": 96752,
+    "backend": "metal",
+    "cpu_ms_per_frame": 1.5551083333333335
+  },
+  {
+    "layer": "simple",
+    "mode": "circle",
+    "n": 100,
+    "median_ms": 2.817979499999984,
+    "p95_ms": 17.110457999999994,
+    "peak_kib": 90560,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.7795166666666667
+  },
+  {
+    "layer": "simple",
+    "mode": "circle",
+    "n": 1000,
+    "median_ms": 4.108687499999986,
+    "p95_ms": 15.889500000000002,
+    "peak_kib": 96784,
+    "backend": "metal",
+    "cpu_ms_per_frame": 1.9695916666666669
+  },
+  {
+    "layer": "simple",
+    "mode": "circle",
+    "n": 10000,
+    "median_ms": 9.69658299999998,
+    "p95_ms": 10.186333000000047,
+    "peak_kib": 137360,
+    "backend": "metal",
+    "cpu_ms_per_frame": 10.149008333333336
+  },
+  {
+    "layer": "simple",
+    "mode": "empty",
+    "n": 1000,
+    "median_ms": 3.6463749999999795,
+    "p95_ms": 17.381042000000015,
+    "peak_kib": 89584,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.5267166666666665
+  },
+  {
+    "layer": "simple",
+    "mode": "fixed",
+    "n": 1000,
+    "median_ms": 3.6035415000000013,
+    "p95_ms": 17.262667000000008,
+    "peak_kib": 89408,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.5382333333333335
+  },
+  {
+    "layer": "simple",
+    "mode": "headless",
+    "n": 100,
+    "median_ms": 0.000125000000000125,
+    "p95_ms": 0.00016700000000056947,
+    "peak_kib": 17264,
+    "backend": "headless",
+    "cpu_ms_per_frame": 0.0034666666666666643
+  },
+  {
+    "layer": "simple",
+    "mode": "headless",
+    "n": 1000,
+    "median_ms": 0.001332999999999196,
+    "p95_ms": 0.001334000000002139,
+    "peak_kib": 17344,
+    "backend": "headless",
+    "cpu_ms_per_frame": 0.005158333333333317
+  },
+  {
+    "layer": "simple",
+    "mode": "headless",
+    "n": 10000,
+    "median_ms": 0.013124999999999248,
+    "p95_ms": 0.013499999999999623,
+    "peak_kib": 17536,
+    "backend": "headless",
+    "cpu_ms_per_frame": 0.019324999999999985
+  },
+  {
+    "layer": "simple",
+    "mode": "rect",
+    "n": 100,
+    "median_ms": 4.918625000000009,
+    "p95_ms": 17.54358299999992,
+    "peak_kib": 89680,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.6134083333333332
+  },
+  {
+    "layer": "simple",
+    "mode": "rect",
+    "n": 1000,
+    "median_ms": 3.69310400000003,
+    "p95_ms": 17.028540999999954,
+    "peak_kib": 90688,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.9645500000000001
+  },
+  {
+    "layer": "simple",
+    "mode": "rect",
+    "n": 10000,
+    "median_ms": 4.035083499999981,
+    "p95_ms": 15.231916999999928,
+    "peak_kib": 96256,
+    "backend": "metal",
+    "cpu_ms_per_frame": 2.3867333333333334
+  },
+  {
+    "layer": "simple",
+    "mode": "text",
+    "n": 1000,
+    "median_ms": 3.9741875000000038,
+    "p95_ms": 16.92687500000001,
+    "peak_kib": 94080,
+    "backend": "metal",
+    "cpu_ms_per_frame": 1.0363833333333334
+  },
+  {
+    "layer": "simple",
+    "mode": "texture",
+    "n": 100,
+    "median_ms": 3.4294165000000048,
+    "p95_ms": 17.267708000000106,
+    "peak_kib": 89968,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.6965416666666666
+  },
+  {
+    "layer": "simple",
+    "mode": "texture",
+    "n": 1000,
+    "median_ms": 4.500062500000041,
+    "p95_ms": 16.99120799999998,
+    "peak_kib": 90768,
+    "backend": "metal",
+    "cpu_ms_per_frame": 0.9151166666666668
+  },
+  {
+    "layer": "simple",
+    "mode": "texture",
+    "n": 10000,
+    "median_ms": 3.9045414999999695,
+    "p95_ms": 15.414416999999903,
+    "peak_kib": 100256,
+    "backend": "metal",
+    "cpu_ms_per_frame": 2.3931750000000003
+  }
+]

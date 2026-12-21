@@ -1,5 +1,5 @@
 ## optional SDL GPU compute API. all sizes and offsets at the native boundary are bytes.
-import std/[os, sets, typetraits]
+import std/[os, sets, typetraits, strutils]
 import ./[core, native]
 const gpuDir = currentSourcePath().parentDir
 {.passC: "-I\"" & gpuDir & "\"".}
@@ -7,7 +7,7 @@ const gpuDir = currentSourcePath().parentDir
 const hdr = "gpu_bridge.h"
 type
   GpuError* = object of FigError
-  ShaderFormat* = enum spirv, dxil, metalLib
+  ShaderFormat* = enum spirv, dxil, metalLib, metalSource
   GpuDevice* = ref object
     p: pointer
     resources: int
@@ -22,6 +22,7 @@ type
     p: pointer
     device: GpuDevice
     ro, rw, uniforms: int
+    sizeUniform: bool
     local: array[3, int]
   TransferBuffer* = ref object
     p: pointer
@@ -80,6 +81,8 @@ proc fmt(f: ShaderFormat): uint32 =
   of spirv: 2
   of dxil: 8
   of metalLib: 32
+  of metalSource: 16
+proc shaderFormatFlag*(format: ShaderFormat): uint32 = fmt(format)
 proc valid(d: GpuDevice) =
   if d == nil or d.p == nil: problem("GPU device is closed")
 proc idleRecording(d: GpuDevice) =
@@ -90,7 +93,12 @@ proc checkedSize(n: int): uint32 =
     problem("GPU byte size must be positive, 4-byte aligned and fit uint32")
   n.uint32
 
-proc initGpu*(driver = "", format = spirv, debug = false): GpuDevice =
+when defined(macosx):
+  const defaultGpuFormat* = metalSource
+else:
+  const defaultGpuFormat* = spirv
+
+proc initGpu*(driver = "", format = defaultGpuFormat, debug = false): GpuDevice =
   ## requires SDL video initialization internally. no window is created.
   let p = checked(nativeDevice(if driver.len == 0: nil else: driver.cstring, fmt(format), debug), "Create GPU device")
   GpuDevice(p:p)
@@ -176,16 +184,24 @@ proc computeShader*(d: GpuDevice, code: string, readOnly, readWrite: int,
   if (d.shaderFormats() and fmt(format)) == 0: problem("Shader format unsupported by device")
   if format == spirv and (code.len < 20 or code.len mod 4 != 0 or code[0..3] != "\x03\x02\x23\x07"):
     problem("Invalid SPIR-V header")
+  let sizeUniform = format == metalSource and code.startsWith("// fig-size-uniform " & $uniforms & "\n")
+  if sizeUniform and (uniforms >= 4 or readOnly+readWrite+uniforms > 32): problem("Invalid Metal size uniform layout")
+  let nativeUniforms = uniforms + ord(sizeUniform)
   let p = checked(kernelRaw(d.p,unsafeAddr code[0],code.len.csize_t,entry.cstring,fmt(format),
-    readOnly.uint32,readWrite.uint32,uniforms.uint32,local[0].uint32,local[1].uint32,local[2].uint32),
+    readOnly.uint32,readWrite.uint32,nativeUniforms.uint32,local[0].uint32,local[1].uint32,local[2].uint32),
     "Create compute pipeline")
   inc d.resources
-  Kernel(p:p,device:d,ro:readOnly,rw:readWrite,uniforms:uniforms,local:local)
+  Kernel(p:p,device:d,ro:readOnly,rw:readWrite,uniforms:uniforms,local:local,sizeUniform:sizeUniform)
 proc loadComputeShader*(d: GpuDevice, path: string, readOnly, readWrite: int,
                          local: array[3,int] = [64,1,1], uniforms = 0,
                          entry = "main", format = spirv): Kernel =
   ## read a compiled kernel from disk and create its pipeline
-  d.computeShader(readFile(path),readOnly,readWrite,local,uniforms,entry,format)
+  if format == spirv and (d.shaderFormats() and fmt(spirv)) == 0 and (d.shaderFormats() and fmt(metalSource)) != 0:
+    let metalPath = path.changeFileExt("msl")
+    if not fileExists(metalPath): problem("Metal shader sidecar missing: " & metalPath)
+    d.computeShader(readFile(metalPath),readOnly,readWrite,local,uniforms,"main0",metalSource)
+  else:
+    d.computeShader(readFile(path),readOnly,readWrite,local,uniforms,entry,format)
 proc close*(k: Kernel) =
   ## release the compute pipeline outside an active recording
   if k == nil or k.p == nil: return
@@ -268,6 +284,11 @@ proc dispatch*(b: Batch, k: Kernel, readOnly, readWrite: openArray[GpuBuffer],
     for j in 0..<i:
       if readWrite[j] == buf: problem("Duplicate read-write buffer")
     rw[i] = buf.p
+  if k.sizeUniform:
+    var sizes: array[32,uint32]
+    for i, buf in readOnly: sizes[k.uniforms+i] = buf.bytes.uint32
+    for i, buf in readWrite: sizes[k.uniforms+readOnly.len+i] = buf.bytes.uint32
+    uniformRaw(b.p,k.uniforms.uint32,addr sizes,sizeof(sizes).uint32)
   ok(dispatchRaw(b.p,k.p,addr ro[0],readOnly.len.uint32,addr rw[0],readWrite.len.uint32,
                  groups[0].uint32,groups[1].uint32,groups[2].uint32),"Record compute pass")
 proc dispatch*(k: Kernel, readOnly, readWrite: openArray[GpuBuffer], groups: array[3,int]) =
@@ -471,7 +492,7 @@ proc gpuDrivers*(): seq[string] =
     let name = driverAt(i.cint)
     if name != nil: result.add $name
 
-proc supportsDriver*(driver: string, format = spirv): bool =
+proc supportsDriver*(driver: string, format = defaultGpuFormat): bool =
   ## probe runtime support. this temporarily initializes SDL video.
   supportsDriverRaw(fmt(format),if driver.len == 0: nil else: driver.cstring)
 

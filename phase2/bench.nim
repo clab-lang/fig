@@ -71,6 +71,7 @@ if layer == "simple":
   var isGl = false
   gameWithFps(1280,720,"Phase II benchmark",0):
     if frame == 0:
+      window.setVsync(false)
       backend = window.rendererName()
       isGl = backend == "opengl"
       if isGl and glString(0x1F01) != nil: gpu = $glString(0x1F01)

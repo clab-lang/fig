@@ -7,6 +7,9 @@ const hdr = "shader_bridge.h"
 const fullscreenCode = staticRead(shaderDir / "shader_assets" / "fullscreen.vert.spv")
 const effectsCode = staticRead(shaderDir / "shader_assets" / "effects.frag.spv")
 
+const fullscreenMetal = staticRead(shaderDir / "shader_assets" / "fullscreen.vert.msl")
+const effectsMetal = staticRead(shaderDir / "shader_assets" / "effects.frag.msl")
+
 type
   RenderTarget* = ref object
     view: Texture
@@ -37,7 +40,7 @@ type
 proc targetRaw(d: pointer, w,h: uint32): pointer {.importc:"fs_target", header:hdr.}
 proc samplerRaw(d: pointer, linear: bool): pointer {.importc:"fs_sampler", header:hdr.}
 proc shaderRaw(d,code: pointer, size: csize_t, entry: cstring, fragment: bool,
-               samplers,storage,uniforms: uint32): pointer {.importc:"fs_shader", header:hdr.}
+               samplers,storage,uniforms,format: uint32): pointer {.importc:"fs_shader", header:hdr.}
 proc pipelineRaw(d,vs,fs,window: pointer): pointer {.importc:"fs_pipeline", header:hdr.}
 proc releaseShader(d,p: pointer) {.importc:"SDL_ReleaseGPUShader", header:"<SDL3/SDL_gpu.h>".}
 proc releaseTarget(d,p: pointer) {.importc:"SDL_ReleaseGPUTexture", header:"<SDL3/SDL_gpu.h>".}
@@ -132,22 +135,23 @@ proc graphicsPipeline*(d: GpuDevice, vertexCode, fragmentCode: string,
                        samplers = 0, vertexBuffers = 0,
                        vertexUniforms = 0, fragmentUniforms = 0,
                        window: GpuWindow = nil,
-                       vertexEntry = "main", fragmentEntry = "main"): GraphicsPipeline =
+                       vertexEntry = "main", fragmentEntry = "main", format = spirv): GraphicsPipeline =
   ## combine compiled shader stages with their resource layout
   d.requireIdleRecording()
-  if not d.supports(spirv): failShader("Graphics pipelines currently require SPIR-V")
+  if not d.supports(format): failShader("Graphics shader format unsupported by device")
   if samplers notin 0..8 or vertexBuffers notin 0..8 or vertexUniforms notin 0..4 or fragmentUniforms notin 0..4:
     failShader("Invalid graphics binding layout")
   for code in [vertexCode,fragmentCode]:
-    if code.len < 20 or code.len mod 4 != 0 or code[0..3] != "\x03\x02\x23\x07":
+    if code.len == 0: failShader("Empty graphics shader")
+    if format == spirv and (code.len < 20 or code.len mod 4 != 0 or code[0..3] != "\x03\x02\x23\x07"):
       failShader("Invalid SPIR-V shader")
   if window != nil and (window.p == nil or window.device != d): failShader("Invalid GPU window")
   let dev = d.nativeDeviceHandle()
   let vs = checked(shaderRaw(dev,unsafeAddr vertexCode[0],vertexCode.len.csize_t,
-      vertexEntry.cstring,false,0,vertexBuffers.uint32,vertexUniforms.uint32),"Create vertex shader")
+      vertexEntry.cstring,false,0,vertexBuffers.uint32,vertexUniforms.uint32,shaderFormatFlag(format)),"Create vertex shader")
   defer: releaseShader(dev,vs)
   let fs = checked(shaderRaw(dev,unsafeAddr fragmentCode[0],fragmentCode.len.csize_t,
-      fragmentEntry.cstring,true,samplers.uint32,0,fragmentUniforms.uint32),"Create fragment shader")
+      fragmentEntry.cstring,true,samplers.uint32,0,fragmentUniforms.uint32,shaderFormatFlag(format)),"Create fragment shader")
   defer: releaseShader(dev,fs)
   let p = checked(pipelineRaw(dev,vs,fs,if window == nil: nil else: window.p),"Create graphics pipeline")
   d.retainGpuChild()
@@ -159,8 +163,16 @@ proc loadGraphicsPipeline*(d: GpuDevice, vertexPath, fragmentPath: string,
                            vertexUniforms = 0, fragmentUniforms = 0,
                            window: GpuWindow = nil): GraphicsPipeline =
   ## read both shader stages from disk and build a pipeline
-  d.graphicsPipeline(readFile(vertexPath),readFile(fragmentPath),samplers,vertexBuffers,
-                     vertexUniforms,fragmentUniforms,window)
+  if not d.supports(spirv) and d.supports(metalSource):
+    let vertexMetal = vertexPath.changeFileExt("msl")
+    let fragmentMetal = fragmentPath.changeFileExt("msl")
+    if not fileExists(vertexMetal) or not fileExists(fragmentMetal):
+      failShader("Metal shader sidecar missing")
+    d.graphicsPipeline(readFile(vertexMetal),readFile(fragmentMetal),samplers,vertexBuffers,
+      vertexUniforms,fragmentUniforms,window,"main0","main0",metalSource)
+  else:
+    d.graphicsPipeline(readFile(vertexPath),readFile(fragmentPath),samplers,vertexBuffers,
+                       vertexUniforms,fragmentUniforms,window)
 proc close*(p: GraphicsPipeline) =
   ## release compiled stages and unlink the pipeline from its window
   if p == nil or p.p == nil: return
@@ -265,9 +277,16 @@ proc readPixels*(target: RenderTarget): seq[uint8] =
       copyMem(addr result[y*target.w*4],cast[pointer](cast[uint](p)+(y*pitch*4).uint),target.w*4)
   finally: unmapRaw(dev,transfer)
 
+proc builtinPipeline(d: GpuDevice, window: GpuWindow = nil): GraphicsPipeline =
+  if d.supports(spirv):
+    d.graphicsPipeline(fullscreenCode,effectsCode,samplers=1,fragmentUniforms=1,window=window)
+  else:
+    d.graphicsPipeline(fullscreenMetal,effectsMetal,samplers=1,fragmentUniforms=1,window=window,
+      vertexEntry="main0",fragmentEntry="main0",format=metalSource)
+
 proc initEffects*(d: GpuDevice): Effects =
   ## build reusable resources for fullscreen effects
-  let pipe = d.graphicsPipeline(fullscreenCode,effectsCode,samplers=1,fragmentUniforms=1)
+  let pipe = d.builtinPipeline()
   try:
     let s = d.sampler()
     Effects(pipeline:pipe,sampler:s)
@@ -291,7 +310,7 @@ proc effect*(batch: Batch, effects: Effects, source,target: RenderTarget, kind: 
                    fragmentParams=[uniformData(params)])
 proc presentationPipeline*(d: GpuDevice, w: GpuWindow): GraphicsPipeline =
   ## build a pipeline matching the window pixel format
-  d.graphicsPipeline(fullscreenCode,effectsCode,samplers=1,fragmentUniforms=1,window=w)
+  d.builtinPipeline(w)
 
 import ./camera
 proc cameraUniform*(camera: Camera, width,height: int): UniformData =
@@ -313,7 +332,8 @@ proc uploadPixels*(target: RenderTarget, rgba: openArray[uint8]) =
   let d = target.device
   d.requireIdleRecording()
   if rgba.len != target.w*target.h*4: failShader("Pixel data size does not match target")
-  let pitch = ((target.w+63) div 64)*64
+  # SDL's Metal upload path uses the destination width for its row stride.
+  let pitch = if d.backend() == "metal": target.w else: ((target.w+63) div 64)*64
   let bytes = pitch.uint64*target.h.uint64*4
   if bytes > high(uint32).uint64: failShader("Pixel upload is too large")
   let dev = d.nativeDeviceHandle()

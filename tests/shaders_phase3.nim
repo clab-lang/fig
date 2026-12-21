@@ -209,6 +209,11 @@ import fig
 import fig/ui
 from fig/core import isInitialized
 
+proc pixelAtWindow(s: Surface, w: Window, x,y: int): Color =
+  let logical = w.size()
+  let physical = w.pixelSize()
+  s.pixel(x*physical.w div logical.w, y*physical.h div logical.h)
+
 suite "shared renderer":
   test "gpu texture, camera, ui and clip across frames":
     var t: RenderTarget
@@ -231,10 +236,10 @@ suite "shared renderer":
       withClip(rect(120,80,10,15)):
         rectangle(110,70,40,40,Blue)
       let clipped = window.capture()
-      check clipped.pixel(125,85).b == 255
-      check clipped.pixel(115,85).g == 255
+      check clipped.pixelAtWindow(window,125,85).b == 255
+      check clipped.pixelAtWindow(window,115,85).g == 255
       clipped.close()
-      check pixels.pixel(70,90).r == 255 and pixels.pixel(180,90).g == 255
+      check pixels.pixelAtWindow(window,70,90).r == 255 and pixels.pixelAtWindow(window,180,90).g == 255
       pixels.close()
       inc frame
       if frame == 3: stopGame()

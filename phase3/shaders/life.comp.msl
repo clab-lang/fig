@@ -1,0 +1,87 @@
+#pragma clang diagnostic ignored "-Wmissing-prototypes"
+
+#include <metal_stdlib>
+#include <simd/simd.h>
+
+using namespace metal;
+
+// Implementation of signed integer mod accurate to SPIR-V specification
+template<typename Tx, typename Ty>
+inline Tx spvSMod(Tx x, Ty y)
+{
+    Tx remainder = x - y * (x / y);
+    return select(Tx(remainder + y), remainder, remainder == 0 || (x >= 0) == (y >= 0));
+}
+
+struct Params
+{
+    uint4 dims;
+};
+
+struct A
+{
+    uint cells[1];
+};
+
+struct O
+{
+    uint nextCells[1];
+};
+
+constant uint3 gl_WorkGroupSize [[maybe_unused]] = uint3(8u, 8u, 1u);
+
+kernel void main0(constant Params& _25 [[buffer(0)]], device A& _102 [[buffer(1)]], device O& _127 [[buffer(2)]], uint3 gl_GlobalInvocationID [[thread_position_in_grid]])
+{
+    uint x = gl_GlobalInvocationID.x;
+    uint y = gl_GlobalInvocationID.y;
+    bool _31 = x >= _25.dims.x;
+    bool _39;
+    if (!_31)
+    {
+        _39 = y >= _25.dims.y;
+    }
+    else
+    {
+        _39 = _31;
+    }
+    if (_39)
+    {
+        return;
+    }
+    uint n = 0u;
+    for (int dy = -1; dy <= 1; dy++)
+    {
+        for (int dx = -1; dx <= 1; dx++)
+        {
+            if ((dx == 0) && (dy == 0))
+            {
+                continue;
+            }
+            uint xx = uint(spvSMod((int(x) + dx) + int(_25.dims.x), int(_25.dims.x)));
+            uint yy = uint(spvSMod((int(y) + dy) + int(_25.dims.y), int(_25.dims.y)));
+            n += _102.cells[(yy * _25.dims.x) + xx];
+        }
+    }
+    uint i = (y * _25.dims.x) + x;
+    bool _131 = n == 3u;
+    bool _145;
+    if (!_131)
+    {
+        bool _137 = n == 2u;
+        bool _144;
+        if (_137)
+        {
+            _144 = _102.cells[i] != 0u;
+        }
+        else
+        {
+            _144 = _137;
+        }
+        _145 = _144;
+    }
+    else
+    {
+        _145 = _131;
+    }
+    _127.nextCells[i] = uint(int(_145));
+}

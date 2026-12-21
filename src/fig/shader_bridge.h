@@ -18,9 +18,9 @@ static inline void *fs_sampler(void *d,bool linear) {
   return SDL_CreateGPUSampler(d,&i);
 }
 static inline void *fs_shader(void *d,const void *code,size_t len,const char *entry,
-                              bool fragment,unsigned samplers,unsigned storage,unsigned uniforms) {
+                              bool fragment,unsigned samplers,unsigned storage,unsigned uniforms,unsigned format) {
   SDL_GPUShaderCreateInfo i={0};
-  i.code=code; i.code_size=len; i.entrypoint=entry; i.format=SDL_GPU_SHADERFORMAT_SPIRV;
+  i.code=code; i.code_size=len; i.entrypoint=entry; i.format=format;
   i.stage=fragment?SDL_GPU_SHADERSTAGE_FRAGMENT:SDL_GPU_SHADERSTAGE_VERTEX;
   i.num_samplers=samplers; i.num_storage_buffers=storage; i.num_uniform_buffers=uniforms;
   return SDL_CreateGPUShader(d,&i);

@@ -5,6 +5,8 @@ type
   Window* = ref object
     ren, win: Handle
     textures: int
+    density: float32
+    logicalSize: bool
   Surface* = ref object
     h: Handle
     locks: int
@@ -32,6 +34,14 @@ proc close*(t: Texture) =
   ## free this texture before closing the window that created it
   if t != nil: close(t[])
 
+proc updateDensity(w: Window) =
+  if w.logicalSize: return
+  let density = native.pixelDensity(w.win.p)
+  if density <= 0: fail("Get window pixel density")
+  if density != w.density:
+    check(native.renderScale(w.ren.p,density,density),"Set window render scale")
+    w.density = density
+
 proc setMode*(w,h: int, title: string, resizable = true, hidden = false,
               fullscreen = false): Window =
   ## open a window and its renderer together
@@ -41,6 +51,7 @@ proc setMode*(w,h: int, title: string, resizable = true, hidden = false,
   new(result)
   result.win = own(native.window(w.cint,h.cint,title.cstring,flags.cint),1,"Create window")
   result.ren = own(native.renderer(result.win.p),2,"Create renderer")
+  result.updateDensity()
 
 proc close*(w: Window) =
   ## close the renderer before its window after all textures are gone
@@ -78,6 +89,21 @@ proc setLogicalSize*(w: Window,x,y: int) =
   ## draw in a fixed coordinate system as the window changes size
   if x < 0 or y < 0 or (x == 0) != (y == 0): raise newException(FigError,"Use positive dimensions or (0, 0)")
   check(native.logical(w.rendererPtr(),x.cint,y.cint),"Set logical size")
+  w.logicalSize = x != 0
+  if w.logicalSize:
+    check(native.renderScale(w.rendererPtr(),1,1),"Set logical render scale")
+  else:
+    w.density = 0
+    w.updateDensity()
+
+proc renderPosition*(w: Window, position: Point): Point =
+  ## convert a window-coordinate point to the current renderer coordinates
+  check(native.fromWindow(w.rendererPtr(),position.x,position.y,addr result.x,addr result.y),
+        "Convert window coordinates")
+proc windowPosition*(w: Window, position: Point): Point =
+  ## convert a renderer-coordinate point to window coordinates
+  check(native.toWindow(w.rendererPtr(),position.x,position.y,addr result.x,addr result.y),
+        "Convert render coordinates")
 proc size*(w: Window): tuple[w,h: int] =
   ## read width and height
   var x,y: cint
@@ -95,6 +121,7 @@ proc fill*(w: Window,c: Color) =
   check(native.clear(r),"Clear renderer")
 proc flip*(w: Window) =
   ## present the completed frame
+  w.updateDensity()
   check(native.present(w.rendererPtr()),"Present renderer")
 proc setClip*(w: Window,r: Rect) =
   ## restrict drawing to this rectangle
@@ -188,6 +215,7 @@ proc backendWindow*(width,height: int, title: string, factory: proc(win: pointer
   except:
     result.win.close()
     raise
+  result.updateDensity()
 
 proc setAlpha*(t: Texture,a: uint8) =
   ## adjust opacity for future copies

@@ -1,5 +1,7 @@
 # Install Fig locally
 
+For Apple Silicon, follow the [macOS installation guide](macos.md).
+
 Use Nim 2 with Nimble, a C compiler, SDL3 and SDL3_ttf development files. The tested Linux versions are Nim 2.4.2, SDL 3.4.22 and SDL3_ttf 3.2.2. Use SDL 3.4 or later for the combined GPU window. The included shaders need a Vulkan driver with SPIR-V support. Ordinary drawing needs no shader compiler.
 
 From the checkout, run
