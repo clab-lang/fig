@@ -57,6 +57,7 @@ The test script uses SDL dummy drivers by default. See [Phase II reproduction](p
 ## Optional Phase III modules
 
 - [UI](docs/ui.md) adds immediate-mode controls, layout and graphs.
+- [3D meshes](docs/mesh3d.md) draws lit, depth-tested meshes with a perspective camera.
 - [GPU compute](docs/gpu.md) adds explicit buffers, dispatch and readback.
 - [Shaders](docs/shaders.md) adds GPU render targets, effects and custom pipelines.
 - [Architecture](docs/gpu_architecture.md) and [shader toolchain](docs/shader_toolchain.md) explain backend and shader requirements.

@@ -95,6 +95,10 @@ proc close*(t: RenderTarget) =
   releaseTarget(t.device.nativeDeviceHandle(),t.p)
   t.p = nil
   t.device.releaseGpuChild()
+proc nativeTargetHandle*(t: RenderTarget, d: GpuDevice): pointer =
+  ## check ownership before an extension borrows the target image
+  t.valid(d)
+  t.p
 proc sampler*(d: GpuDevice, linear = true): Sampler =
   ## choose how to sample pixels between texel centers
   d.requireIdleRecording()
