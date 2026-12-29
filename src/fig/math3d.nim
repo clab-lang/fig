@@ -11,7 +11,7 @@ type
     fov*: float32              ## vertical field of view in degrees
     near*, far*: float32
 
-func vec3*(x, y, z: SomeNumber): Vec3 = Vec3(x: x.float32, y: y.float32, z: z.float32)
+func vec3*[A, B, C: SomeNumber](x: A, y: B, z: C): Vec3 = Vec3(x: x.float32, y: y.float32, z: z.float32)
 func `+`*(a, b: Vec3): Vec3 = vec3(a.x+b.x, a.y+b.y, a.z+b.z)
 func `-`*(a, b: Vec3): Vec3 = vec3(a.x-b.x, a.y-b.y, a.z-b.z)
 func `*`*(a: Vec3, k: SomeNumber): Vec3 = vec3(a.x*k.float32, a.y*k.float32, a.z*k.float32)

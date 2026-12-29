@@ -30,3 +30,5 @@ suite "3D math":
     # the local x axis ends up pointing along -z
     check abs(m[0]) < 0.001 and abs(m[2] + 2) < 0.001
     check m[12] == 10
+  test "vector components may mix number types":
+    check vec3(0, -0.5, 2'f32) == Vec3(x: 0, y: -0.5, z: 2)
